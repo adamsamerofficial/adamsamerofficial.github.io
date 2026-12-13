@@ -337,3 +337,9 @@ h1,h2,h3{margin:0;line-height:1.15}
   .panel{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.portrait{margin:0;max-width:300px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px}
+.portrait img{width:100%;height:auto;border-radius:10px}
+.about-cta{margin:20px 0 0}
+.about-cta a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;background:var(--surface);border:1px solid rgba(198,242,78,.45);color:#E9FBC0}
+.about-cta a:hover{background:var(--lime);border-color:var(--lime);color:#0B0D10}
+@media (max-width:620px){.portrait{max-width:260px;margin:0 auto}}
