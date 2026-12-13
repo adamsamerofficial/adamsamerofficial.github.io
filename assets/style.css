@@ -210,7 +210,11 @@ h1,h2,h3{margin:0;line-height:1.15}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .sub{margin:0 0 12px;font-size:12px;font-weight:700;color:var(--olive)}
 
-.gal{columns:3;column-gap:12px;margin-top:6px}
+
+.arch{columns:6;column-gap:8px;margin-top:6px}
+.arch img{width:100%;height:auto;display:block;margin:0 0 8px;border-radius:8px;background:var(--surface);break-inside:avoid}
+@media (max-width:1024px){.arch{columns:4}}
+@media (max-width:560px){.arch{columns:3;column-gap:6px}.arch img{margin-bottom:6px;border-radius:6px}}.gal{columns:3;column-gap:12px;margin-top:6px}
 .gal img{width:100%;height:auto;display:block;margin:0 0 12px;border-radius:12px;background:var(--surface);break-inside:avoid}
 @media (max-width:900px){.gal{columns:2}}
 @media (max-width:520px){.gal{column-gap:8px}.gal img{margin-bottom:8px;border-radius:9px}}
