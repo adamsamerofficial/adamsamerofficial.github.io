@@ -263,7 +263,7 @@ h1,h2,h3{margin:0;line-height:1.15}
 
 /* ---- responsive ---- */
 @media (min-width:721px){
-  .links li:last-child{grid-column:span 2}
+  .links li:last-child{grid-column:span 3}
 }
 @media (max-width:1024px){
   .hero-in{grid-template-columns:1fr;gap:32px}
