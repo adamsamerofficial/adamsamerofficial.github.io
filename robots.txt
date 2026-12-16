@@ -1,5 +1,11 @@
 User-agent: *
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
 Sitemap: https://adamsamerofficial.github.io/sitemap.xml
 Sitemap: https://adamsamerofficial.github.io/sitemap-images.xml
