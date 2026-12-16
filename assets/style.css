@@ -102,6 +102,7 @@ h1,h2,h3{margin:0;line-height:1.15}
   font-family:"Almarai",Poppins,sans-serif;font-weight:800;
   font-size:clamp(2.6rem,5.6vw,4.9rem);line-height:1.04;letter-spacing:-.01em;color:var(--text-2);
 }
+.hero h1 .latin{display:block;text-align:right;margin:14px 0 0}
 .latin{margin:14px 0 0;text-align:right;font-size:12px;font-weight:600;letter-spacing:.34em;color:var(--olive);text-transform:uppercase}
 .lede{margin:20px 0 26px;font-size:16.5px;line-height:1.85;color:#B9BFC9;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
