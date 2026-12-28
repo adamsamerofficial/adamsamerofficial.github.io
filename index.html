@@ -2002,6 +2002,7 @@
     font-weight: 600;
     color: var(--ink-soft);
   }
+  .nav-dd-menu { width: 540px !important; display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 4px; max-height: 75vh; overflow-y: auto; }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png?v=red" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=red">
 <script type="application/ld+json">
@@ -2092,7 +2093,13 @@
           <a href="/qr/"><span>📱</span><span>مولّد QR Code مجاني<small>بدون علامة مائية · تحميل PNG</small></span></a>
           <a href="/compress/"><span>🗜️</span><span>ضغط وتحويل الصور<small>تحويل لـ WebP وتقليل الحجم 80%</small></span></a>
           <a href="/wa/"><span>💬</span><span>مولّد رابط واتساب<small>لينك wa.me برسالة ترحيب جاهزة</small></span></a>
-          <a href="/preview/"><span>📸</span><span>معاينة بوست إنستجرام<small>شوف تصميمك قبل النشر وحمّل الموك أب</small></span></a>
+                    <a href="/preview/"><span>📸</span><span>معاينة بوست إنستجرام<small>شوف تصميمك قبل النشر وحمّل الموك أب</small></span></a>
+          <a href="/fonts/"><span>🔤</span><span>معاينة الخطوط العربية<small>قارن 10 خطوط عربية فوراً</small></span></a>
+          <a href="/split/"><span>✂️</span><span>تقسيم صور إنستجرام<small>كاروسيل 3×1 أو Grid 3×3</small></span></a>
+          <a href="/watermark/"><span>🛡️</span><span>إضافة علامة مائية<small>احمِ بروفاتك قبل التسليم</small></span></a>
+          <a href="/crop/"><span>🖼️</span><span>قص بمقاسات السوشيال<small>4:5 · 9:16 · 16:9 · 1:1</small></span></a>
+          <a href="/contrast/"><span>👁️</span><span>فحص تباين الألوان<small>تأكد من وضوح النص (WCAG)</small></span></a>
+          <a href="/gradient/"><span>🌈</span><span>استوديو التدرّج اللوني<small>تحميل خلفية PNG أو نسخ CSS</small></span></a>
         </div>
       </div>
       <a href="/blog/" data-ar="المدونة" data-en="Blog">المدونة</a>
@@ -2829,7 +2836,7 @@
 <!-- ==================== MOBILE FREE TOOLS BOTTOM SHEET ==================== -->
 <dialog class="modal" id="toolsSheet">
   <div class="modal-head">
-    <h3 data-ar="أدوات آدم سمير المجانية (8 أدوات)" data-en="Free Designer Tools (8)">أدوات آدم سمير المجانية (8 أدوات)</h3>
+    <h3 data-ar="أدوات آدم سمير المجانية (14 أداة)" data-en="Free Designer Tools (14)">أدوات آدم سمير المجانية (14 أداة)</h3>
     <button class="modal-close" type="button" data-close="toolsSheet" aria-label="إغلاق">×</button>
   </div>
   <div class="modal-body" style="gap:8px;">
@@ -2840,7 +2847,13 @@
     <a class="brief-item" href="/qr/"><span>📱 مولّد QR Code مجاني</span><span style="color:var(--brand);">←</span></a>
     <a class="brief-item" href="/compress/"><span>🗜️ ضغط وتحويل الصور (WebP)</span><span style="color:var(--brand);">←</span></a>
     <a class="brief-item" href="/wa/"><span>💬 مولّد رابط واتساب مباشر</span><span style="color:var(--brand);">←</span></a>
-    <a class="brief-item" href="/preview/"><span>📸 معاينة بوست إنستجرام قبل النشر</span><span style="color:var(--brand);">←</span></a>
+        <a class="brief-item" href="/preview/"><span>📸 معاينة بوست إنستجرام قبل النشر</span><span style="color:var(--brand);">←</span></a>
+    <a class="brief-item" href="/fonts/"><span>🔤 معاينة ومقارنة 10 خطوط عربية</span><span style="color:var(--brand);">←</span></a>
+    <a class="brief-item" href="/split/"><span>✂️ تقسيم الصور لكاروسيل وGrid</span><span style="color:var(--brand);">←</span></a>
+    <a class="brief-item" href="/watermark/"><span>🛡️ إضافة علامة مائية للبروفات</span><span style="color:var(--brand);">←</span></a>
+    <a class="brief-item" href="/crop/"><span>🖼️ قص الصور بمقاسات السوشيال</span><span style="color:var(--brand);">←</span></a>
+    <a class="brief-item" href="/contrast/"><span>👁️ فحص تباين الألوان (WCAG)</span><span style="color:var(--brand);">←</span></a>
+    <a class="brief-item" href="/gradient/"><span>🌈 استوديو خلفيات التدرّج اللوني</span><span style="color:var(--brand);">←</span></a>
   </div>
 </dialog>
 

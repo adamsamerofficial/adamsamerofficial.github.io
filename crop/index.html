@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قص الصور بمقاسات السوشيال ميديا الجاهزة مجاناً · آدم سمير</title>
+<meta name="description" content="اقصص صورك فوراً بمقاسات 4:5 إنستجرام، 9:16 ستوري، 16:9 يوتيوب، أو 1:1 مربع بدقة عالية — أداة مجانية من آدم سمير.">
+<link rel="canonical" href="https://adamsamerofficial.github.io/crop/">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:32px 0 18px}
+  .hero h1{font-size:clamp(25px,4.2vw,38px);margin:12px 0 8px}
+  .hero p{font-size:15px;color:var(--muted)}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);display:grid;gap:16px}
+  .drop{border:2px dashed var(--lime);border-radius:16px;padding:24px;text-align:center;background:var(--lime-soft);cursor:pointer;font-weight:800}
+  .ratios{display:flex;gap:8px;flex-wrap:wrap}
+  .r-btn{padding:8px 15px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--text);font-family:inherit;font-weight:800;cursor:pointer}
+  .r-btn.active{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  #cCanvas{max-width:100%;max-height:440px;margin:0 auto;border-radius:14px;border:1px solid var(--line);display:none}
+  .dl{display:none;height:48px;border-radius:14px;background:var(--brand);color:var(--brand-ink);border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
+  footer{margin-top:32px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="back" href="/">→ الرئيسية</a><a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · CROP</small></a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> أداة قص ذكية بمقاسات السوشيال 2026</span>
+    <h1>قص الصور بمقاسات السوشيال الجاهزة</h1>
+    <p>ارفع صورتك واختار المقاس الرسمي المطلوب وحمّلها مقصوصة ومظبوطة بجودة عالية فوراً.</p>
+  </section>
+  <div class="panel">
+    <label class="drop" for="cInp">اضغط لاختيار صورة لقصّها 📐<input id="cInp" type="file" accept="image/*" hidden></label>
+    <div class="ratios" id="ratios">
+      <button class="r-btn active" data-w="1080" data-h="1350" type="button">إنستجرام 4:5 (1080×1350)</button>
+      <button class="r-btn" data-w="1080" data-h="1080" type="button">مربع 1:1 (1080×1080)</button>
+      <button class="r-btn" data-w="1080" data-h="1920" type="button">ستوري/ريلز 9:16 (1080×1920)</button>
+      <button class="r-btn" data-w="1920" data-h="1080" type="button">يوتيوب 16:9 (1920×1080)</button>
+    </div>
+    <canvas id="cCanvas"></canvas>
+    <button class="dl" id="dlBtn" type="button">تحميل الصورة المقصوصة (PNG) ⬇</button>
+  </div>
+</main>
+<footer class="wrap">© 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/sizes/">دليل المقاسات</a></footer>
+<script>
+const cv = document.getElementById('cCanvas'), ctx = cv.getContext('2d'), dl = document.getElementById('dlBtn');
+let img = null, tw = 1080, th = 1350;
+function draw() {
+  if (!img) return;
+  cv.width = tw; cv.height = th;
+  const scale = Math.max(tw / img.naturalWidth, th / img.naturalHeight);
+  const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+  ctx.clearRect(0, 0, tw, th);
+  ctx.drawImage(img, (tw - dw) / 2, (th - dh) / 2, dw, dh);
+  cv.style.display = 'block'; dl.style.display = 'block';
+}
+document.getElementById('cInp').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const i = new Image(); i.onload = () => { img = i; draw(); }; i.src = URL.createObjectURL(f);
+});
+document.getElementById('ratios').addEventListener('click', e => {
+  const b = e.target.closest('.r-btn'); if (!b) return;
+  document.querySelectorAll('.r-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); tw = +b.dataset.w; th = +b.dataset.h; draw();
+});
+dl.addEventListener('click', () => { const a = document.createElement('a'); a.download = `cropped-${tw}x${th}.png`; a.href = cv.toDataURL('image/png'); a.click(); });
+</script>
+</body>
+</html>

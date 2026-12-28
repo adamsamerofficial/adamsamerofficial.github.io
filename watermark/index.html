@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إضافة علامة مائية (Watermark) لحماية التصميمات مجاناً · آدم سمير</title>
+<meta name="description" content="أضف علامة مائية شفافة باسمك لحماية بروفات التصميم قبل إرسالها للعملاء — أداة مجانية 100% داخل المتصفح من آدم سمير.">
+<link rel="canonical" href="https://adamsamerofficial.github.io/watermark/">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:32px 0 18px}
+  .hero h1{font-size:clamp(25px,4.2vw,38px);margin:12px 0 8px}
+  .hero p{font-size:15px;color:var(--muted)}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);display:grid;gap:16px}
+  .drop{border:2px dashed var(--lime);border-radius:16px;padding:24px;text-align:center;background:var(--lime-soft);cursor:pointer;font-weight:800}
+  .row{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.row{grid-template-columns:1fr 1fr 1fr}}
+  .ctrl label{display:block;font-size:12.5px;font-weight:800;margin-bottom:5px}
+  .ctrl input[type="text"]{width:100%;height:42px;padding:0 12px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);color:var(--text);font-family:inherit;font-weight:700}
+  .ctrl input[type="range"]{width:100%}
+  #wmCanvas{max-width:100%;max-height:460px;margin:0 auto;border-radius:14px;border:1px solid var(--line);display:none}
+  .dl{display:none;height:48px;border-radius:14px;background:var(--brand);color:var(--brand-ink);border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
+  footer{margin-top:32px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="back" href="/">→ الرئيسية</a><a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · WATERMARK</small></a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> أداة مجانية لحماية البروفات قبل التسليم</span>
+    <h1>إضافة علامة مائية (Watermark) لتصميمك</h1>
+    <p>ارفع البروفة واكتب اسمك عشان تحمي تصميمك بعلامة مائية متكررة وشفافة قبل ما تبعته للعميل.</p>
+  </section>
+  <div class="panel">
+    <label class="drop" for="wInp">اختر صورة التصميم لحمايتها 🛡️<input id="wInp" type="file" accept="image/*" hidden></label>
+    <div class="row">
+      <div class="ctrl"><label>نص العلامة المائية</label><input id="wTxt" type="text" value="آدم سمير · بروفة"></div>
+      <div class="ctrl"><label>الشفافية</label><input id="wOp" type="range" min="10" max="70" value="28"></div>
+      <div class="ctrl"><label>حجم النص</label><input id="wSz" type="range" min="18" max="72" value="36"></div>
+    </div>
+    <canvas id="wmCanvas"></canvas>
+    <button class="dl" id="dlBtn" type="button">تحميل البروفة بالعلامة المائية (PNG) ⬇</button>
+  </div>
+</main>
+<footer class="wrap">© 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/compress/">ضغط الصور</a></footer>
+<script>
+const cv = document.getElementById('wmCanvas'), ctx = cv.getContext('2d'), dl = document.getElementById('dlBtn');
+const wTxt = document.getElementById('wTxt'), wOp = document.getElementById('wOp'), wSz = document.getElementById('wSz');
+let img = null;
+function render() {
+  if (!img) return;
+  cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+  ctx.drawImage(img, 0, 0);
+  const scale = Math.max(1, cv.width / 900);
+  const fontSize = Math.round(+wSz.value * scale);
+  ctx.save();
+  ctx.font = `900 ${fontSize}px Cairo, sans-serif`;
+  ctx.fillStyle = `rgba(255,255,255,${+wOp.value / 100})`;
+  ctx.strokeStyle = `rgba(0,0,0,${+wOp.value / 160})`;
+  ctx.lineWidth = 2;
+  ctx.textAlign = 'center';
+  const stepX = fontSize * 8, stepY = fontSize * 4.5;
+  ctx.translate(cv.width / 2, cv.height / 2);
+  ctx.rotate(-Math.PI / 6);
+  for (let y = -cv.height; y < cv.height; y += stepY) {
+    for (let x = -cv.width; x < cv.width; x += stepX) {
+      ctx.strokeText(wTxt.value || 'PROOF', x, y);
+      ctx.fillText(wTxt.value || 'PROOF', x, y);
+    }
+  }
+  ctx.restore();
+  cv.style.display = 'block'; dl.style.display = 'block';
+}
+document.getElementById('wInp').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const i = new Image(); i.onload = () => { img = i; render(); }; i.src = URL.createObjectURL(f);
+});
+[wTxt, wOp, wSz].forEach(el => el.addEventListener('input', render));
+dl.addEventListener('click', () => { const a = document.createElement('a'); a.download = 'proof-watermarked.png'; a.href = cv.toDataURL('image/png'); a.click(); });
+</script>
+</body>
+</html>

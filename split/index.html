@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقسيم الصور لكاروسيل وGrid إنستجرام مجاناً · آدم سمير</title>
+<meta name="description" content="قسّم أي صورة تلقائياً إلى 3 صور متصلة للكاروسيل أو 9 صور Grid 3×3 لإنستجرام وحمّلها بجودة عالية — أداة مجانية من آدم سمير.">
+<link rel="canonical" href="https://adamsamerofficial.github.io/split/">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:32px 0 18px}
+  .hero h1{font-size:clamp(25px,4.2vw,38px);margin:12px 0 8px}
+  .hero p{font-size:15px;color:var(--muted)}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+  .drop{border:2px dashed var(--lime);border-radius:16px;padding:28px;text-align:center;background:var(--lime-soft);cursor:pointer;font-weight:800}
+  .modes{display:flex;gap:8px;flex-wrap:wrap}
+  .m-btn{padding:8px 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--text);font-family:inherit;font-weight:800;cursor:pointer}
+  .m-btn.active{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  .tiles{display:grid;gap:10px;direction:ltr}
+  .tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:6px}
+  .tile img{width:100%;border-radius:8px;display:block}
+  .tile a{background:var(--brand);color:var(--brand-ink)!important;padding:6px;border-radius:8px;font-size:12px;font-weight:900}
+  footer{margin-top:32px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="back" href="/">→ الرئيسية</a><a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · SPLIT</small></a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> أداة مجانية للكاروسيل وGrid إنستجرام</span>
+    <h1>تقسيم الصورة لكاروسيل أو Grid إنستجرام</h1>
+    <p>ارفع صورتك واختار تقسيم 3×1 (كاروسيل متصل) أو 3×3 (بروفيل إنستجرام) وحمّل كل جزء بجودة أصلية.</p>
+  </section>
+  <div class="panel">
+    <label class="drop" for="fInp">اضغط لاختيار صورة لتقسيمها ✂️<input id="fInp" type="file" accept="image/*" hidden></label>
+    <div class="modes" id="modes">
+      <button class="m-btn active" data-c="3" data-r="1" type="button">كاروسيل 3×1 (3 صور)</button>
+      <button class="m-btn" data-c="2" data-r="1" type="button">كاروسيل 2×1 (صورتين)</button>
+      <button class="m-btn" data-c="3" data-r="3" type="button">Grid إنستجرام 3×3 (9 صور)</button>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</main>
+<footer class="wrap">© 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/preview/">معاينة إنستجرام</a></footer>
+<script>
+let img = null, cols = 3, rows = 1;
+const tiles = document.getElementById('tiles');
+function split() {
+  if (!img) return;
+  tiles.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  const tw = Math.floor(img.naturalWidth / cols), th = Math.floor(img.naturalHeight / rows);
+  let html = '', idx = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      idx++;
+      const cv = document.createElement('canvas'); cv.width = tw; cv.height = th;
+      cv.getContext('2d').drawImage(img, c * tw, r * th, tw, th, 0, 0, tw, th);
+      const url = cv.toDataURL('image/png');
+      html += `<div class="tile"><img src="${url}" alt="جزء ${idx}"><a href="${url}" download="slide-${idx}.png">تحميل #${idx} ⬇</a></div>`;
+    }
+  }
+  tiles.innerHTML = html;
+}
+document.getElementById('fInp').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const i = new Image(); i.onload = () => { img = i; split(); }; i.src = URL.createObjectURL(f);
+});
+document.getElementById('modes').addEventListener('click', e => {
+  const b = e.target.closest('.m-btn'); if (!b) return;
+  document.querySelectorAll('.m-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); cols = +b.dataset.c; rows = +b.dataset.r; split();
+});
+</script>
+</body>
+</html>

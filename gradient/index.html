@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو خلفيات التدرّج اللوني (PNG + CSS) · آدم سمير</title>
+<meta name="description" content="اصنع خلفيات تدرّج لوني فخمة وحمّلها كصورة PNG بدقة 1080×1350 للفوتوشوب أو انسخ كود الـ CSS — أداة مجانية من آدم سمير.">
+<link rel="canonical" href="https://adamsamerofficial.github.io/gradient/">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:32px 0 18px}
+  .hero h1{font-size:clamp(25px,4.2vw,38px);margin:12px 0 8px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);display:grid;gap:16px}
+  .stage{height:240px;border-radius:18px;border:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center}
+  .code{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;direction:ltr;font-family:monospace;font-size:13px;word-break:break-all}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .b1{flex:1;height:46px;border-radius:14px;background:var(--brand);color:var(--brand-ink);border:0;font-family:inherit;font-weight:900;cursor:pointer}
+  .b2{height:46px;padding:0 20px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);color:var(--text);font-family:inherit;font-weight:800;cursor:pointer}
+  footer{margin-top:32px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="back" href="/">→ الرئيسية</a><a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · GRADIENT</small></a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> أداة مجانية لخلفيات التصميم والويب</span>
+    <h1>استوديو خلفيات التدرّج اللوني (PNG + CSS)</h1>
+  </section>
+  <div class="panel">
+    <div class="stage" id="stage"></div>
+    <div class="row">
+      <label style="font-weight:800;font-size:13px;">اللون 1 <input id="c1" type="color" value="#D91E2A" style="width:100%;height:40px;border:0;cursor:pointer;"></label>
+      <label style="font-weight:800;font-size:13px;">اللون 2 <input id="c2" type="color" value="#7F1018" style="width:100%;height:40px;border:0;cursor:pointer;"></label>
+      <label style="font-weight:800;font-size:13px;">الزاوية (<span id="angV">135°</span>)<input id="ang" type="range" min="0" max="360" value="135" style="width:100%;"></label>
+    </div>
+    <div class="code" id="cssCode"></div>
+    <div class="btns">
+      <button class="b1" id="dlPng" type="button">تحميل خلفية PNG (1080×1350) ⬇</button>
+      <button class="b2" id="cpCss" type="button">نسخ كود CSS 📋</button>
+    </div>
+  </div>
+</main>
+<footer class="wrap">© 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/colors/">مكتبة الألوان</a></footer>
+<script>
+const c1 = document.getElementById('c1'), c2 = document.getElementById('c2'), ang = document.getElementById('ang'), stage = document.getElementById('stage'), cssCode = document.getElementById('cssCode');
+function upd() {
+  document.getElementById('angV').textContent = ang.value + '°';
+  const g = `linear-gradient(${ang.value}deg, ${c1.value} 0%, ${c2.value} 100%)`;
+  stage.style.background = g;
+  cssCode.textContent = `background: ${g};`;
+}
+[c1, c2, ang].forEach(el => el.addEventListener('input', upd));
+document.getElementById('cpCss').addEventListener('click', async function () {
+  try { await navigator.clipboard.writeText(cssCode.textContent); } catch (_) {}
+  this.textContent = 'تم النسخ ✓'; setTimeout(() => this.textContent = 'نسخ كود CSS 📋', 1300);
+});
+document.getElementById('dlPng').addEventListener('click', () => {
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+  const ctx = cv.getContext('2d');
+  const rad = (ang.value - 90) * Math.PI / 180;
+  const x0 = 540 - Math.cos(rad) * 800, y0 = 675 - Math.sin(rad) * 800;
+  const x1 = 540 + Math.cos(rad) * 800, y1 = 675 + Math.sin(rad) * 800;
+  const gr = ctx.createLinearGradient(x0, y0, x1, y1);
+  gr.addColorStop(0, c1.value); gr.addColorStop(1, c2.value);
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, 1080, 1350);
+  const a = document.createElement('a'); a.download = 'adam-gradient-1080x1350.png'; a.href = cv.toDataURL('image/png'); a.click();
+});
+upd();
+</script>
+</body>
+</html>

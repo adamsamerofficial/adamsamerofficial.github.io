@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاينة ومقارنة الخطوط العربية 2026 (مجاني) · آدم سمير</title>
+<meta name="description" content="اكتب أي عنوان عربي وقارنه فوراً بـ 10 خطوط عربية احترافية (Cairo, Aref Ruqaa, Alexandria, Amiri, Reem Kufi, Lalezar) — أداة مجانية من آدم سمير.">
+<link rel="canonical" href="https://adamsamerofficial.github.io/fonts/">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700&family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;700;900&family=Changa:wght@700&family=Lalezar&family=Marhey:wght@700&family=Readex+Pro:wght@700&family=Reem+Kufi:wght@700&family=Tajawal:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:32px 0 18px}
+  .hero h1{font-size:clamp(25px,4.2vw,38px);margin:12px 0 8px}
+  .hero p{font-size:15px;color:var(--muted)}
+  .bar{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:grid;gap:12px;margin-bottom:20px}
+  @media(min-width:680px){.bar{grid-template-columns:1fr 220px;align-items:center}}
+  .bar input[type="text"]{width:100%;height:48px;padding:0 16px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);color:var(--text);font-family:Cairo,sans-serif;font-size:16px;font-weight:700;outline:none}
+  .bar input[type="text"]:focus{border-color:var(--lime)}
+  .cards{display:grid;gap:14px}
+  .f-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow)}
+  .f-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12.5px;font-weight:800;color:var(--lime)}
+  .f-sample{color:var(--text);line-height:1.45;word-break:break-word}
+  .copy-f{padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--text);font-family:Cairo,sans-serif;font-size:12px;font-weight:800;cursor:pointer}
+  footer{margin-top:32px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="back" href="/">→ الرئيسية</a><a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · FONTS</small></a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> أداة مجانية لاختيار الخطوط العربية</span>
+    <h1>معاينة ومقارنة 10 خطوط عربية فوراً</h1>
+    <p>اكتب عنوان تصميمك أو اسم براندك وشوفه مباشرة بـ 10 خطوط عربية احترافية جنب بعض.</p>
+  </section>
+  <div class="bar">
+    <input id="txt" type="text" value="يبني الفكرة قبل الشكل · آدم سمير" placeholder="اكتب جملتك هنا...">
+    <div><label style="font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;"><span>حجم الخط</span><span id="szVal">40px</span></label><input id="sz" type="range" min="22" max="68" value="40" style="width:100%;"></div>
+  </div>
+  <div class="cards" id="cards"></div>
+</main>
+<footer class="wrap">© 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/colors/">الألوان</a> · <a href="/sizes/">المقاسات</a></footer>
+<script>
+const FONTS = [
+  { name:'Cairo', tag:'عصري وسوشيال ميديا' },
+  { name:'Alexandria', tag:'هندسي ونظيف' },
+  { name:'Aref Ruqaa', tag:'أدبي وخط رقعة فاخر' },
+  { name:'Amiri', tag:'نسخ كلاسيكي أصيل' },
+  { name:'Reem Kufi', tag:'كوفي حديث للعناوين' },
+  { name:'Lalezar', tag:'عريض وقوي للبوسترات' },
+  { name:'Tajawal', tag:'ناعم ومقروء' },
+  { name:'Changa', tag:'رياضي وجيمينج' },
+  { name:'Marhey', tag:'مرح وإبداعي' },
+  { name:'Readex Pro', tag:'واجهات ومواقع' }
+];
+const txt = document.getElementById('txt'), sz = document.getElementById('sz'), szVal = document.getElementById('szVal'), cards = document.getElementById('cards');
+function draw() {
+  const v = txt.value || 'يبني الفكرة قبل الشكل';
+  const s = sz.value + 'px';
+  szVal.textContent = s;
+  cards.innerHTML = FONTS.map(f => `
+    <article class="f-card">
+      <div class="f-meta"><span>${f.name} · ${f.tag}</span><button class="copy-f" type="button" data-fn="${f.name}">نسخ الاسم 📋</button></div>
+      <div class="f-sample" style="font-family:'${f.name}',sans-serif;font-size:${s}">${v}</div>
+    </article>`).join('');
+}
+txt.addEventListener('input', draw);
+sz.addEventListener('input', draw);
+cards.addEventListener('click', async e => {
+  const b = e.target.closest('[data-fn]'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.fn); } catch (_) {}
+  b.textContent = 'تم النسخ ✓'; setTimeout(() => b.textContent = 'نسخ الاسم 📋', 1200);
+});
+draw();
+</script>
+</body>
+</html>

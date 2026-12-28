@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص تباين الألوان ووضوح القراءة (WCAG) · آدم سمير</title>
+<meta name="description" content="افحص نسبة التباين بين لون النص ولون الخلفية وتأكد من وضوح القراءة على الموبايل حسب معيار WCAG AA/AAA — أداة مجانية من آدم سمير.">
+<link rel="canonical" href="https://adamsamerofficial.github.io/contrast/">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:32px 0 18px}
+  .hero h1{font-size:clamp(25px,4.2vw,38px);margin:12px 0 8px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);display:grid;gap:18px}
+  .pickers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pbox{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+  .pbox input[type="color"]{width:42px;height:42px;border:0;background:none;cursor:pointer}
+  .preview{border-radius:18px;padding:34px 24px;text-align:center;border:1px solid var(--line)}
+  .preview h2{font-size:32px!important;margin-bottom:8px;color:inherit!important}
+  .preview p{font-size:16px;color:inherit!important;opacity:.92}
+  .score{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+  .badge{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:900;background:var(--bg);border:1px solid var(--line)}
+  .badge.pass{background:#dcfce7;color:#166534;border-color:#86efac}
+  .badge.fail{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+  footer{margin-top:32px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="back" href="/">→ الرئيسية</a><a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · CONTRAST</small></a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> أداة فحص وضوح النصوص للمصممين</span>
+    <h1>فحص تباين الألوان (Contrast Checker)</h1>
+  </section>
+  <div class="panel">
+    <div class="pickers">
+      <div class="pbox"><input id="bgC" type="color" value="#D91E2A"><div><strong style="display:block;font-size:13px;">لون الخلفية</strong><span id="bgH" dir="ltr">#D91E2A</span></div></div>
+      <div class="pbox"><input id="fgC" type="color" value="#FFFFFF"><div><strong style="display:block;font-size:13px;">لون النص</strong><span id="fgH" dir="ltr">#FFFFFF</span></div></div>
+    </div>
+    <div class="preview" id="prev"><h2>عنوان واضح ومقروء 100%</h2><p>هكذا يظهر النص العربي على الخلفية المختارة في شاشات الموبايل.</p></div>
+    <div class="score">
+      <span class="badge" id="ratioTxt">التباين: 5.5:1</span>
+      <span class="badge" id="aaTxt">AA عادي</span>
+      <span class="badge" id="aaaTxt">AAA ممتاز</span>
+    </div>
+  </div>
+</main>
+<footer class="wrap">© 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/colors/">مكتبة الألوان</a></footer>
+<script>
+const bgC = document.getElementById('bgC'), fgC = document.getElementById('fgC'), prev = document.getElementById('prev');
+function lum(hex) {
+  const [r,g,b] = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255).map(v => v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4));
+  return 0.2126*r + 0.7152*g + 0.0722*b;
+}
+function upd() {
+  const b = bgC.value.toUpperCase(), f = fgC.value.toUpperCase();
+  document.getElementById('bgH').textContent = b; document.getElementById('fgH').textContent = f;
+  prev.style.background = b; prev.style.color = f;
+  const l1 = Math.max(lum(b), lum(f)), l2 = Math.min(lum(b), lum(f));
+  const r = ((l1 + 0.05) / (l2 + 0.05));
+  document.getElementById('ratioTxt').textContent = `نسبة التباين: ${r.toFixed(2)}:1`;
+  const aa = document.getElementById('aaTxt'), aaa = document.getElementById('aaaTxt');
+  aa.className = 'badge ' + (r >= 4.5 ? 'pass' : 'fail'); aa.textContent = r >= 4.5 ? 'AA مقبول ✓' : 'AA ضعيف ✕';
+  aaa.className = 'badge ' + (r >= 7 ? 'pass' : 'fail'); aaa.textContent = r >= 7 ? 'AAA ممتاز ✓' : 'AAA غير محقق';
+}
+bgC.addEventListener('input', upd); fgC.addEventListener('input', upd); upd();
+</script>
+</body>
+</html>
