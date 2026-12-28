@@ -1614,6 +1614,30 @@
     transition: opacity .3s ease;
   }
   #snowCanvas.off { opacity: 0; }
+  .xmas-lights {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 5px 10px 7px 10px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .xmas-bulb {
+    width: 10px;
+    height: 14px;
+    border-radius: 50% 50% 55% 55%;
+    position: relative;
+    animation: bulbTwinkle 1.8s ease-in-out infinite alternate;
+  }
+  .xmas-bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px rgba(239,68,68,.75); animation-delay: 0s; }
+  .xmas-bulb:nth-child(4n+2) { background: #c6f24e; box-shadow: 0 0 10px rgba(198,242,78,.85); animation-delay: .45s; }
+  .xmas-bulb:nth-child(4n+3) { background: #f59e0b; box-shadow: 0 0 10px rgba(245,158,11,.8); animation-delay: .9s; }
+  .xmas-bulb:nth-child(4n+4) { background: #22c55e; box-shadow: 0 0 10px rgba(34,197,94,.75); animation-delay: 1.35s; }
+  @keyframes bulbTwinkle {
+    0% { opacity: 0.45; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1.1); }
+  }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
@@ -1625,6 +1649,7 @@
     <span data-ar="كل عام وأنتم بخير · أجواء الكريسماس وعروض رأس السنة 2027" data-en="Happy Holidays · Christmas & New Year 2027 Design Offers">كل عام وأنتم بخير · أجواء الكريسماس وعروض رأس السنة 2027</span>
     <span class="xmas-pill" data-ar="خصم خاص ✨" data-en="Holiday Offer ✨">خصم خاص ✨</span>
   </div>
+  <div class="xmas-lights" aria-hidden="true"><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span></div>
 
 
   <!-- ==================== STICKY TOPBAR ==================== -->
@@ -2340,26 +2365,31 @@
       drawSocial();
     } catch (_) {}
   })();
-    // Gentle Christmas Snowfall Canvas (respects prefers-reduced-motion & user toggle)
+      // Crisp Visible Christmas Snowflakes (❄ & glowing frost particles, visible in Light & Dark)
   (function initSnow() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = document.createElement('canvas');
     canvas.id = 'snowCanvas';
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
     let w, h, flakes = [], running = true;
+    const glyphs = ['❄', '❅', '❆'];
 
     function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      const count = Math.min(58, Math.max(24, Math.floor(w / 26)));
-      flakes = Array.from({ length: count }, () => ({
+      const count = Math.min(72, Math.max(34, Math.floor(w / 20)));
+      flakes = Array.from({ length: count }, (_, idx) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 2.8 + 1.2,
-        vy: Math.random() * 0.85 + 0.35,
-        vx: (Math.random() - 0.5) * 0.45,
-        a: Math.random() * 0.55 + 0.3
+        isGlyph: idx % 3 === 0,
+        glyph: glyphs[idx % glyphs.length],
+        r: Math.random() * 3.8 + 2.2,
+        size: Math.random() * 11 + 12,
+        vy: Math.random() * 1.15 + 0.55,
+        vx: (Math.random() - 0.5) * 0.6,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.02,
+        a: Math.random() * 0.4 + 0.52
       }));
     }
     resize();
@@ -2371,14 +2401,28 @@
         const isDark = document.documentElement.classList.contains('dark');
         for (const f of flakes) {
           f.y += f.vy;
-          f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
-          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-          if (f.x > w + 6) f.x = -6;
-          if (f.x < -6) f.x = w + 6;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(130,165,195,${f.a * 0.85})`;
-          ctx.fill();
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.4;
+          f.rot += f.vr;
+          if (f.y > h + 20) { f.y = -20; f.x = Math.random() * w; }
+          if (f.x > w + 20) f.x = -20;
+          if (f.x < -20) f.x = w + 20;
+
+          if (f.isGlyph) {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.font = `${f.size}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(59,130,246,${f.a * 0.72})`;
+            ctx.fillText(f.glyph, 0, 0);
+            ctx.restore();
+          } else {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(96,165,250,${f.a * 0.65})`;
+            ctx.fill();
+          }
         }
       }
       requestAnimationFrame(tick);
@@ -2442,26 +2486,31 @@
       drawSocial();
     } catch (_) {}
   })();
-    // Gentle Christmas Snowfall Canvas (respects prefers-reduced-motion & user toggle)
+      // Crisp Visible Christmas Snowflakes (❄ & glowing frost particles, visible in Light & Dark)
   (function initSnow() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = document.createElement('canvas');
     canvas.id = 'snowCanvas';
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
     let w, h, flakes = [], running = true;
+    const glyphs = ['❄', '❅', '❆'];
 
     function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      const count = Math.min(58, Math.max(24, Math.floor(w / 26)));
-      flakes = Array.from({ length: count }, () => ({
+      const count = Math.min(72, Math.max(34, Math.floor(w / 20)));
+      flakes = Array.from({ length: count }, (_, idx) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 2.8 + 1.2,
-        vy: Math.random() * 0.85 + 0.35,
-        vx: (Math.random() - 0.5) * 0.45,
-        a: Math.random() * 0.55 + 0.3
+        isGlyph: idx % 3 === 0,
+        glyph: glyphs[idx % glyphs.length],
+        r: Math.random() * 3.8 + 2.2,
+        size: Math.random() * 11 + 12,
+        vy: Math.random() * 1.15 + 0.55,
+        vx: (Math.random() - 0.5) * 0.6,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.02,
+        a: Math.random() * 0.4 + 0.52
       }));
     }
     resize();
@@ -2473,14 +2522,28 @@
         const isDark = document.documentElement.classList.contains('dark');
         for (const f of flakes) {
           f.y += f.vy;
-          f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
-          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-          if (f.x > w + 6) f.x = -6;
-          if (f.x < -6) f.x = w + 6;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(130,165,195,${f.a * 0.85})`;
-          ctx.fill();
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.4;
+          f.rot += f.vr;
+          if (f.y > h + 20) { f.y = -20; f.x = Math.random() * w; }
+          if (f.x > w + 20) f.x = -20;
+          if (f.x < -20) f.x = w + 20;
+
+          if (f.isGlyph) {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.font = `${f.size}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(59,130,246,${f.a * 0.72})`;
+            ctx.fillText(f.glyph, 0, 0);
+            ctx.restore();
+          } else {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(96,165,250,${f.a * 0.65})`;
+            ctx.fill();
+          }
         }
       }
       requestAnimationFrame(tick);
@@ -2567,26 +2630,31 @@
       drawSocial();
     } catch (_) {}
   })();
-    // Gentle Christmas Snowfall Canvas (respects prefers-reduced-motion & user toggle)
+      // Crisp Visible Christmas Snowflakes (❄ & glowing frost particles, visible in Light & Dark)
   (function initSnow() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = document.createElement('canvas');
     canvas.id = 'snowCanvas';
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
     let w, h, flakes = [], running = true;
+    const glyphs = ['❄', '❅', '❆'];
 
     function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      const count = Math.min(58, Math.max(24, Math.floor(w / 26)));
-      flakes = Array.from({ length: count }, () => ({
+      const count = Math.min(72, Math.max(34, Math.floor(w / 20)));
+      flakes = Array.from({ length: count }, (_, idx) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 2.8 + 1.2,
-        vy: Math.random() * 0.85 + 0.35,
-        vx: (Math.random() - 0.5) * 0.45,
-        a: Math.random() * 0.55 + 0.3
+        isGlyph: idx % 3 === 0,
+        glyph: glyphs[idx % glyphs.length],
+        r: Math.random() * 3.8 + 2.2,
+        size: Math.random() * 11 + 12,
+        vy: Math.random() * 1.15 + 0.55,
+        vx: (Math.random() - 0.5) * 0.6,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.02,
+        a: Math.random() * 0.4 + 0.52
       }));
     }
     resize();
@@ -2598,14 +2666,28 @@
         const isDark = document.documentElement.classList.contains('dark');
         for (const f of flakes) {
           f.y += f.vy;
-          f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
-          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-          if (f.x > w + 6) f.x = -6;
-          if (f.x < -6) f.x = w + 6;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(130,165,195,${f.a * 0.85})`;
-          ctx.fill();
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.4;
+          f.rot += f.vr;
+          if (f.y > h + 20) { f.y = -20; f.x = Math.random() * w; }
+          if (f.x > w + 20) f.x = -20;
+          if (f.x < -20) f.x = w + 20;
+
+          if (f.isGlyph) {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.font = `${f.size}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(59,130,246,${f.a * 0.72})`;
+            ctx.fillText(f.glyph, 0, 0);
+            ctx.restore();
+          } else {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(96,165,250,${f.a * 0.65})`;
+            ctx.fill();
+          }
         }
       }
       requestAnimationFrame(tick);
@@ -2753,26 +2835,31 @@
       drawSocial();
     } catch (_) {}
   })();
-    // Gentle Christmas Snowfall Canvas (respects prefers-reduced-motion & user toggle)
+      // Crisp Visible Christmas Snowflakes (❄ & glowing frost particles, visible in Light & Dark)
   (function initSnow() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = document.createElement('canvas');
     canvas.id = 'snowCanvas';
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
     let w, h, flakes = [], running = true;
+    const glyphs = ['❄', '❅', '❆'];
 
     function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      const count = Math.min(58, Math.max(24, Math.floor(w / 26)));
-      flakes = Array.from({ length: count }, () => ({
+      const count = Math.min(72, Math.max(34, Math.floor(w / 20)));
+      flakes = Array.from({ length: count }, (_, idx) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 2.8 + 1.2,
-        vy: Math.random() * 0.85 + 0.35,
-        vx: (Math.random() - 0.5) * 0.45,
-        a: Math.random() * 0.55 + 0.3
+        isGlyph: idx % 3 === 0,
+        glyph: glyphs[idx % glyphs.length],
+        r: Math.random() * 3.8 + 2.2,
+        size: Math.random() * 11 + 12,
+        vy: Math.random() * 1.15 + 0.55,
+        vx: (Math.random() - 0.5) * 0.6,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.02,
+        a: Math.random() * 0.4 + 0.52
       }));
     }
     resize();
@@ -2784,14 +2871,28 @@
         const isDark = document.documentElement.classList.contains('dark');
         for (const f of flakes) {
           f.y += f.vy;
-          f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
-          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-          if (f.x > w + 6) f.x = -6;
-          if (f.x < -6) f.x = w + 6;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(130,165,195,${f.a * 0.85})`;
-          ctx.fill();
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.4;
+          f.rot += f.vr;
+          if (f.y > h + 20) { f.y = -20; f.x = Math.random() * w; }
+          if (f.x > w + 20) f.x = -20;
+          if (f.x < -20) f.x = w + 20;
+
+          if (f.isGlyph) {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.font = `${f.size}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(59,130,246,${f.a * 0.72})`;
+            ctx.fillText(f.glyph, 0, 0);
+            ctx.restore();
+          } else {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(96,165,250,${f.a * 0.65})`;
+            ctx.fill();
+          }
         }
       }
       requestAnimationFrame(tick);
@@ -2851,26 +2952,31 @@
       drawSocial();
     } catch (_) {}
   })();
-    // Gentle Christmas Snowfall Canvas (respects prefers-reduced-motion & user toggle)
+      // Crisp Visible Christmas Snowflakes (❄ & glowing frost particles, visible in Light & Dark)
   (function initSnow() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = document.createElement('canvas');
     canvas.id = 'snowCanvas';
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
     let w, h, flakes = [], running = true;
+    const glyphs = ['❄', '❅', '❆'];
 
     function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      const count = Math.min(58, Math.max(24, Math.floor(w / 26)));
-      flakes = Array.from({ length: count }, () => ({
+      const count = Math.min(72, Math.max(34, Math.floor(w / 20)));
+      flakes = Array.from({ length: count }, (_, idx) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 2.8 + 1.2,
-        vy: Math.random() * 0.85 + 0.35,
-        vx: (Math.random() - 0.5) * 0.45,
-        a: Math.random() * 0.55 + 0.3
+        isGlyph: idx % 3 === 0,
+        glyph: glyphs[idx % glyphs.length],
+        r: Math.random() * 3.8 + 2.2,
+        size: Math.random() * 11 + 12,
+        vy: Math.random() * 1.15 + 0.55,
+        vx: (Math.random() - 0.5) * 0.6,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.02,
+        a: Math.random() * 0.4 + 0.52
       }));
     }
     resize();
@@ -2882,14 +2988,28 @@
         const isDark = document.documentElement.classList.contains('dark');
         for (const f of flakes) {
           f.y += f.vy;
-          f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
-          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-          if (f.x > w + 6) f.x = -6;
-          if (f.x < -6) f.x = w + 6;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(130,165,195,${f.a * 0.85})`;
-          ctx.fill();
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.4;
+          f.rot += f.vr;
+          if (f.y > h + 20) { f.y = -20; f.x = Math.random() * w; }
+          if (f.x > w + 20) f.x = -20;
+          if (f.x < -20) f.x = w + 20;
+
+          if (f.isGlyph) {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.font = `${f.size}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(59,130,246,${f.a * 0.72})`;
+            ctx.fillText(f.glyph, 0, 0);
+            ctx.restore();
+          } else {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(96,165,250,${f.a * 0.65})`;
+            ctx.fill();
+          }
         }
       }
       requestAnimationFrame(tick);
