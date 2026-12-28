@@ -41,7 +41,7 @@
 <link rel="me" href="https://www.flickr.com/people/205250086@N06/">
 <link rel="me" href="https://www.deviantart.com/adamsamer">
 <link rel="me" href="https://gravatar.com/adamsamer77">
-<link rel="me" href="https://www.facebook.com/share/1FXjyPXTN5/">
+<link rel="me" href="https://www.facebook.com/AdamSamerOfficial/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -149,7 +149,7 @@
         "https://www.flickr.com/people/205250086@N06/",
         "https://www.deviantart.com/adamsamer",
         "https://gravatar.com/adamsamer77",
-        "https://www.facebook.com/share/1FXjyPXTN5/"
+        "https://www.facebook.com/AdamSamerOfficial/"
       ],
       "subjectOf": [
         {
@@ -1516,6 +1516,50 @@
   }
   .proc-card h4 { font-size: 13.5px; font-weight: 800; color: var(--ink); }
   .proc-card p { font-size: 12px; color: var(--ink-soft); line-height: 1.55; }
+  /* ==================== LIVE SOCIAL FEED (FACEBOOK & INSTAGRAM) ==================== */
+  .social-tabs { display: flex; gap: 8px; }
+  .social-tab {
+    font-size: 12.5px; font-weight: 800; padding: 6px 14px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink-soft);
+  }
+  .social-tab.active { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .social-live-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  }
+  @media (min-width: 768px) { .social-live-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+  .social-post-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .social-post-card:hover { transform: translateY(-2px); border-color: var(--lime-deep); }
+  .social-post-img { aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden; position: relative; }
+  .social-post-img img { width: 100%; height: 100%; object-fit: cover; }
+  .social-plat-badge {
+    position: absolute; top: 8px; inset-inline-start: 8px; font-size: 11px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; background: rgba(17,19,23,0.85); color: #c6f24e;
+  }
+  .social-post-body { padding: 11px 12px; font-size: 12.5px; color: var(--ink); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .social-fallback {
+    display: grid; grid-template-columns: 1fr; gap: 14px;
+  }
+  @media (min-width: 820px) { .social-fallback { grid-template-columns: 1.15fr 0.85fr; align-items: stretch; } }
+  .social-embed-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+  }
+  .social-embed-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .social-embed-head strong { font-size: 15px; font-weight: 900; }
+  .social-embed-head a { font-size: 12px; font-weight: 800; color: var(--lime-deep); }
+  .fb-iframe-wrap { width: 100%; border-radius: 14px; overflow: hidden; background: var(--surface-soft); min-height: 420px; }
+  .fb-iframe-wrap iframe { width: 100%; height: 420px; border: 0; display: block; }
+  .ig-showcase {
+    background: linear-gradient(145deg, #111317 0%, #1d222c 100%);
+    color: #ffffff; border: 1px solid rgba(198, 242, 78, 0.3); border-radius: 20px;
+    padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .ig-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ig-mini-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
@@ -1864,6 +1908,60 @@
       </div>
     </section>
 
+        <!-- ==================== LIVE FACEBOOK & INSTAGRAM FEED ==================== -->
+    <section id="social-feed" aria-label="أحدث منشورات فيسبوك وإنستجرام">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          <span data-ar="أحدث المنشورات (فيسبوك وإنستجرام)" data-en="Latest on Facebook & Instagram">أحدث المنشورات (فيسبوك وإنستجرام)</span>
+        </h2>
+        <div class="social-tabs" id="socialTabs" style="display:none;">
+          <button class="social-tab active" data-plat="all" type="button" data-ar="الكل" data-en="All">الكل</button>
+          <button class="social-tab" data-plat="instagram" type="button">Instagram</button>
+          <button class="social-tab" data-plat="facebook" type="button">Facebook</button>
+        </div>
+      </div>
+
+      <div id="socialDynamicMount"></div>
+
+      <div class="social-fallback" id="socialFallback">
+        <div class="social-embed-card">
+          <div class="social-embed-head">
+            <strong data-ar="صفحة فيسبوك · AdamSamerOfficial" data-en="Facebook Page · AdamSamerOfficial">صفحة فيسبوك · AdamSamerOfficial</strong>
+            <a href="https://www.facebook.com/AdamSamerOfficial/" target="_blank" rel="me noopener" data-ar="فتح الصفحة ←" data-en="Open Page →">فتح الصفحة ←</a>
+          </div>
+          <div class="fb-iframe-wrap">
+            <iframe
+              title="صفحة آدم سمير الرسمية على فيسبوك"
+              src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FAdamSamerOfficial%2F&tabs=timeline&width=500&height=420&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"
+              scrolling="no" frameborder="0" allowfullscreen="true"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="ig-showcase">
+          <div>
+            <span class="offer-kicker" dir="ltr">@adamsamir.off</span>
+            <h3 style="font-size:20px;font-weight:900;margin-top:10px;color:#fff;" data-ar="تابع أحدث الأعمال على إنستجرام" data-en="Follow Latest Work on Instagram">تابع أحدث الأعمال على إنستجرام</h3>
+            <p style="font-size:13px;color:rgba(255,255,255,.7);margin-top:6px;line-height:1.6;" data-ar="تصميمات سوشيال ميديا، ريلز كواليس الشغل، وبوسترات جديدة باستمرار." data-en="Fresh social media visuals, reels, and posters posted regularly.">تصميمات سوشيال ميديا، ريلز كواليس الشغل، وبوسترات جديدة باستمرار.</p>
+          </div>
+          <div class="ig-mini-grid">
+            <img src="assets/catalogs/education/002.jpg" alt="Instagram preview 1" loading="lazy">
+            <img src="assets/catalogs/beauty/003.jpg" alt="Instagram preview 2" loading="lazy">
+            <img src="assets/catalogs/football/002.jpg" alt="Instagram preview 3" loading="lazy">
+            <img src="assets/catalogs/gaming/001.jpg" alt="Instagram preview 4" loading="lazy">
+            <img src="assets/catalogs/digital/001.jpg" alt="Instagram preview 5" loading="lazy">
+            <img src="assets/catalogs/local/001.jpg" alt="Instagram preview 6" loading="lazy">
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="offer-btn" href="https://www.instagram.com/adamsamir.off/" target="_blank" rel="me noopener" data-ar="فتح إنستجرام ←" data-en="Open Instagram →">فتح إنستجرام ←</a>
+            <a class="offer-btn" style="background:rgba(255,255,255,.12);color:#fff;" href="https://www.facebook.com/AdamSamerOfficial/" target="_blank" rel="me noopener" data-ar="فتح فيسبوك" data-en="Open Facebook">فتح فيسبوك</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== PRESS COVERAGE ==================== -->
     <section id="press" aria-label="في الإعلام">
       <div class="sec-head">
@@ -2131,7 +2229,47 @@
     if (addBtn) {
       const key = addBtn.getAttribute('data-add-item');
       if (briefItems.has(key)) briefItems.delete(key); else briefItems.add(key);
-      syncBriefUI();
+        // Auto-load synced Facebook & Instagram feed from assets/social-feed.json (populated by GitHub Actions)
+  (async function loadSocialFeed() {
+    try {
+      const res = await fetch('assets/social-feed.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const allPosts = [...(data.instagram || []), ...(data.facebook || [])]
+        .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+      if (!allPosts.length) return;
+
+      const mount = document.getElementById('socialDynamicMount');
+      const fallback = document.getElementById('socialFallback');
+      const tabs = document.getElementById('socialTabs');
+      fallback.style.display = 'none';
+      tabs.style.display = 'flex';
+
+      let currentPlat = 'all';
+      function drawSocial() {
+        const list = currentPlat === 'all' ? allPosts : allPosts.filter(p => p.platform === currentPlat);
+        mount.innerHTML = `<div class="social-live-grid">${list.slice(0, 8).map(p => `
+          <a class="social-post-card" href="${p.url}" target="_blank" rel="noopener">
+            <div class="social-post-img">
+              ${p.image ? `<img src="${p.image}" alt="${p.platform} post" loading="lazy">` : ''}
+              <span class="social-plat-badge">${p.platform === 'instagram' ? 'Instagram' : 'Facebook'}</span>
+            </div>
+            <div class="social-post-body">${p.text || (p.platform === 'instagram' ? '@adamsamir.off' : 'AdamSamerOfficial')}</div>
+          </a>`).join('')}</div>`;
+      }
+
+      tabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.social-tab');
+        if (!btn) return;
+        tabs.querySelectorAll('.social-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPlat = btn.getAttribute('data-plat');
+        drawSocial();
+      });
+      drawSocial();
+    } catch (_) {}
+  })();
+  syncBriefUI();
       renderCatalog();
       return;
     }
@@ -2139,7 +2277,47 @@
     const remBtn = e.target.closest('[data-remove-item]');
     if (remBtn) {
       briefItems.delete(remBtn.getAttribute('data-remove-item'));
-      syncBriefUI();
+        // Auto-load synced Facebook & Instagram feed from assets/social-feed.json (populated by GitHub Actions)
+  (async function loadSocialFeed() {
+    try {
+      const res = await fetch('assets/social-feed.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const allPosts = [...(data.instagram || []), ...(data.facebook || [])]
+        .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+      if (!allPosts.length) return;
+
+      const mount = document.getElementById('socialDynamicMount');
+      const fallback = document.getElementById('socialFallback');
+      const tabs = document.getElementById('socialTabs');
+      fallback.style.display = 'none';
+      tabs.style.display = 'flex';
+
+      let currentPlat = 'all';
+      function drawSocial() {
+        const list = currentPlat === 'all' ? allPosts : allPosts.filter(p => p.platform === currentPlat);
+        mount.innerHTML = `<div class="social-live-grid">${list.slice(0, 8).map(p => `
+          <a class="social-post-card" href="${p.url}" target="_blank" rel="noopener">
+            <div class="social-post-img">
+              ${p.image ? `<img src="${p.image}" alt="${p.platform} post" loading="lazy">` : ''}
+              <span class="social-plat-badge">${p.platform === 'instagram' ? 'Instagram' : 'Facebook'}</span>
+            </div>
+            <div class="social-post-body">${p.text || (p.platform === 'instagram' ? '@adamsamir.off' : 'AdamSamerOfficial')}</div>
+          </a>`).join('')}</div>`;
+      }
+
+      tabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.social-tab');
+        if (!btn) return;
+        tabs.querySelectorAll('.social-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPlat = btn.getAttribute('data-plat');
+        drawSocial();
+      });
+      drawSocial();
+    } catch (_) {}
+  })();
+  syncBriefUI();
       renderCatalog();
       return;
     }
@@ -2170,7 +2348,47 @@
   // Open Brief modal triggers
   ['openBriefBtn', 'statusBriefTrigger', 'orderBarBtn', 'bnavBrief'].forEach(id => {
     document.getElementById(id).addEventListener('click', () => {
-      syncBriefUI();
+        // Auto-load synced Facebook & Instagram feed from assets/social-feed.json (populated by GitHub Actions)
+  (async function loadSocialFeed() {
+    try {
+      const res = await fetch('assets/social-feed.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const allPosts = [...(data.instagram || []), ...(data.facebook || [])]
+        .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+      if (!allPosts.length) return;
+
+      const mount = document.getElementById('socialDynamicMount');
+      const fallback = document.getElementById('socialFallback');
+      const tabs = document.getElementById('socialTabs');
+      fallback.style.display = 'none';
+      tabs.style.display = 'flex';
+
+      let currentPlat = 'all';
+      function drawSocial() {
+        const list = currentPlat === 'all' ? allPosts : allPosts.filter(p => p.platform === currentPlat);
+        mount.innerHTML = `<div class="social-live-grid">${list.slice(0, 8).map(p => `
+          <a class="social-post-card" href="${p.url}" target="_blank" rel="noopener">
+            <div class="social-post-img">
+              ${p.image ? `<img src="${p.image}" alt="${p.platform} post" loading="lazy">` : ''}
+              <span class="social-plat-badge">${p.platform === 'instagram' ? 'Instagram' : 'Facebook'}</span>
+            </div>
+            <div class="social-post-body">${p.text || (p.platform === 'instagram' ? '@adamsamir.off' : 'AdamSamerOfficial')}</div>
+          </a>`).join('')}</div>`;
+      }
+
+      tabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.social-tab');
+        if (!btn) return;
+        tabs.querySelectorAll('.social-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPlat = btn.getAttribute('data-plat');
+        drawSocial();
+      });
+      drawSocial();
+    } catch (_) {}
+  })();
+  syncBriefUI();
       briefModal.showModal();
     });
   });
@@ -2262,10 +2480,90 @@
       el.textContent = el.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en');
     });
     animatedWord.textContent = (lang === 'ar' ? wordsAr : wordsEn)[0];
-    syncBriefUI();
+      // Auto-load synced Facebook & Instagram feed from assets/social-feed.json (populated by GitHub Actions)
+  (async function loadSocialFeed() {
+    try {
+      const res = await fetch('assets/social-feed.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const allPosts = [...(data.instagram || []), ...(data.facebook || [])]
+        .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+      if (!allPosts.length) return;
+
+      const mount = document.getElementById('socialDynamicMount');
+      const fallback = document.getElementById('socialFallback');
+      const tabs = document.getElementById('socialTabs');
+      fallback.style.display = 'none';
+      tabs.style.display = 'flex';
+
+      let currentPlat = 'all';
+      function drawSocial() {
+        const list = currentPlat === 'all' ? allPosts : allPosts.filter(p => p.platform === currentPlat);
+        mount.innerHTML = `<div class="social-live-grid">${list.slice(0, 8).map(p => `
+          <a class="social-post-card" href="${p.url}" target="_blank" rel="noopener">
+            <div class="social-post-img">
+              ${p.image ? `<img src="${p.image}" alt="${p.platform} post" loading="lazy">` : ''}
+              <span class="social-plat-badge">${p.platform === 'instagram' ? 'Instagram' : 'Facebook'}</span>
+            </div>
+            <div class="social-post-body">${p.text || (p.platform === 'instagram' ? '@adamsamir.off' : 'AdamSamerOfficial')}</div>
+          </a>`).join('')}</div>`;
+      }
+
+      tabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.social-tab');
+        if (!btn) return;
+        tabs.querySelectorAll('.social-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPlat = btn.getAttribute('data-plat');
+        drawSocial();
+      });
+      drawSocial();
+    } catch (_) {}
+  })();
+  syncBriefUI();
     renderCatalog();
   });
 
+    // Auto-load synced Facebook & Instagram feed from assets/social-feed.json (populated by GitHub Actions)
+  (async function loadSocialFeed() {
+    try {
+      const res = await fetch('assets/social-feed.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const allPosts = [...(data.instagram || []), ...(data.facebook || [])]
+        .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+      if (!allPosts.length) return;
+
+      const mount = document.getElementById('socialDynamicMount');
+      const fallback = document.getElementById('socialFallback');
+      const tabs = document.getElementById('socialTabs');
+      fallback.style.display = 'none';
+      tabs.style.display = 'flex';
+
+      let currentPlat = 'all';
+      function drawSocial() {
+        const list = currentPlat === 'all' ? allPosts : allPosts.filter(p => p.platform === currentPlat);
+        mount.innerHTML = `<div class="social-live-grid">${list.slice(0, 8).map(p => `
+          <a class="social-post-card" href="${p.url}" target="_blank" rel="noopener">
+            <div class="social-post-img">
+              ${p.image ? `<img src="${p.image}" alt="${p.platform} post" loading="lazy">` : ''}
+              <span class="social-plat-badge">${p.platform === 'instagram' ? 'Instagram' : 'Facebook'}</span>
+            </div>
+            <div class="social-post-body">${p.text || (p.platform === 'instagram' ? '@adamsamir.off' : 'AdamSamerOfficial')}</div>
+          </a>`).join('')}</div>`;
+      }
+
+      tabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.social-tab');
+        if (!btn) return;
+        tabs.querySelectorAll('.social-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPlat = btn.getAttribute('data-plat');
+        drawSocial();
+      });
+      drawSocial();
+    } catch (_) {}
+  })();
   syncBriefUI();
   renderCatalog();
 })();

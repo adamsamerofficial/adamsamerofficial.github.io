@@ -1,0 +1,88 @@
+name: Sync Facebook & Instagram Feed
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest Facebook Page & Instagram posts
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const token = process.env.META_ACCESS_TOKEN;
+            const fbId = process.env.FB_PAGE_ID;
+            const igId = process.env.IG_USER_ID;
+
+            async function run() {
+              const out = { updatedAt: new Date().toISOString(), facebook: [], instagram: [] };
+              if (!token) {
+                console.log("META_ACCESS_TOKEN not configured yet; skipping fetch.");
+                process.exit(0);
+              }
+              if (fbId) {
+                const fbUrl = `https://graph.facebook.com/v21.0/${encodeURIComponent(fbId)}/posts?fields=id,message,created_time,full_picture,permalink_url&limit=8&access_token=${encodeURIComponent(token)}`;
+                const res = await fetch(fbUrl);
+                const data = await res.json();
+                if (Array.isArray(data.data)) {
+                  out.facebook = data.data
+                    .filter(p => p.full_picture || p.message)
+                    .map(p => ({
+                      id: p.id,
+                      platform: "facebook",
+                      text: (p.message || "").slice(0, 180),
+                      image: p.full_picture || "",
+                      url: p.permalink_url || "https://www.facebook.com/AdamSamerOfficial/",
+                      date: p.created_time || ""
+                    }));
+                } else {
+                  console.warn("Facebook API response:", JSON.stringify(data.error || data));
+                }
+              }
+              if (igId) {
+                const igUrl = `https://graph.facebook.com/v21.0/${encodeURIComponent(igId)}/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp&limit=8&access_token=${encodeURIComponent(token)}`;
+                const res = await fetch(igUrl);
+                const data = await res.json();
+                if (Array.isArray(data.data)) {
+                  out.instagram = data.data.map(p => ({
+                    id: p.id,
+                    platform: "instagram",
+                    text: (p.caption || "").slice(0, 180),
+                    image: p.media_type === "VIDEO" ? (p.thumbnail_url || "") : (p.media_url || ""),
+                    url: p.permalink || "https://www.instagram.com/adamsamir.off/",
+                    date: p.timestamp || ""
+                  }));
+                } else {
+                  console.warn("Instagram API response:", JSON.stringify(data.error || data));
+                }
+              }
+              fs.writeFileSync("assets/social-feed.json", JSON.stringify(out, null, 2));
+              console.log(`Synced ${out.facebook.length} FB posts and ${out.instagram.length} IG posts.`);
+            }
+            run().catch(err => { console.error(err); process.exit(1); });
+          '
+
+      - name: Commit updated social feed if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet assets/social-feed.json; then
+            git add assets/social-feed.json
+            git commit -m "Auto-sync latest Facebook & Instagram posts"
+            git push
+          else
+            echo "No new social posts to commit."
+          fi
