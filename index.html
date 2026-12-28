@@ -2084,6 +2084,7 @@
           <a href="/qr/"><span>📱</span><span>مولّد QR Code مجاني<small>بدون علامة مائية · تحميل PNG</small></span></a>
           <a href="/compress/"><span>🗜️</span><span>ضغط وتحويل الصور<small>تحويل لـ WebP وتقليل الحجم 80%</small></span></a>
           <a href="/wa/"><span>💬</span><span>مولّد رابط واتساب<small>لينك wa.me برسالة ترحيب جاهزة</small></span></a>
+          <a href="/preview/"><span>📸</span><span>معاينة بوست إنستجرام<small>شوف تصميمك قبل النشر وحمّل الموك أب</small></span></a>
         </div>
       </div>
       <a href="/blog/" data-ar="المدونة" data-en="Blog">المدونة</a>
@@ -2091,6 +2092,7 @@
     </nav>
 
     <div class="top-actions">
+      <button class="icon-btn" id="pwaInstallBtn" type="button" style="display:none;background:var(--brand);color:var(--brand-ink);border-color:var(--brand);" aria-label="تثبيت التطبيق"><span data-ar="ثبّت 📲" data-en="Install 📲">ثبّت 📲</span></button>
       <button class="icon-btn" id="langToggle" type="button" aria-label="تغيير اللغة">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         <span id="langLabel">EN</span>
@@ -2819,7 +2821,7 @@
 <!-- ==================== MOBILE FREE TOOLS BOTTOM SHEET ==================== -->
 <dialog class="modal" id="toolsSheet">
   <div class="modal-head">
-    <h3 data-ar="أدوات آدم سمير المجانية (7 أدوات)" data-en="Free Designer Tools (7)">أدوات آدم سمير المجانية (7 أدوات)</h3>
+    <h3 data-ar="أدوات آدم سمير المجانية (8 أدوات)" data-en="Free Designer Tools (8)">أدوات آدم سمير المجانية (8 أدوات)</h3>
     <button class="modal-close" type="button" data-close="toolsSheet" aria-label="إغلاق">×</button>
   </div>
   <div class="modal-body" style="gap:8px;">
@@ -2830,6 +2832,7 @@
     <a class="brief-item" href="/qr/"><span>📱 مولّد QR Code مجاني</span><span style="color:var(--brand);">←</span></a>
     <a class="brief-item" href="/compress/"><span>🗜️ ضغط وتحويل الصور (WebP)</span><span style="color:var(--brand);">←</span></a>
     <a class="brief-item" href="/wa/"><span>💬 مولّد رابط واتساب مباشر</span><span style="color:var(--brand);">←</span></a>
+    <a class="brief-item" href="/preview/"><span>📸 معاينة بوست إنستجرام قبل النشر</span><span style="color:var(--brand);">←</span></a>
   </div>
 </dialog>
 
@@ -3269,6 +3272,34 @@
     const toolsSheet = document.getElementById('toolsSheet');
   document.getElementById('bnavTools')?.addEventListener('click', () => toolsSheet?.showModal());
   toolsSheet?.addEventListener('click', (e) => { if (e.target === toolsSheet) toolsSheet.close(); });
+    // Smart PWA Install Prompt Handler
+  let deferredInstall = null;
+  const pwaBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+  });
+  pwaBtn?.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    pwaBtn.style.display = 'none';
+  });
+
+  // GA4 Analytics Hook (set ADAM_GA_ID to your G-XXXXXXXXXX ID to activate)
+  window.ADAM_GA_ID = window.ADAM_GA_ID || '';
+  if (window.ADAM_GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.ADAM_GA_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', window.ADAM_GA_ID);
+  }
   syncBriefUI();
       briefModal.showModal();
     });
@@ -3388,6 +3419,34 @@
     const toolsSheet = document.getElementById('toolsSheet');
   document.getElementById('bnavTools')?.addEventListener('click', () => toolsSheet?.showModal());
   toolsSheet?.addEventListener('click', (e) => { if (e.target === toolsSheet) toolsSheet.close(); });
+    // Smart PWA Install Prompt Handler
+  let deferredInstall = null;
+  const pwaBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+  });
+  pwaBtn?.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    pwaBtn.style.display = 'none';
+  });
+
+  // GA4 Analytics Hook (set ADAM_GA_ID to your G-XXXXXXXXXX ID to activate)
+  window.ADAM_GA_ID = window.ADAM_GA_ID || '';
+  if (window.ADAM_GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.ADAM_GA_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', window.ADAM_GA_ID);
+  }
   syncBriefUI();
       renderCatalog();
       return;
@@ -3639,6 +3698,34 @@
     const toolsSheet = document.getElementById('toolsSheet');
   document.getElementById('bnavTools')?.addEventListener('click', () => toolsSheet?.showModal());
   toolsSheet?.addEventListener('click', (e) => { if (e.target === toolsSheet) toolsSheet.close(); });
+    // Smart PWA Install Prompt Handler
+  let deferredInstall = null;
+  const pwaBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+  });
+  pwaBtn?.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    pwaBtn.style.display = 'none';
+  });
+
+  // GA4 Analytics Hook (set ADAM_GA_ID to your G-XXXXXXXXXX ID to activate)
+  window.ADAM_GA_ID = window.ADAM_GA_ID || '';
+  if (window.ADAM_GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.ADAM_GA_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', window.ADAM_GA_ID);
+  }
   syncBriefUI();
       briefModal.showModal();
     });
@@ -3758,6 +3845,34 @@
     const toolsSheet = document.getElementById('toolsSheet');
   document.getElementById('bnavTools')?.addEventListener('click', () => toolsSheet?.showModal());
   toolsSheet?.addEventListener('click', (e) => { if (e.target === toolsSheet) toolsSheet.close(); });
+    // Smart PWA Install Prompt Handler
+  let deferredInstall = null;
+  const pwaBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+  });
+  pwaBtn?.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    pwaBtn.style.display = 'none';
+  });
+
+  // GA4 Analytics Hook (set ADAM_GA_ID to your G-XXXXXXXXXX ID to activate)
+  window.ADAM_GA_ID = window.ADAM_GA_ID || '';
+  if (window.ADAM_GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.ADAM_GA_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', window.ADAM_GA_ID);
+  }
   syncBriefUI();
       renderCatalog();
       return;
@@ -4032,6 +4147,34 @@
     const toolsSheet = document.getElementById('toolsSheet');
   document.getElementById('bnavTools')?.addEventListener('click', () => toolsSheet?.showModal());
   toolsSheet?.addEventListener('click', (e) => { if (e.target === toolsSheet) toolsSheet.close(); });
+    // Smart PWA Install Prompt Handler
+  let deferredInstall = null;
+  const pwaBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+  });
+  pwaBtn?.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    pwaBtn.style.display = 'none';
+  });
+
+  // GA4 Analytics Hook (set ADAM_GA_ID to your G-XXXXXXXXXX ID to activate)
+  window.ADAM_GA_ID = window.ADAM_GA_ID || '';
+  if (window.ADAM_GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.ADAM_GA_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', window.ADAM_GA_ID);
+  }
   syncBriefUI();
       briefModal.showModal();
     });
@@ -4151,6 +4294,34 @@
     const toolsSheet = document.getElementById('toolsSheet');
   document.getElementById('bnavTools')?.addEventListener('click', () => toolsSheet?.showModal());
   toolsSheet?.addEventListener('click', (e) => { if (e.target === toolsSheet) toolsSheet.close(); });
+    // Smart PWA Install Prompt Handler
+  let deferredInstall = null;
+  const pwaBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+  });
+  pwaBtn?.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    pwaBtn.style.display = 'none';
+  });
+
+  // GA4 Analytics Hook (set ADAM_GA_ID to your G-XXXXXXXXXX ID to activate)
+  window.ADAM_GA_ID = window.ADAM_GA_ID || '';
+  if (window.ADAM_GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.ADAM_GA_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', window.ADAM_GA_ID);
+  }
   syncBriefUI();
       briefModal.showModal();
     });
@@ -4486,6 +4657,34 @@
     const toolsSheet = document.getElementById('toolsSheet');
   document.getElementById('bnavTools')?.addEventListener('click', () => toolsSheet?.showModal());
   toolsSheet?.addEventListener('click', (e) => { if (e.target === toolsSheet) toolsSheet.close(); });
+    // Smart PWA Install Prompt Handler
+  let deferredInstall = null;
+  const pwaBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+  });
+  pwaBtn?.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    pwaBtn.style.display = 'none';
+  });
+
+  // GA4 Analytics Hook (set ADAM_GA_ID to your G-XXXXXXXXXX ID to activate)
+  window.ADAM_GA_ID = window.ADAM_GA_ID || '';
+  if (window.ADAM_GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.ADAM_GA_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', window.ADAM_GA_ID);
+  }
   syncBriefUI();
       briefModal.showModal();
     });
@@ -4605,6 +4804,34 @@
     const toolsSheet = document.getElementById('toolsSheet');
   document.getElementById('bnavTools')?.addEventListener('click', () => toolsSheet?.showModal());
   toolsSheet?.addEventListener('click', (e) => { if (e.target === toolsSheet) toolsSheet.close(); });
+    // Smart PWA Install Prompt Handler
+  let deferredInstall = null;
+  const pwaBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+  });
+  pwaBtn?.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    pwaBtn.style.display = 'none';
+  });
+
+  // GA4 Analytics Hook (set ADAM_GA_ID to your G-XXXXXXXXXX ID to activate)
+  window.ADAM_GA_ID = window.ADAM_GA_ID || '';
+  if (window.ADAM_GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.ADAM_GA_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', window.ADAM_GA_ID);
+  }
   syncBriefUI();
     renderCatalog();
   });
@@ -4852,6 +5079,34 @@
     const toolsSheet = document.getElementById('toolsSheet');
   document.getElementById('bnavTools')?.addEventListener('click', () => toolsSheet?.showModal());
   toolsSheet?.addEventListener('click', (e) => { if (e.target === toolsSheet) toolsSheet.close(); });
+    // Smart PWA Install Prompt Handler
+  let deferredInstall = null;
+  const pwaBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+  });
+  pwaBtn?.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    pwaBtn.style.display = 'none';
+  });
+
+  // GA4 Analytics Hook (set ADAM_GA_ID to your G-XXXXXXXXXX ID to activate)
+  window.ADAM_GA_ID = window.ADAM_GA_ID || '';
+  if (window.ADAM_GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.ADAM_GA_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', window.ADAM_GA_ID);
+  }
   syncBriefUI();
       briefModal.showModal();
     });
@@ -4971,6 +5226,34 @@
     const toolsSheet = document.getElementById('toolsSheet');
   document.getElementById('bnavTools')?.addEventListener('click', () => toolsSheet?.showModal());
   toolsSheet?.addEventListener('click', (e) => { if (e.target === toolsSheet) toolsSheet.close(); });
+    // Smart PWA Install Prompt Handler
+  let deferredInstall = null;
+  const pwaBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+  });
+  pwaBtn?.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    pwaBtn.style.display = 'none';
+  });
+
+  // GA4 Analytics Hook (set ADAM_GA_ID to your G-XXXXXXXXXX ID to activate)
+  window.ADAM_GA_ID = window.ADAM_GA_ID || '';
+  if (window.ADAM_GA_ID) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.ADAM_GA_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', window.ADAM_GA_ID);
+  }
   syncBriefUI();
   renderCatalog();
 })();
