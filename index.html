@@ -651,7 +651,7 @@
     align-items: center;
     gap: 8px;
     overflow-x: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none;
   }
 
   @media (min-width: 900px) {
@@ -1560,6 +1560,18 @@
   }
   .ig-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .ig-mini-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
+  .cat-bar::-webkit-scrollbar { display: none; }
+  @media (max-width: 600px) { .status-copy small { display: none; } }
+  .offer-stat { font-size: 16px !important; white-space: nowrap; }
+  .fb-showcase-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    justify-content: space-between; gap: 16px;
+  }
+  .fb-profile-row { display: flex; align-items: center; gap: 14px; }
+  .fb-avatar { width: 56px; height: 56px; border-radius: 16px; object-fit: cover; border: 2px solid var(--lime-deep); flex-shrink: 0; }
+  .fb-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .fb-mini-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
@@ -1925,18 +1937,27 @@
       <div id="socialDynamicMount"></div>
 
       <div class="social-fallback" id="socialFallback">
-        <div class="social-embed-card">
-          <div class="social-embed-head">
-            <strong data-ar="صفحة فيسبوك · AdamSamerOfficial" data-en="Facebook Page · AdamSamerOfficial">صفحة فيسبوك · AdamSamerOfficial</strong>
-            <a href="https://www.facebook.com/AdamSamerOfficial/" target="_blank" rel="me noopener" data-ar="فتح الصفحة ←" data-en="Open Page →">فتح الصفحة ←</a>
+                <div class="fb-showcase-card">
+          <div>
+            <div class="fb-profile-row">
+              <img class="fb-avatar" src="assets/about/adam-portrait.jpg" alt="Adam Samir Facebook Page" loading="lazy">
+              <div>
+                <div style="font-size:17px;font-weight:900;color:var(--ink);" data-ar="آدم سمير · الصفحة الرسمية" data-en="Adam Samir · Official Page">آدم سمير · الصفحة الرسمية</div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--lime-deep);" dir="ltr">facebook.com/AdamSamerOfficial</div>
+              </div>
+            </div>
+            <p style="font-size:13px;color:var(--ink-soft);margin-top:12px;line-height:1.65;" data-ar="أحدث المنشورات، عروض الباقات الشهرية، وتحديثات الشغل الجديدة على صفحة فيسبوك الرسمية." data-en="Latest posts, monthly package offers, and new design updates on the official Facebook page.">أحدث المنشورات، عروض الباقات الشهرية، وتحديثات الشغل الجديدة على صفحة فيسبوك الرسمية.</p>
           </div>
-          <div class="fb-iframe-wrap">
-            <iframe
-              title="صفحة آدم سمير الرسمية على فيسبوك"
-              src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FAdamSamerOfficial%2F&tabs=timeline&width=500&height=420&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"
-              scrolling="no" frameborder="0" allowfullscreen="true"
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              loading="lazy"></iframe>
+          <div class="fb-mini-grid">
+            <img src="assets/catalogs/beauty/001.jpg" alt="Facebook preview 1" loading="lazy">
+            <img src="assets/catalogs/education/003.jpg" alt="Facebook preview 2" loading="lazy">
+            <img src="assets/catalogs/football/003.jpg" alt="Facebook preview 3" loading="lazy">
+            <img src="assets/catalogs/seasonal/001.jpg" alt="Facebook preview 4" loading="lazy">
+            <img src="assets/catalogs/hire-me/001.jpg" alt="Facebook preview 5" loading="lazy">
+            <img src="assets/catalogs/digital/002.jpg" alt="Facebook preview 6" loading="lazy">
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="offer-btn" style="background:var(--brand);color:var(--brand-ink);" href="https://www.facebook.com/AdamSamerOfficial/" target="_blank" rel="me noopener" data-ar="فتح صفحة فيسبوك ←" data-en="Open Facebook Page →">فتح صفحة فيسبوك ←</a>
           </div>
         </div>
 
@@ -1975,15 +1996,15 @@
       <div class="press-grid">
         <a class="press-card" href="https://exteranews.com/%d8%a2%d8%af%d9%85-%d8%b3%d9%85%d9%8a%d8%b1-%d8%b9%d8%a8%d8%af%d8%a7%d9%84%d9%84%d9%87-%d9%85%d9%86-%d9%87%d9%88%d8%a7%d9%8a%d8%a9-%d8%a8%d8%af%d8%a3%d8%aa-%d9%81%d9%8a-2016-%d8%a5%d9%84%d9%89/" target="_blank" rel="noopener">
           <div class="press-src"><span>اكستيرا نيوز · Extera News</span><span>2026</span></div>
-          <div class="press-title">آدم سمير عبدالله: من هواية بدأت في 2016 إلى أكثر من 2000 مشروع و500 عميل</div>
+          <div class="press-title" data-ar="آدم سمير عبدالله: من هواية بدأت في 2016 إلى أكثر من 2000 مشروع و500 عميل" data-en="Adam Samir Abdallah: From a 2016 hobby to 2000+ projects and 500+ clients">آدم سمير عبدالله: من هواية بدأت في 2016 إلى أكثر من 2000 مشروع و500 عميل</div>
         </a>
         <a class="press-card" href="https://alqaheratimes.com/2926/" target="_blank" rel="noopener">
           <div class="press-src"><span>القاهرة تايمز · Al Qahera Times</span><span>2024</span></div>
-          <div class="press-title">حوار حول رحلة التصميم الجرافيكي وبناء الهوية البصرية للسوشيال ميديا</div>
+          <div class="press-title" data-ar="حوار حول رحلة التصميم الجرافيكي وبناء الهوية البصرية للسوشيال ميديا" data-en="Interview on graphic design journey and visual identity for social media">حوار حول رحلة التصميم الجرافيكي وبناء الهوية البصرية للسوشيال ميديا</div>
         </a>
         <a class="press-card" href="https://www.youm7.com/story/2022/4/2/%D8%A2%D8%AF%D9%85-%D9%8A%D8%A8%D8%AF%D8%B9-%D9%81%D9%89-%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D9%81%D9%8A%D9%83-%D9%84%D9%84%D9%86%D8%AC%D9%88%D9%85/5713129" target="_blank" rel="noopener">
           <div class="press-src"><span>اليوم السابع · Youm7</span><span>2022</span></div>
-          <div class="press-title">آدم يبدع في تصميمات الجرافيك للنجوم ولاعبي كرة القدم</div>
+          <div class="press-title" data-ar="آدم يبدع في تصميمات الجرافيك للنجوم ولاعبي كرة القدم" data-en="Adam excels in graphic design posters for celebrities and football stars">آدم يبدع في تصميمات الجرافيك للنجوم ولاعبي كرة القدم</div>
         </a>
       </div>
     </section>
