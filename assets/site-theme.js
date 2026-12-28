@@ -89,3 +89,17 @@
     requestAnimationFrame(loop);
   });
 })();
+/* Google Analytics 4 (G-2C73WP6ZG9) across all subpages */
+(function () {
+  if (window.__adamGaLoaded) return;
+  window.__adamGaLoaded = true;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2C73WP6ZG9';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-2C73WP6ZG9');
+})();
