@@ -2250,27 +2250,125 @@
       </div>
     </section>
 
-        <!-- ==================== SEO FAQ SECTION ==================== -->
+            <!-- ==================== SEO FAQ SECTION (90 QUESTIONS) ==================== -->
     <section id="faq" aria-label="الأسئلة الشائعة">
       <div class="sec-head">
         <h2 class="sec-title">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span data-ar="الأسئلة الشائعة" data-en="Frequently Asked Questions">الأسئلة الشائعة</span>
+          <span data-ar="الأسئلة الشائعة (90 سؤال وجواب)" data-en="Frequently Asked Questions (90 Q&As)">الأسئلة الشائعة (90 سؤال وجواب)</span>
         </h2>
+        <span class="sec-count" id="faqVisibleCount">90 سؤال</span>
       </div>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary data-ar="كم سعر التصميم الواحد عند آدم سمير؟" data-en="How much does a single graphic design cost?">كم سعر التصميم الواحد عند آدم سمير؟</summary>
-          <p data-ar="سعر أي تصميم جرافيكي (سوشيال ميديا، إعلان تجاري، جدول مراجعة، غلاف مذكرة A4، بوستر كرة قدم أو جيمينج) هو 110 جنيه مصري فقط للتصميم الواحد بجودة عالية." data-en="Every graphic design (social media, ad, print A4 cover, football or gaming poster) is a flat 110 EGP per design at full commercial resolution.">سعر أي تصميم جرافيكي (سوشيال ميديا، إعلان تجاري، جدول مراجعة، غلاف مذكرة A4، بوستر كرة قدم أو جيمينج) هو 110 جنيه مصري فقط للتصميم الواحد بجودة عالية.</p>
-        </details>
-        <details class="faq-item">
-          <summary data-ar="هل بتصمم للمدرسين والسناتر التعليمية وبراندات التجميل؟" data-en="Do you design for teachers, academies, and beauty brands?">هل بتصمم للمدرسين والسناتر التعليمية وبراندات التجميل؟</summary>
-          <p data-ar="نعم، عندي خبرة واسعة مع المدرسين والمنصات التعليمية (جداول، أغلفة مذكرات A4 للطباعة، فريمات بث مباشر ويوتيوب) بالإضافة لبراندات التجميل والعناية والمطاعم والمحلات." data-en="Yes, I specialize in teachers & education academies (schedules, print-ready A4 covers, stream overlays) as well as beauty brands, sports, and gaming.">نعم، عندي خبرة واسعة مع المدرسين والمنصات التعليمية (جداول، أغلفة مذكرات A4 للطباعة، فريمات بث مباشر ويوتيوب) بالإضافة لبراندات التجميل والعناية والمطاعم والمحلات.</p>
-        </details>
-        <details class="faq-item">
-          <summary data-ar="إزاي أطلب تصميم وأستلمه في قد إيه؟" data-en="How do I order a design and how fast is delivery?">إزاي أطلب تصميم وأستلمه في قد إيه؟</summary>
-          <p data-ar="اضغط (+) على أي تصميم يعجبك من الكتالوج أو استخدم حاسبة السعر، وابعتلي التفاصيل بالإيميل أو Instagram DM أو Fiverr/Mostaql، والتسليم بيكون سريع وبأعلى دقة للسوشيال ميديا أو الطباعة 300 DPI." data-en="Tap (+) on any design or use the instant calculator, send your brief via Email, Instagram DM, Fiverr, or Mostaql, and receive print-ready or social-ready files fast.">اضغط (+) على أي تصميم يعجبك من الكتالوج أو استخدم حاسبة السعر، وابعتلي التفاصيل بالإيميل أو Instagram DM أو Fiverr/Mostaql، والتسليم بيكون سريع وبأعلى دقة للسوشيال ميديا أو الطباعة 300 DPI.</p>
-        </details>
+
+      <div class="faq-controls">
+        <input type="search" id="faqSearch" class="faq-search-input" placeholder="ابحث في الـ 90 سؤال (مثلاً: سعر، واتساب، مذكرة، تجميل، طباعة)..." aria-label="بحث في الأسئلة الشائعة">
+        <div class="faq-cats" id="faqCats">
+          <button class="faq-cat active" data-fc="all" type="button">الكل (90)</button>
+          <button class="faq-cat" data-fc="pricing" type="button">الأسعار والطلب (15)</button>
+          <button class="faq-cat" data-fc="social" type="button">سوشيال وإعلانات (15)</button>
+          <button class="faq-cat" data-fc="education" type="button">المدرسين والسناتر (15)</button>
+          <button class="faq-cat" data-fc="beauty" type="button">التجميل والمنتجات (12)</button>
+          <button class="faq-cat" data-fc="sports" type="button">الكورة والجيمينج (11)</button>
+          <button class="faq-cat" data-fc="print" type="button">الطباعة وA4 (12)</button>
+          <button class="faq-cat" data-fc="delivery" type="button">التسليم وعن آدم (10)</button>
+        </div>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <details class="faq-item" data-faq-cat="pricing" open><summary>1. كم سعر التصميم الواحد عند آدم سمير؟</summary><p>سعر أي تصميم جرافيكي (سوشيال ميديا، إعلان، بوستر، جدول، أو غلاف A4) هو 110 جنيه مصري فقط للتصميم الواحد بأعلى دقة.</p></details>
+        <details class="faq-item" data-faq-cat="pricing"><summary>2. هل السعر 110 جنيه شامل التعديلات؟</summary><p>نعم، السعر يشمل تعديلات منطقية على التصميم حتى يصل للشكل النهائي الذي يرضيك تماماً.</p></details>
+        <details class="faq-item" data-faq-cat="pricing"><summary>3. هل يوجد خصم عند طلب أكثر من تصميم أو باقة شهرية؟</summary><p>يمكنك حساب تكلفة أي عدد مباشرة من حاسبة السعر في الموقع (110 ج.م للتصميم)، وللباقات الشهرية الكبيرة تواصل على واتساب 01220781329 للاتفاق على أفضل نظام يناسبك.</p></details>
+        <details class="faq-item" data-faq-cat="pricing"><summary>4. كيف أطلب تصميم جديد من آدم سمير؟</summary><p>اختر التصميم المشابه من الكتالوج بالضغط على (+) أو استخدم حاسبة السعر، ثم اضغط إرسال الطلب على واتساب 01220781329 مباشرة.</p></details>
+        <details class="faq-item" data-faq-cat="pricing"><summary>5. ما هي طرق الدفع المتاحة داخل مصر؟</summary><p>متاح التحويل عبر إنستاباي (InstaPay) وفودافون كاش والتحويل البنكي بكل سهولة.</p></details>
+        <details class="faq-item" data-faq-cat="pricing"><summary>6. هل متاح الدفع للعملاء من خارج مصر (السعودية، الإمارات، الخليج)؟</summary><p>نعم، يمكن للعملاء من خارج مصر الطلب والدفع بأمان عبر منصات Fiverr أو Mostaql أو التحويل الدولي.</p></details>
+        <details class="faq-item" data-faq-cat="pricing"><summary>7. هل أحتاج لدفع عربون قبل بدء التصميم؟</summary><p>في الطلبات الكبيرة أو الباقات الشهرية يتم الاتفاق على عربون بسيط لجدية الحجز، وفي التصميمات الفردية يتم الاتفاق بوضوح على واتساب قبل البدء.</p></details>
+        <details class="faq-item" data-faq-cat="pricing"><summary>8. هل يمكن طلب تصميم واحد فقط للتجربة؟</summary><p>بالتأكيد! يمكنك طلب تصميم واحد فقط بـ 110 ج.م لتجربة الجودة والأسلوب قبل حجز باقة أكبر.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>9. هل سعر تصميم الكاروسيل (Carousel) يحسب بالصورة؟</summary><p>نعم، كل سلايد في الكاروسيل يُحسب كتصميم مستقل بـ 110 ج.م لضمان نفس الاهتمام والتفاصيل في كل شريحة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>10. هل السعر يشمل البحث عن الصور الخام والخطوط؟</summary><p>نعم، أختار لك صور خام عالية الجودة وخطوط عربية وإنجليزية احترافية متناسقة مع هوية مشروعك دون أي تكلفة إضافية.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>11. ماذا أحتاج أن أرسل لك لبدء التصميم؟</summary><p>أرسل فقط النص المطلوب كتابته، اللوجو إن وجد، ألوان براندك المفضلة، وأي صورة أو مثال يعجبك من الكتالوج.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>12. هل تعمل بنظام الدوام الكامل أو التعاقد الشهري مع الشركات؟</summary><p>نعم، متاح للعمل الحر (Freelance) وللتعاقد الشهري أو الدوام الكامل عن بُعد أو في الإسكندرية.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>13. هل يوجد فرق في السعر بين التصميم العربي والإنجليزي؟</summary><p>لا، نفس السعر الثابت 110 ج.م سواء كان التصميم باللغة العربية أو الإنجليزية أو ثنائي اللغة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>14. هل يمكنك تقليد ستايل تصميم معين من الكتالوج لبراند جديد؟</summary><p>نعم، أقدر أستوحي نفس الروح البصرية والستايل وأعيد بنائه بالكامل بألوانك وهويتك بحيث يكون مميزاً لك وحدك.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>15. هل الأسعار تشمل التصميمات المستعجلة؟</summary><p>تواصل معي على واتساب 01220781329 وحدد موعد التسليم المطلوب وسأؤكد لك التوفر فوراً.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>16. ما هي أفضل مقاسات تصميمات إنستجرام وفيسبوك في 2026؟</summary><p>أفضل مقاس للتفاعل هو 1080×1350 بكسل (نسبة 4:5 طولي) لأنه يشغل مساحة أكبر على شاشة الموبايل، والمربع 1080×1080، والستوري 1080×1920.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>17. هل تصمم إعلانات ممولة (Performance Ads) مخصصة للمبيعات؟</summary><p>نعم، أركز في التصميم الإعلاني على التسلسل البصري (Visual Hierarchy) وإبراز العرض وسعر المنتج وزر الدعوة لاتخاذ إجراء لرفع معدل التحويل.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>18. هل تصمم ستوري إنستجرام وفيسبوك (Stories)؟</summary><p>نعم، أصمم ستوريز احترافية بمقاس 1080×1920 متناسقة مع بوستات صفحتك.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>19. هل تصمم أغلفة صفحات فيسبوك (Facebook Cover)؟</summary><p>نعم، بمقاس 851×315 مع مراعاة المنطقة الآمنة للموبايل والديسكتوب حتى لا يُقص أي نص.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>20. هل تصمم بنرات وقوالب للمتاجر الإلكترونية ومواقع الويب؟</summary><p>نعم، أصمم بنرات Hero وبنرات عروض لمتاجر Shopify وWooCommerce وSalla وZid.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>21. هل يمكن تصميم بوستات لمطاعم وكافيهات ومحال تجارية؟</summary><p>نعم، أصمم بوستات عروض ومنيوهات وإعلانات للمطاعم والكافيهات والبراندات المحلية بألوان جذابة تفتح الشهية وتلفت الانتباه.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>22. كيف تجعل التصميم متوافقاً مع هوية البراند؟</summary><p>ألتزم بألوانك الأساسية والثانوية وخطوطك ونبرة علامتك التجارية في كل بوست حتى يتعرف الجمهور على صفحتك فوراً.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>23. هل تساعدني في كتابة أو تنسيق النص (Copy) داخل التصميم؟</summary><p>نعم، أساعدك في اختصار وتنسيق الجمل والعناوين داخل البوست لتكون قوية ومقروءة وسريعة الفهم.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>24. هل تصمم حملات المواسم مثل رمضان والعيد والجمعة البيضاء والكريسماس؟</summary><p>نعم، لدي كتالوج كامل للتصميمات الموسمية (رمضان، عيد الفطر، عيد الأضحى، البلاك فرايداي، الصيف، الكريسماس ورأس السنة).</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>25. ما الفرق بين البوست العادي والتصميم الاحترافي؟</summary><p>التصميم الاحترافي يبني الفكرة قبل الشكل: يوازن الإضاءة والألوان والخطوط ويوجّه عين العميل للرسالة الأساسية في أول ثانيتين.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>26. هل تصمم بوستات LinkedIn للشركات والأفراد؟</summary><p>نعم، أصمم بوستات وكاروسيلات احترافية وأغلفة بروفايل لـ LinkedIn بأسلوب عصري ونظيف.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>27. هل تصمم إعلانات لمراكز طبية وعيادات؟</summary><p>نعم، بألوان هادئة وموثوقة تبرز التخصص الطبي والخدمات والمواعيد بوضوح.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>28. هل تصمم إعلانات عقارات وشركات سياحة؟</summary><p>نعم، أصمم بوستات عقارية وسياحية تبرز المزايا والسعر ونظام التقسيط بشكل مرتب وجذاب.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>29. هل يمكنني أخذ نفس التصميم بمقاسين (بوست وستوري)؟</summary><p>نعم، يمكن تجهيز نسخة بوست ونسخة ستوري متناسقتين بنفس الهوية.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="social"><summary>30. ما هي الأداة المجانية لمقاسات السوشيال ميديا على موقعك؟</summary><p>جهزت لك صفحة مجانية (/sizes/) فيها كل مقاسات 2026 بالبكسل لكل المنصات والطباعة مع زر نسخ فوري.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>31. هل تصمم جداول الحصص والمراجعات للمدرسين؟</summary><p>نعم، أصمم جداول مراجعات وجداول ليلة الامتحان ومواعيد السناتر واللايفات بخطوط واضحة وتنسيق منظم يسهل قراءته على الموبايل.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>32. هل تصمم أغلفة مذكرات وكتب خارجية للمدرسين؟</summary><p>نعم، أصمم أغلفة مذكرات A4 بالطول بجودة طباعة 300 DPI بأفكار فخمة ومبتكرة لكل المواد (عربي، إنجليزي، فيزياء، كيمياء، رياضيات، وغيرها).</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>33. هل تصمم فريمات بث مباشر (OBS / YouTube Stream Frames)؟</summary><p>نعم، أصمم فريمات بث مباشر 1920×1080 بشاشات كروما خضراء مضبوطة بالبكسل للمدرس والسبورة مع حسابات السوشيال ميديا.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>34. هل تصمم صور مصغرة (YouTube Thumbnails) لدروس المراجعات؟</summary><p>نعم، أصمم ثامبنيلز يوتيوب واضحة وجذابة ترفع نسبة النقر (CTR) على فيديوهات الشرح وليالي الامتحان.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>35. هل يمكن دمج صورة المدرس الحقيقية بشكل احترافي في الإعلان؟</summary><p>نعم، أقوم بقص الصورة بدقة وتوحيد الإضاءة والألوان (Color Grading & Retouching) ليظهر المدرس بشكل طبيعي وفخم داخل التصميم.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>36. هل تصمم بوسترات تحفيزية وإعلانات حجز للثانوية العامة والبكالوريا؟</summary><p>نعم، أصمم إعلانات فتح الحجز، المراجعات النهائية، الكورسات الأونلاين، والمنصات التعليمية.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>37. هل يمكن عمل سلسلة أغلفة لكل فروع المادة بألوان مختلفة؟</summary><p>نعم، يمكن تصميم طقم أغلفة موحد الستايل ومختلف الألوان لكل فرع (مثل: النصوص الشعرية، النصوص النثرية، النحو، البلاغة، القراءة، الإملاء).</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>38. هل تصمم شهادات تقدير للطلاب الأوائل؟</summary><p>نعم، أصمم شهادات تقدير جاهزة للطباعة أو النشر على السوشيال ميديا باسم المدرس والسنتر.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>39. هل تصمم إعلانات للأكاديميات ومراكز الكورسات؟</summary><p>نعم، لدي كتالوج تعليمي كامل يضم عشرات النماذج للمراكز التعليمية والأكاديميات والمدرسين.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>40. هل يمكن تعديل موعد أو سنتر في الجدول بعد التسليم؟</summary><p>نعم، أي تعديل بسيط في المواعيد أو الأرقام يتم تنفيذه بسرعة لتلحق تنشره للطلاب.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>41. ما هو مقاس غلاف المذكرة المناسب للمطبعة؟</summary><p>المقاس القياسي هو A4 (21×29.7 سم) بدقة 300 DPI أي 2480×3508 بكسل.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>42. هل تصمم تصميمات للتربية الدينية والقرآن الكريم؟</summary><p>نعم، بألوان هادئة ومريحة للعين وزخارف إسلامية ناعمة وخطوط عربية أصيلة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>43. هل تصمم كروت متابعة أو كروت حضور للسناتر؟</summary><p>نعم، أصمم كروت حضور ومتابعة جاهزة للطباعة بهوية المدرس.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>44. هل يمكن دمج لوجو المدرس في كل تصميماته؟</summary><p>بالتأكيد، يتم دمج اللوجو بألوان متناسقة مع خلفية كل تصميم للحفاظ على هوية بصرية موحدة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="education"><summary>45. هل تتعامل مع مدرسين من خارج الإسكندرية؟</summary><p>نعم، أتعامل مع مدرسين وسناتر ومنصات تعليمية من جميع محافظات مصر والوطن العربي أونلاين بالكامل.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>46. هل تصمم إعلانات لبراندات مستحضرات التجميل والعناية بالبشرة؟</summary><p>نعم، التجميل والعناية من أبرز تخصصاتي، ولدي مشاريع كاملة على Behance مثل حملة Lumeria Cosmetics.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>47. كيف تبرز فخامة منتج التجميل داخل التصميم؟</summary><p>باستخدام إضاءة استوديو ناعمة، خلفيات متناغمة، دمج عناصر طبيعية (مياه، زهور، حرير)، وخطوط أنيقة تعكس قيمة المنتج.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>48. هل يمكنك تحسين صورة المنتج المصورة بالموبايل قبل تصميم الإعلان؟</summary><p>نعم، أقوم بتنظيف الخلفية وتعديل الإضاءة والألوان وإضافة ظلال وانعكاسات واقعية لتبدو كتصوير استوديو.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>49. هل تصمم بوستات مقارنة أو شرح فوائد المنتج (Skincare Routine)؟</summary><p>نعم، أصمم إنفوجرافيك وبوستات شرح مكونات وطريقة الاستخدام بشكل أنيق وسهل القراءة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>50. هل تصمم إعلانات لعطور ومنتجات شعر ومكياج؟</summary><p>نعم، بتوجيه بصري فاخر يبرز زجاجة العطر أو المنتج بإضاءة سينمائية.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>51. هل تصمم عروض الباكدجات والخصومات لبراندات التجميل؟</summary><p>نعم، أصمم بوستات العروض والباندلز بحيث يظهر السعر قبل وبعد الخصم بشكل شيك وغير عشوائي.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>52. هل تصمم تصميمات لبراندات ملابس وأزياء محلية (Local Brands)؟</summary><p>نعم، أصمم كولكشنات الصيف والشتاء وإعلانات الإطلاق للبراندات المحلية.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>53. هل تراعي تناسق ألوان الـ Feed على إنستجرام للبراند؟</summary><p>نعم، عند تصميم مجموعة بوستات يتم توحيد باليت الألوان والخطوط ليظهر بروفايل إنستجرام متناسقاً وفخماً.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>54. هل تصمم ستيكرات وتغليف بسيط للمنتجات؟</summary><p>نعم، أصمم ليبولات وستيكرات وكروت شكر (Thank You Cards) توضع داخل الأوردر.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>55. هل تصمم إعلانات لصالونات التجميل والبيوتي سنتر؟</summary><p>نعم، أصمم إعلانات العروض والخدمات والأسعار للبيوتي سنتر بأسلوب عصري وناعم.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>56. هل يمكن إزالة خلفية المنتجات بدقة عالية؟</summary><p>نعم، أستخدم قصاً احترافياً دقيقاً (Pen Tool & Hair/Edge Masking) بدون أي حواف بيضاء.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="beauty"><summary>57. هل أستطيع رؤية نماذج من شغل التجميل قبل الطلب؟</summary><p>بالتأكيد، قسم التجميل (/beauty/) على الموقع يحتوي على 12 نموذجاً حقيقياً بالإضافة لمشاريع Behance.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="sports"><summary>58. هل تصمم بوسترات كرة قدم (Matchday & Player Posters)؟</summary><p>نعم، بدأت مبكراً بتصميمات لاعبي كرة القدم ونُشر عنها في اليوم السابع، ولدي كتالوج كامل للرياضة وFC27.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="sports"><summary>59. هل تصمم صور مصغرة وبنرات لقنوات الجيمينج والستريمرز؟</summary><p>نعم، أصمم ثامبنيلز يوتيوب وبنرات قنوات وTwitch/Kick overlays وبوسترات ألعاب مثل GTA وFC27 وغيرها.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="sports"><summary>60. هل تصمم للاعبين بشكل شخصي (بوسترات احترافية بصورهم)؟</summary><p>نعم، أصمم بوسترات احترافية للاعبي كرة القدم والأكاديميات الرياضية بدمج سينمائي وإضاءة ملاعب.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="sports"><summary>61. هل تصمم لبطولات الألعاب الإلكترونية (Esports Tournaments)؟</summary><p>نعم، أصمم بوسترات البطولات وجداول المباريات وإعلانات الفرق والنتائج.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="sports"><summary>62. ما هو الدمج السينمائي (Photo Manipulation) الذي تقدمه؟</summary><p>هو دمج عدة عناصر وخلفيات مع شخص أو منتج وتوحيد الإضاءة والظلال والألوان ليبدو كمشهد سينمائي حقيقي واحد.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="sports"><summary>63. هل سبق لك العمل على تصميمات ترويجية لأعمال درامية؟</summary><p>نعم، قدمت تصميمات ترويجية لمسلسلات مثل «موضوع عائلي» و«الاختيار» في عام 2020.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="sports"><summary>64. هل تصمم بوسترات للأكاديميات الرياضية والجيم (Gym)؟</summary><p>نعم، أصمم إعلانات الجيم وبرامج التدريب الأونلاين وبوستات التحول (Before & After).</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="sports"><summary>65. هل يمكن تصميم بوستر بصورة عادية متصورة بالموبايل؟</summary><p>نعم، طالما الصورة واضحة وغير مهزوزة، يمكن تحسين جودتها ودمجها بشكل احترافي.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="sports"><summary>66. هل تصمم كروت لاعبين (FUT / FC Cards) مخصصة؟</summary><p>نعم، أصمم كروت لاعبين مخصصة بالأرقام والإحصائيات بأعلى دقة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="sports"><summary>67. هل تصمم أغلفة لألبومات أو بودكاست أو قنوات يوتيوب؟</summary><p>نعم، أصمم أغلفة قنوات وبودكاست بستايل حديث ومميز.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="sports"><summary>68. أين أرى كل مشاريع الكورة والجيمينج؟</summary><p>يمكنك مشاهدتها في قسم كرة القدم (/football/) وقسم الجيمينج (/gaming/) وعلى حسابي على Behance.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>69. ما هي الدقة التي تسلم بها ملفات الطباعة؟</summary><p>أسلم جميع ملفات الطباعة بدقة 300 DPI عالية الوضوح لضمان طباعة حادة بدون أي بكسلة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>70. ما الفرق بين ألوان RGB وألوان CMYK؟</summary><p>RGB مخصصة للشاشات والسوشيال ميديا بألوان مشرقة، بينما CMYK مخصصة للمطابع لضمان خروج الألوان المطبوعة مطابقة للتصميم.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>71. هل تصمم فلايرات وبروشورات للمحلات والشركات؟</summary><p>نعم، أصمم فلايرات A5 وA4 وبروشورات جاهزة للطباعة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>72. هل تصمم كروت شخصية (Business Cards)؟</summary><p>نعم، وجه واحد أو وجهين بمقاس 9×5.5 سم جاهز للمطبعة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>73. هل تصمم رول أب وبنرات للمؤتمرات والمعارض (Roll-up)؟</summary><p>نعم، أصمم رول أب 85×200 سم وبنرات خارجية بمقاسات دقيقة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>74. هل تصمم منيوهات مطاعم للطباعة والـ QR؟</summary><p>نعم، أصمم منيوهات مطبوعة ومنيوهات PDF تفاعلية للموبايل.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>75. هل تترك هوامش قص (Bleed) في تصميمات الطباعة؟</summary><p>نعم، أراعي الهوامش الآمنة ومساحة القص حتى لا يُقطع أي نص أو إطار أثناء التجهيز في المطبعة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>76. ما هي الصيغ التي أستلم بها ملف الطباعة؟</summary><p>أستلمك الملف بصيغة PNG عالية الدقة أو PDF جاهز للطباعة مباشرة حسب طلب المطبعة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>77. هل تصمم أغلفة كتب وروايات ومذكرات؟</summary><p>نعم، أصمم أغلفة كتب فنية وأدبية ومذكرات دراسية بأسلوب فاخر وحديث.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>78. هل يمكن تعديل مقاس تصميم سوشيال ميديا ليصبح بوستر للطباعة؟</summary><p>نعم، يمكن إعادة تهيئة التصميم بدقة 300 DPI ومقاس A4 أو A3 للطباعة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>79. هل تصمم شنط وعلب وهدايا مطبوعة؟</summary><p>نعم، أصمم تصميمات الشنط والكروت والستيكرات الخاصة بالبراندات.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="print"><summary>80. هل تضمن وضوح الخطوط العربية الصغيرة في الطباعة؟</summary><p>نعم، أختار خطوطاً عربية مقروءة وواضحة جداً ومناسبة للطباعة مثل Cairo وAlexandria وAmiri وAref Ruqaa.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="delivery"><summary>81. كم يستغرق تنفيذ التصميم الواحد؟</summary><p>في العادة يتم تسليم التصميم الواحد خلال 24 ساعة أو أقل حسب ضغط العمل وتفاصيل الفكرة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="delivery"><summary>82. كيف أستلم التصميمات بدون ما تقل جودتها؟</summary><p>يتم التسليم عبر Google Drive أو كملف (Document) على واتساب أو بالإيميل لضمان الحفاظ على 100% من الجودة الأصلية.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="delivery"><summary>83. هل يمكنني الحصول على الملف المفتوح (PSD / AI)؟</summary><p>يمكن توفير الملف المفتوح بالاتفاق المسبق عند طلب التصميم.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="delivery"><summary>84. من هو آدم سمير عبدالله؟</summary><p>مصمم جرافيك مصري من الإسكندرية، بدأ التصميم سنة 2016 وأنجز أكثر من 2000 مشروع لأكثر من 500 عميل، وحاصل على 3 شهادات في التصميم الجرافيكي.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="delivery"><summary>85. ما هي البرامج التي يعمل عليها آدم سمير؟</summary><p>أعمل بشكل أساسي على Adobe Photoshop وAdobe Illustrator لتنفيذ التصميمات والهويات والدمج الاحترافي.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="delivery"><summary>86. أين ظهرت أعمال آدم سمير في الإعلام؟</summary><p>نُشرت تقارير وحوارات عن مسيرتي وأعمالي في اليوم السابع (2022)، القاهرة تايمز (2024)، واكستيرا نيوز (2026).</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="delivery"><summary>87. ما هي حسابات آدم سمير الرسمية؟</summary><p>تجدني على Behance (AdamSamerOfficial)، Instagram (@adamsamir.off)، Facebook (AdamSamerOfficial)، LinkedIn، Fiverr، Mostaql، وواتساب 01220781329.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="delivery"><summary>88. هل التصميمات التي تنفذها تكون حصرية لبراند العميل؟</summary><p>نعم، كل تصميم يتم بناؤه خصيصاً لبراندك ومحتواك ليعبر عن هويتك وحدك.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="delivery"><summary>89. ماذا لو لم أكن أعرف الفكرة المناسبة لتصميمي؟</summary><p>لا تقلق، يكفي أن تخبرني عن منتجك أو خدمتك والجمهور المستهدف، وسأقترح عليك الفكرة والتكوين والألوان المناسبة.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="delivery"><summary>90. ما هي مواعيد التواصل المتاحة على واتساب؟</summary><p>يمكنك إرسال رسالتك في أي وقت على واتساب 01220781329 وسأرد عليك في أقرب فرصة لبدء مشروعك فوراً.</p></details>
+      </div>
+
+      <div style="text-align:center;margin-top:14px;">
+        <button class="offer-btn" id="faqShowAllBtn" type="button" style="background:var(--brand);color:var(--brand-ink);padding:10px 26px;">عرض كل الـ 90 سؤال ▾</button>
       </div>
     </section>
 
@@ -2661,7 +2759,49 @@
     document.getElementById('calcAddBtn')?.addEventListener('click', () => {
       const total = qty * UNIT_PRICE;
       briefItems.add(`${qty} × ${label} (${total} ج.م)`);
-      syncBriefUI();
+        // 90-FAQ Search, Category Filter & Expand Toggle
+  (function initFaq90() {
+    const list = document.getElementById('faqList');
+    const cats = document.getElementById('faqCats');
+    const search = document.getElementById('faqSearch');
+    const showAllBtn = document.getElementById('faqShowAllBtn');
+    const countEl = document.getElementById('faqVisibleCount');
+    if (!list) return;
+    const items = [...list.querySelectorAll('details.faq-item')];
+    let activeFc = 'all';
+    let expanded = false;
+
+    function filterFaq() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const filtering = activeFc !== 'all' || q.length > 0;
+      let matched = 0;
+      items.forEach((el, idx) => {
+        const catOk = activeFc === 'all' || el.dataset.faqCat === activeFc;
+        const txtOk = !q || el.textContent.toLowerCase().includes(q);
+        const show = catOk && txtOk;
+        el.classList.toggle('faq-hidden', !show);
+        if (show) matched++;
+      });
+      list.classList.toggle('expanded', expanded || filtering);
+      if (showAllBtn) showAllBtn.style.display = filtering ? 'none' : 'inline-flex';
+      if (countEl) countEl.textContent = `${matched} سؤال`;
+    }
+
+    cats?.addEventListener('click', (e) => {
+      const b = e.target.closest('.faq-cat'); if (!b) return;
+      cats.querySelectorAll('.faq-cat').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeFc = b.dataset.fc;
+      filterFaq();
+    });
+    search?.addEventListener('input', filterFaq);
+    showAllBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
+      filterFaq();
+    });
+  })();
+  syncBriefUI();
       briefModal.showModal();
     });
     updateCalc();
@@ -2677,6 +2817,48 @@
         this.textContent = lang === 'ar' ? 'تم نسخ الرابط ✓' : 'Link Copied ✓';
         setTimeout(() => { this.textContent = lang === 'ar' ? 'مشاركة 🔗' : 'Share 🔗'; }, 1600);
       } catch (_) {}
+    });
+  })();
+    // 90-FAQ Search, Category Filter & Expand Toggle
+  (function initFaq90() {
+    const list = document.getElementById('faqList');
+    const cats = document.getElementById('faqCats');
+    const search = document.getElementById('faqSearch');
+    const showAllBtn = document.getElementById('faqShowAllBtn');
+    const countEl = document.getElementById('faqVisibleCount');
+    if (!list) return;
+    const items = [...list.querySelectorAll('details.faq-item')];
+    let activeFc = 'all';
+    let expanded = false;
+
+    function filterFaq() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const filtering = activeFc !== 'all' || q.length > 0;
+      let matched = 0;
+      items.forEach((el, idx) => {
+        const catOk = activeFc === 'all' || el.dataset.faqCat === activeFc;
+        const txtOk = !q || el.textContent.toLowerCase().includes(q);
+        const show = catOk && txtOk;
+        el.classList.toggle('faq-hidden', !show);
+        if (show) matched++;
+      });
+      list.classList.toggle('expanded', expanded || filtering);
+      if (showAllBtn) showAllBtn.style.display = filtering ? 'none' : 'inline-flex';
+      if (countEl) countEl.textContent = `${matched} سؤال`;
+    }
+
+    cats?.addEventListener('click', (e) => {
+      const b = e.target.closest('.faq-cat'); if (!b) return;
+      cats.querySelectorAll('.faq-cat').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeFc = b.dataset.fc;
+      filterFaq();
+    });
+    search?.addEventListener('input', filterFaq);
+    showAllBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
+      filterFaq();
     });
   })();
   syncBriefUI();
@@ -2829,7 +3011,49 @@
     document.getElementById('calcAddBtn')?.addEventListener('click', () => {
       const total = qty * UNIT_PRICE;
       briefItems.add(`${qty} × ${label} (${total} ج.م)`);
-      syncBriefUI();
+        // 90-FAQ Search, Category Filter & Expand Toggle
+  (function initFaq90() {
+    const list = document.getElementById('faqList');
+    const cats = document.getElementById('faqCats');
+    const search = document.getElementById('faqSearch');
+    const showAllBtn = document.getElementById('faqShowAllBtn');
+    const countEl = document.getElementById('faqVisibleCount');
+    if (!list) return;
+    const items = [...list.querySelectorAll('details.faq-item')];
+    let activeFc = 'all';
+    let expanded = false;
+
+    function filterFaq() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const filtering = activeFc !== 'all' || q.length > 0;
+      let matched = 0;
+      items.forEach((el, idx) => {
+        const catOk = activeFc === 'all' || el.dataset.faqCat === activeFc;
+        const txtOk = !q || el.textContent.toLowerCase().includes(q);
+        const show = catOk && txtOk;
+        el.classList.toggle('faq-hidden', !show);
+        if (show) matched++;
+      });
+      list.classList.toggle('expanded', expanded || filtering);
+      if (showAllBtn) showAllBtn.style.display = filtering ? 'none' : 'inline-flex';
+      if (countEl) countEl.textContent = `${matched} سؤال`;
+    }
+
+    cats?.addEventListener('click', (e) => {
+      const b = e.target.closest('.faq-cat'); if (!b) return;
+      cats.querySelectorAll('.faq-cat').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeFc = b.dataset.fc;
+      filterFaq();
+    });
+    search?.addEventListener('input', filterFaq);
+    showAllBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
+      filterFaq();
+    });
+  })();
+  syncBriefUI();
       briefModal.showModal();
     });
     updateCalc();
@@ -2845,6 +3069,48 @@
         this.textContent = lang === 'ar' ? 'تم نسخ الرابط ✓' : 'Link Copied ✓';
         setTimeout(() => { this.textContent = lang === 'ar' ? 'مشاركة 🔗' : 'Share 🔗'; }, 1600);
       } catch (_) {}
+    });
+  })();
+    // 90-FAQ Search, Category Filter & Expand Toggle
+  (function initFaq90() {
+    const list = document.getElementById('faqList');
+    const cats = document.getElementById('faqCats');
+    const search = document.getElementById('faqSearch');
+    const showAllBtn = document.getElementById('faqShowAllBtn');
+    const countEl = document.getElementById('faqVisibleCount');
+    if (!list) return;
+    const items = [...list.querySelectorAll('details.faq-item')];
+    let activeFc = 'all';
+    let expanded = false;
+
+    function filterFaq() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const filtering = activeFc !== 'all' || q.length > 0;
+      let matched = 0;
+      items.forEach((el, idx) => {
+        const catOk = activeFc === 'all' || el.dataset.faqCat === activeFc;
+        const txtOk = !q || el.textContent.toLowerCase().includes(q);
+        const show = catOk && txtOk;
+        el.classList.toggle('faq-hidden', !show);
+        if (show) matched++;
+      });
+      list.classList.toggle('expanded', expanded || filtering);
+      if (showAllBtn) showAllBtn.style.display = filtering ? 'none' : 'inline-flex';
+      if (countEl) countEl.textContent = `${matched} سؤال`;
+    }
+
+    cats?.addEventListener('click', (e) => {
+      const b = e.target.closest('.faq-cat'); if (!b) return;
+      cats.querySelectorAll('.faq-cat').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeFc = b.dataset.fc;
+      filterFaq();
+    });
+    search?.addEventListener('input', filterFaq);
+    showAllBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
+      filterFaq();
     });
   })();
   syncBriefUI();
@@ -3020,7 +3286,49 @@
     document.getElementById('calcAddBtn')?.addEventListener('click', () => {
       const total = qty * UNIT_PRICE;
       briefItems.add(`${qty} × ${label} (${total} ج.م)`);
-      syncBriefUI();
+        // 90-FAQ Search, Category Filter & Expand Toggle
+  (function initFaq90() {
+    const list = document.getElementById('faqList');
+    const cats = document.getElementById('faqCats');
+    const search = document.getElementById('faqSearch');
+    const showAllBtn = document.getElementById('faqShowAllBtn');
+    const countEl = document.getElementById('faqVisibleCount');
+    if (!list) return;
+    const items = [...list.querySelectorAll('details.faq-item')];
+    let activeFc = 'all';
+    let expanded = false;
+
+    function filterFaq() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const filtering = activeFc !== 'all' || q.length > 0;
+      let matched = 0;
+      items.forEach((el, idx) => {
+        const catOk = activeFc === 'all' || el.dataset.faqCat === activeFc;
+        const txtOk = !q || el.textContent.toLowerCase().includes(q);
+        const show = catOk && txtOk;
+        el.classList.toggle('faq-hidden', !show);
+        if (show) matched++;
+      });
+      list.classList.toggle('expanded', expanded || filtering);
+      if (showAllBtn) showAllBtn.style.display = filtering ? 'none' : 'inline-flex';
+      if (countEl) countEl.textContent = `${matched} سؤال`;
+    }
+
+    cats?.addEventListener('click', (e) => {
+      const b = e.target.closest('.faq-cat'); if (!b) return;
+      cats.querySelectorAll('.faq-cat').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeFc = b.dataset.fc;
+      filterFaq();
+    });
+    search?.addEventListener('input', filterFaq);
+    showAllBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
+      filterFaq();
+    });
+  })();
+  syncBriefUI();
       briefModal.showModal();
     });
     updateCalc();
@@ -3036,6 +3344,48 @@
         this.textContent = lang === 'ar' ? 'تم نسخ الرابط ✓' : 'Link Copied ✓';
         setTimeout(() => { this.textContent = lang === 'ar' ? 'مشاركة 🔗' : 'Share 🔗'; }, 1600);
       } catch (_) {}
+    });
+  })();
+    // 90-FAQ Search, Category Filter & Expand Toggle
+  (function initFaq90() {
+    const list = document.getElementById('faqList');
+    const cats = document.getElementById('faqCats');
+    const search = document.getElementById('faqSearch');
+    const showAllBtn = document.getElementById('faqShowAllBtn');
+    const countEl = document.getElementById('faqVisibleCount');
+    if (!list) return;
+    const items = [...list.querySelectorAll('details.faq-item')];
+    let activeFc = 'all';
+    let expanded = false;
+
+    function filterFaq() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const filtering = activeFc !== 'all' || q.length > 0;
+      let matched = 0;
+      items.forEach((el, idx) => {
+        const catOk = activeFc === 'all' || el.dataset.faqCat === activeFc;
+        const txtOk = !q || el.textContent.toLowerCase().includes(q);
+        const show = catOk && txtOk;
+        el.classList.toggle('faq-hidden', !show);
+        if (show) matched++;
+      });
+      list.classList.toggle('expanded', expanded || filtering);
+      if (showAllBtn) showAllBtn.style.display = filtering ? 'none' : 'inline-flex';
+      if (countEl) countEl.textContent = `${matched} سؤال`;
+    }
+
+    cats?.addEventListener('click', (e) => {
+      const b = e.target.closest('.faq-cat'); if (!b) return;
+      cats.querySelectorAll('.faq-cat').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeFc = b.dataset.fc;
+      filterFaq();
+    });
+    search?.addEventListener('input', filterFaq);
+    showAllBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
+      filterFaq();
     });
   })();
   syncBriefUI();
@@ -3272,7 +3622,49 @@
     document.getElementById('calcAddBtn')?.addEventListener('click', () => {
       const total = qty * UNIT_PRICE;
       briefItems.add(`${qty} × ${label} (${total} ج.م)`);
-      syncBriefUI();
+        // 90-FAQ Search, Category Filter & Expand Toggle
+  (function initFaq90() {
+    const list = document.getElementById('faqList');
+    const cats = document.getElementById('faqCats');
+    const search = document.getElementById('faqSearch');
+    const showAllBtn = document.getElementById('faqShowAllBtn');
+    const countEl = document.getElementById('faqVisibleCount');
+    if (!list) return;
+    const items = [...list.querySelectorAll('details.faq-item')];
+    let activeFc = 'all';
+    let expanded = false;
+
+    function filterFaq() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const filtering = activeFc !== 'all' || q.length > 0;
+      let matched = 0;
+      items.forEach((el, idx) => {
+        const catOk = activeFc === 'all' || el.dataset.faqCat === activeFc;
+        const txtOk = !q || el.textContent.toLowerCase().includes(q);
+        const show = catOk && txtOk;
+        el.classList.toggle('faq-hidden', !show);
+        if (show) matched++;
+      });
+      list.classList.toggle('expanded', expanded || filtering);
+      if (showAllBtn) showAllBtn.style.display = filtering ? 'none' : 'inline-flex';
+      if (countEl) countEl.textContent = `${matched} سؤال`;
+    }
+
+    cats?.addEventListener('click', (e) => {
+      const b = e.target.closest('.faq-cat'); if (!b) return;
+      cats.querySelectorAll('.faq-cat').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeFc = b.dataset.fc;
+      filterFaq();
+    });
+    search?.addEventListener('input', filterFaq);
+    showAllBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
+      filterFaq();
+    });
+  })();
+  syncBriefUI();
       briefModal.showModal();
     });
     updateCalc();
@@ -3288,6 +3680,48 @@
         this.textContent = lang === 'ar' ? 'تم نسخ الرابط ✓' : 'Link Copied ✓';
         setTimeout(() => { this.textContent = lang === 'ar' ? 'مشاركة 🔗' : 'Share 🔗'; }, 1600);
       } catch (_) {}
+    });
+  })();
+    // 90-FAQ Search, Category Filter & Expand Toggle
+  (function initFaq90() {
+    const list = document.getElementById('faqList');
+    const cats = document.getElementById('faqCats');
+    const search = document.getElementById('faqSearch');
+    const showAllBtn = document.getElementById('faqShowAllBtn');
+    const countEl = document.getElementById('faqVisibleCount');
+    if (!list) return;
+    const items = [...list.querySelectorAll('details.faq-item')];
+    let activeFc = 'all';
+    let expanded = false;
+
+    function filterFaq() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const filtering = activeFc !== 'all' || q.length > 0;
+      let matched = 0;
+      items.forEach((el, idx) => {
+        const catOk = activeFc === 'all' || el.dataset.faqCat === activeFc;
+        const txtOk = !q || el.textContent.toLowerCase().includes(q);
+        const show = catOk && txtOk;
+        el.classList.toggle('faq-hidden', !show);
+        if (show) matched++;
+      });
+      list.classList.toggle('expanded', expanded || filtering);
+      if (showAllBtn) showAllBtn.style.display = filtering ? 'none' : 'inline-flex';
+      if (countEl) countEl.textContent = `${matched} سؤال`;
+    }
+
+    cats?.addEventListener('click', (e) => {
+      const b = e.target.closest('.faq-cat'); if (!b) return;
+      cats.querySelectorAll('.faq-cat').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeFc = b.dataset.fc;
+      filterFaq();
+    });
+    search?.addEventListener('input', filterFaq);
+    showAllBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
+      filterFaq();
     });
   })();
   syncBriefUI();
@@ -3436,7 +3870,49 @@
     document.getElementById('calcAddBtn')?.addEventListener('click', () => {
       const total = qty * UNIT_PRICE;
       briefItems.add(`${qty} × ${label} (${total} ج.م)`);
-      syncBriefUI();
+        // 90-FAQ Search, Category Filter & Expand Toggle
+  (function initFaq90() {
+    const list = document.getElementById('faqList');
+    const cats = document.getElementById('faqCats');
+    const search = document.getElementById('faqSearch');
+    const showAllBtn = document.getElementById('faqShowAllBtn');
+    const countEl = document.getElementById('faqVisibleCount');
+    if (!list) return;
+    const items = [...list.querySelectorAll('details.faq-item')];
+    let activeFc = 'all';
+    let expanded = false;
+
+    function filterFaq() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const filtering = activeFc !== 'all' || q.length > 0;
+      let matched = 0;
+      items.forEach((el, idx) => {
+        const catOk = activeFc === 'all' || el.dataset.faqCat === activeFc;
+        const txtOk = !q || el.textContent.toLowerCase().includes(q);
+        const show = catOk && txtOk;
+        el.classList.toggle('faq-hidden', !show);
+        if (show) matched++;
+      });
+      list.classList.toggle('expanded', expanded || filtering);
+      if (showAllBtn) showAllBtn.style.display = filtering ? 'none' : 'inline-flex';
+      if (countEl) countEl.textContent = `${matched} سؤال`;
+    }
+
+    cats?.addEventListener('click', (e) => {
+      const b = e.target.closest('.faq-cat'); if (!b) return;
+      cats.querySelectorAll('.faq-cat').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeFc = b.dataset.fc;
+      filterFaq();
+    });
+    search?.addEventListener('input', filterFaq);
+    showAllBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
+      filterFaq();
+    });
+  })();
+  syncBriefUI();
       briefModal.showModal();
     });
     updateCalc();
@@ -3452,6 +3928,48 @@
         this.textContent = lang === 'ar' ? 'تم نسخ الرابط ✓' : 'Link Copied ✓';
         setTimeout(() => { this.textContent = lang === 'ar' ? 'مشاركة 🔗' : 'Share 🔗'; }, 1600);
       } catch (_) {}
+    });
+  })();
+    // 90-FAQ Search, Category Filter & Expand Toggle
+  (function initFaq90() {
+    const list = document.getElementById('faqList');
+    const cats = document.getElementById('faqCats');
+    const search = document.getElementById('faqSearch');
+    const showAllBtn = document.getElementById('faqShowAllBtn');
+    const countEl = document.getElementById('faqVisibleCount');
+    if (!list) return;
+    const items = [...list.querySelectorAll('details.faq-item')];
+    let activeFc = 'all';
+    let expanded = false;
+
+    function filterFaq() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const filtering = activeFc !== 'all' || q.length > 0;
+      let matched = 0;
+      items.forEach((el, idx) => {
+        const catOk = activeFc === 'all' || el.dataset.faqCat === activeFc;
+        const txtOk = !q || el.textContent.toLowerCase().includes(q);
+        const show = catOk && txtOk;
+        el.classList.toggle('faq-hidden', !show);
+        if (show) matched++;
+      });
+      list.classList.toggle('expanded', expanded || filtering);
+      if (showAllBtn) showAllBtn.style.display = filtering ? 'none' : 'inline-flex';
+      if (countEl) countEl.textContent = `${matched} سؤال`;
+    }
+
+    cats?.addEventListener('click', (e) => {
+      const b = e.target.closest('.faq-cat'); if (!b) return;
+      cats.querySelectorAll('.faq-cat').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeFc = b.dataset.fc;
+      filterFaq();
+    });
+    search?.addEventListener('input', filterFaq);
+    showAllBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
+      filterFaq();
     });
   })();
   syncBriefUI();
