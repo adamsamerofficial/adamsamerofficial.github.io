@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استخراج الألوان من أي صورة (HEX) مجاناً · آدم سمير</title>
+<meta name="description" content="ارفع أي صورة أو لوجو واستخرج أهم 6 ألوان منها بكود HEX جاهز للنسخ فوراً داخل متصفحك بدون رفع لأي سيرفر — أداة مجانية من آدم سمير.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://adamsamerofficial.github.io/palette/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="استخراج الألوان من أي صورة (HEX) مجاناً · آدم سمير">
+<meta property="og:description" content="استخرج باليت ألوان احترافية من أي صورة أو لوجو بضغطة واحدة.">
+<meta property="og:url" content="https://adamsamerofficial.github.io/palette/">
+<meta property="og:image" content="https://adamsamerofficial.github.io/assets/og.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=red">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:34px 0 18px}
+  .hero h1{font-size:clamp(26px,4.5vw,40px);margin:12px 0 8px}
+  .hero p{font-size:15.5px;color:var(--muted);line-height:1.8}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px}
+  .dropzone{border:2px dashed var(--lime);border-radius:18px;padding:34px 18px;text-align:center;background:var(--lime-soft);cursor:pointer}
+  .dropzone strong{display:block;font-size:17px;color:var(--text);margin-bottom:4px}
+  .dropzone span{font-size:13px;color:var(--muted)}
+  .preview{display:none;max-height:320px;margin:0 auto;border-radius:16px;border:1px solid var(--line)}
+  .preview.show{display:block}
+  .sw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:640px){.sw-grid{grid-template-columns:repeat(3,1fr)}}
+  .sw-card{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg);cursor:pointer;text-align:center;padding:0;font-family:inherit;transition:transform .15s}
+  .sw-card:hover{transform:translateY(-2px)}
+  .sw-color{height:84px;width:100%}
+  .sw-code{padding:10px;font-family:Poppins,sans-serif;font-size:14px;font-weight:700;color:var(--text);direction:ltr}
+  .copy-all{display:none;width:100%;height:48px;border-radius:14px;background:var(--brand);color:var(--brand-ink);border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
+  .copy-all.show{display:block}
+  footer{margin-top:32px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="back" href="/">→ الرئيسية</a>
+    <a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · PALETTE</small></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> أداة مجانية للمصممين وأصحاب البراندات</span>
+    <h1>استخراج باليت الألوان من أي صورة</h1>
+    <p>ارفع أي صورة (لوجو، منتج، بوستر، أو صورة عجبتك) وهتستخرج الأداة أهم 6 ألوان منها بكود HEX جاهز للنسخ في ثانية.</p>
+  </section>
+
+  <div class="panel">
+    <label class="dropzone" for="imgInp">
+      <strong>اضغط لاختيار صورة من جهازك 🎨</strong>
+      <span>يعمل 100% داخل متصفحك بدون رفع الصورة لأي سيرفر</span>
+      <input id="imgInp" type="file" accept="image/*" hidden>
+    </label>
+
+    <img id="preview" class="preview" alt="معاينة الصورة">
+    <div class="sw-grid" id="swGrid"></div>
+    <button class="copy-all" id="copyAll" type="button">نسخ كل الألوان الـ 6 📋</button>
+  </div>
+</main>
+
+<footer class="wrap">
+  © 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/colors/">مكتبة الألوان</a> · <a href="/compress/">ضغط الصور</a>
+</footer>
+
+<script>
+const imgInp = document.getElementById('imgInp');
+const preview = document.getElementById('preview');
+const swGrid = document.getElementById('swGrid');
+const copyAll = document.getElementById('copyAll');
+let lastHexes = [];
+
+function toHex(r, g, b) {
+  return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+function extractColors(img) {
+  const c = document.createElement('canvas');
+  const maxDim = 96;
+  const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+  c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+  c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  const d = ctx.getImageData(0, 0, c.width, c.height).data;
+
+  // Quantize into 24-step buckets
+  const buckets = new Map();
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 128) continue;
+    const r = Math.round(d[i] / 24) * 24;
+    const g = Math.round(d[i + 1] / 24) * 24;
+    const b = Math.round(d[i + 2] / 24) * 24;
+    const key = `${Math.min(255,r)},${Math.min(255,g)},${Math.min(255,b)}`;
+    buckets.set(key, (buckets.get(key) || 0) + 1);
+  }
+
+  const sorted = [...buckets.entries()].sort((a, b) => b[1] - a[1]);
+  const picked = [];
+  for (const [k] of sorted) {
+    const [r, g, b] = k.split(',').map(Number);
+    const tooClose = picked.some(([pr, pg, pb]) => Math.hypot(r - pr, g - pg, b - pb) < 52);
+    if (!tooClose) picked.push([r, g, b]);
+    if (picked.length === 6) break;
+  }
+
+  lastHexes = picked.map(([r, g, b]) => toHex(r, g, b));
+  swGrid.innerHTML = lastHexes.map(hex => `
+    <button class="sw-card" type="button" data-hex="${hex}">
+      <div class="sw-color" style="background:${hex}"></div>
+      <div class="sw-code">${hex}</div>
+    </button>`).join('');
+  copyAll.classList.toggle('show', lastHexes.length > 0);
+}
+
+imgInp.addEventListener('change', () => {
+  const f = imgInp.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f);
+  preview.src = url;
+  preview.classList.add('show');
+  const img = new Image();
+  img.onload = () => extractColors(img);
+  img.src = url;
+});
+
+swGrid.addEventListener('click', async e => {
+  const card = e.target.closest('[data-hex]'); if (!card) return;
+  try { await navigator.clipboard.writeText(card.dataset.hex); } catch (_) {}
+  const codeEl = card.querySelector('.sw-code');
+  const old = codeEl.textContent; codeEl.textContent = 'Copied ✓';
+  setTimeout(() => codeEl.textContent = old, 1200);
+});
+
+copyAll.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(lastHexes.join(', ')); } catch (_) {}
+  copyAll.textContent = 'تم نسخ الألوان كلها ✓';
+  setTimeout(() => copyAll.textContent = 'نسخ كل الألوان الـ 6 📋', 1500);
+});
+</script>
+</body>
+</html>
