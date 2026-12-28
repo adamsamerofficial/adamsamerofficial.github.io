@@ -1414,6 +1414,108 @@
     .search-word, .ribbon-track, .order-bar-inner::after { animation: none !important; }
     html { scroll-behavior: auto; }
   }
+  /* ==================== ABOUT BENTO SECTION (HOMEPAGE) ==================== */
+  .about-bento {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 860px) {
+    .about-bento { grid-template-columns: 300px 1fr; align-items: stretch; }
+  }
+  .about-photo-card {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #111317;
+    border: 1px solid var(--line);
+    min-height: 320px;
+    box-shadow: var(--shadow);
+  }
+  .about-photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .about-photo-badge {
+    position: absolute;
+    bottom: 12px;
+    inset-inline: 12px;
+    background: rgba(17, 19, 23, 0.86);
+    color: #ffffff;
+    border: 1px solid rgba(198, 242, 78, 0.45);
+    border-radius: 14px;
+    padding: 10px 14px;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .about-photo-badge b { font-size: 14px; color: #c6f24e; display: block; }
+  .about-photo-badge span { font-size: 11.5px; color: rgba(255,255,255,0.75); }
+  .about-main-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: var(--shadow);
+  }
+  .about-story { font-size: 14.5px; line-height: 1.85; color: var(--ink-soft); }
+  .about-story strong { color: var(--ink); }
+  .stats-mini {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 600px) { .stats-mini { grid-template-columns: repeat(4, 1fr); } }
+  .stat-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat-box b { display: block; font-size: 22px; font-weight: 900; color: var(--lime-deep); line-height: 1.1; }
+  .stat-box span { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+  .tools-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tool-pill {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--lime-soft);
+    color: var(--lime-deep);
+    border: 1px solid rgba(107, 145, 16, 0.22);
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (min-width: 860px) { .process-grid { grid-template-columns: repeat(4, 1fr); } }
+  .proc-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .proc-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--brand);
+    color: var(--brand-ink);
+    font-size: 12px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+  }
+  .proc-card h4 { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .proc-card p { font-size: 12px; color: var(--ink-soft); line-height: 1.55; }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
@@ -1691,6 +1793,75 @@
 
       <div id="catalogContainer"></div>
       <div class="empty-state" id="emptyState" data-ar="مفيش نتائج مطابقة للبحث.. جرّب كلمة تانية زي (تعليم، تجميل، كورة، جيمينج)." data-en="No matching designs found. Try searching (education, beauty, football, gaming).">مفيش نتائج مطابقة للبحث.. جرّب كلمة تانية زي (تعليم، تجميل، كورة، جيمينج).</div>
+    </section>
+
+        <!-- ==================== ABOUT ADAM BENTO & WORK PROCESS ==================== -->
+    <section id="about-me" aria-label="عن آدم سمير">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+          <span data-ar="مين آدم سمير؟" data-en="About Adam Samir">مين آدم سمير؟</span>
+        </h2>
+        <a class="sec-count" href="/about/" data-ar="اقرأ القصة والصور ←" data-en="Full story & photos →">اقرأ القصة والصور ←</a>
+      </div>
+
+      <div class="about-bento">
+        <div class="about-photo-card">
+          <img src="assets/about/adam-portrait.jpg" alt="آدم سمير عبدالله — مصمم جرافيك من الإسكندرية" loading="lazy">
+          <div class="about-photo-badge">
+            <div>
+              <b data-ar="آدم سمير عبدالله" data-en="Adam Samir">آدم سمير عبدالله</b>
+              <span data-ar="الإسكندرية · منذ 2016" data-en="Alexandria · Since 2016">الإسكندرية · منذ 2016</span>
+            </div>
+            <span class="live-dot" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="about-main-card">
+          <p class="about-story" data-ar="مصمم جرافيك من الإسكندرية، بدأت التصميم كهواية سنة 2016 من مجال الجيمينج، وبعدها اشتغلت على تصميمات للاعبي كرة القدم وتصميمات ترويجية لمسلسلات زي «موضوع عائلي» و«الاختيار» سنة 2020، ودلوقتي متخصص في تصميمات السوشيال ميديا والإعلانات والمنصات التعليمية وبراندات التجميل. حاصل على 3 شهادات في التصميم الجرافيكي، ومبدأي دايمًا: الفكرة قبل الشكل." data-en="Graphic designer from Alexandria, Egypt. Started in 2016 with gaming visuals, expanded to football player posters and promo art for TV series like Mawdou' A'ely and El Ekhteyar (2020), and now specialize in high-impact social media, ads, education platforms, and beauty brands. Certified with 3 graphic design diplomas — always putting ideas before visuals.">
+            مصمم جرافيك من الإسكندرية، بدأت التصميم كهواية سنة <strong>2016</strong> من مجال الجيمينج، وبعدها اشتغلت على تصميمات للاعبي كرة القدم وتصميمات ترويجية لمسلسلات زي <strong>«موضوع عائلي»</strong> و<strong>«الاختيار»</strong> سنة 2020، ودلوقتي متخصص في تصميمات السوشيال ميديا والإعلانات والمنصات التعليمية وبراندات التجميل. حاصل على <strong>3 شهادات في التصميم الجرافيكي</strong>، ومبدأي دايمًا: <strong>الفكرة قبل الشكل</strong>.
+          </p>
+
+          <div class="stats-mini">
+            <div class="stat-box"><b>+2000</b><span data-ar="مشروع مكتمل" data-en="Projects">مشروع مكتمل</span></div>
+            <div class="stat-box"><b>+500</b><span data-ar="عميل" data-en="Clients">عميل</span></div>
+            <div class="stat-box"><b>+1000</b><span data-ar="تصميم" data-en="Designs">تصميم</span></div>
+            <div class="stat-box"><b>3</b><span data-ar="شهادات جرافيك" data-en="Certificates">شهادات جرافيك</span></div>
+          </div>
+
+          <div class="tools-wrap" aria-label="الأدوات والمهارات">
+            <span class="tool-pill">Adobe Photoshop</span>
+            <span class="tool-pill">Adobe Illustrator</span>
+            <span class="tool-pill" data-ar="تصميم سوشيال ميديا" data-en="Social Media Design">تصميم سوشيال ميديا</span>
+            <span class="tool-pill" data-ar="دمج سينمائي" data-en="Photo Manipulation">دمج سينمائي</span>
+            <span class="tool-pill" data-ar="هوية بصرية" data-en="Visual Identity">هوية بصرية</span>
+            <span class="tool-pill" data-ar="مطبوعات وأغلفة A4" data-en="Print & A4 Covers">مطبوعات وأغلفة A4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-grid">
+        <div class="proc-card">
+          <span class="proc-num">01</span>
+          <h4 data-ar="فهم الفكرة والجمهور" data-en="Brief & Audience">فهم الفكرة والجمهور</h4>
+          <p data-ar="بنحدد هدف التصميم والرسالة اللي عاوز توصلها لجمهورك قبل ما نبدأ." data-en="Understanding your goal, audience, and message before opening any canvas.">بنحدد هدف التصميم والرسالة اللي عاوز توصلها لجمهورك قبل ما نبدأ.</p>
+        </div>
+        <div class="proc-card">
+          <span class="proc-num">02</span>
+          <h4 data-ar="بناء التوجه البصري" data-en="Visual Direction">بناء التوجه البصري</h4>
+          <p data-ar="اختيار ألوان وفونتات وتكوين يليق بهوية براندك ويميزك عن المنافسين." data-en="Selecting colors, typography, and layout that make your brand unmistakable.">اختيار ألوان وفونتات وتكوين يليق بهوية براندك ويميزك عن المنافسين.</p>
+        </div>
+        <div class="proc-card">
+          <span class="proc-num">03</span>
+          <h4 data-ar="التصميم والتنفيذ" data-en="Craft & Polish">التصميم والتنفيذ</h4>
+          <p data-ar="تنفيذ دقيق بتفاصيل إضاءة ودمج وتايبوجرافي احترافي جاهز للعرض." data-en="Precision execution with commercial lighting, manipulation, and crisp type.">تنفيذ دقيق بتفاصيل إضاءة ودمج وتايبوجرافي احترافي جاهز للعرض.</p>
+        </div>
+        <div class="proc-card">
+          <span class="proc-num">04</span>
+          <h4 data-ar="تسليم بجودة عالية" data-en="Final Delivery">تسليم بجودة عالية</h4>
+          <p data-ar="تسليم الملفات بأعلى دقة جاهزة للسوشيال ميديا أو الطباعة (300 DPI)." data-en="High-resolution delivery ready for social feeds or 300 DPI print.">تسليم الملفات بأعلى دقة جاهزة للسوشيال ميديا أو الطباعة (300 DPI).</p>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== PRESS COVERAGE ==================== -->

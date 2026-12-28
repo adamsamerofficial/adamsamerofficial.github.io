@@ -270,6 +270,21 @@ footer{margin-top:clamp(40px,6vw,70px);border-top:1px solid var(--line);padding:
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/site-theme.css"><script defer src="/assets/site-theme.js"></script>
 <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+.adam-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.adam-milestone{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.adam-milestone .yr{display:inline-block;font-size:12px;font-weight:900;background:var(--brand);color:var(--brand-ink);padding:3px 11px;border-radius:999px;margin-bottom:8px}
+.adam-milestone h3{font-size:15px;margin-bottom:5px}
+.adam-milestone p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.7}
+.adam-tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.adam-tools span{background:var(--lime-soft);color:var(--lime);border:1px solid rgba(107,145,16,.25);padding:7px 15px;border-radius:999px;font-size:13px;font-weight:800}
+.adam-cta-box{margin-top:26px;background:#111317;color:#fff;border:1.5px solid rgba(198,242,78,.45);border-radius:22px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.adam-cta-box h2{color:#fff!important;margin:0 0 4px!important;font-size:22px!important}
+.adam-cta-box p{color:rgba(255,255,255,.72)!important;margin:0;font-size:14px}
+.adam-cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+.adam-cta-primary{background:#c6f24e;color:#111317!important;font-weight:900;font-size:14px;padding:11px 22px;border-radius:14px}
+.adam-cta-sec{background:rgba(255,255,255,.08);color:#fff!important;border:1px solid rgba(255,255,255,.18);font-weight:800;font-size:14px;padding:11px 20px;border-radius:14px}
+</style>
 </head>
 <body>
 <header class="top">
