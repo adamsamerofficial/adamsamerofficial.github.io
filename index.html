@@ -1826,6 +1826,63 @@
   }
   .trust-card h3 { font-size: 15.5px; font-weight: 900; color: var(--ink); }
   .trust-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  /* ==================== PURE RED & WHITE BRAND THEME ==================== */
+  :root {
+    --surface: #ffffff !important;
+    --surface-soft: #fafafa !important;
+    --surface-2: #fff5f5 !important;
+    --line: #f1e1e3 !important;
+    --ink: #1a1214 !important;
+    --ink-soft: #645558 !important;
+    --brand: #d91e2a !important;
+    --brand-ink: #ffffff !important;
+    --lime: #d91e2a !important;
+    --lime-deep: #b91c1c !important;
+    --lime-soft: #fff1f2 !important;
+    --banner-bg: #b91c1c !important;
+    --banner-bg-2: #88131b !important;
+  }
+  html.dark {
+    --surface: #1a0d10 !important;
+    --surface-soft: #110709 !important;
+    --surface-2: #241216 !important;
+    --line: #3a1d24 !important;
+    --ink: #ffffff !important;
+    --ink-soft: #d4b8be !important;
+    --brand: #ef233c !important;
+    --brand-ink: #ffffff !important;
+    --lime: #ff4d5a !important;
+    --lime-deep: #ff4d5a !important;
+    --lime-soft: rgba(239, 35, 60, 0.16) !important;
+  }
+  .xmas-bar { background: linear-gradient(90deg, #b91c1c 0%, #d91e2a 50%, #991b1b 100%) !important; border-bottom-color: rgba(255,255,255,.25) !important; }
+  .xmas-bar .xmas-pill { background: #ffffff !important; color: #b91c1c !important; }
+  .xmas-bulb:nth-child(odd) { background: #d91e2a !important; box-shadow: 0 0 10px rgba(217,30,42,.75) !important; }
+  .xmas-bulb:nth-child(even) { background: #ffffff !important; border: 1px solid #d91e2a; box-shadow: 0 0 10px rgba(217,30,42,.35) !important; }
+  .brand-mark { background: #d91e2a !important; color: #ffffff !important; border-color: #ffffff !important; }
+  .badge-dot { background: #d91e2a !important; color: #ffffff !important; }
+  .offer-card { border-color: rgba(255,255,255,.22) !important; }
+  .offer-kicker { color: #ffffff !important; background: rgba(255,255,255,.18) !important; border-color: rgba(255,255,255,.35) !important; }
+  .offer-stat { color: #ffffff !important; }
+  .offer-btn { background: #ffffff !important; color: #b91c1c !important; }
+  .feat-badge { background: #d91e2a !important; color: #ffffff !important; }
+  .ribbon-a { background: #ffffff !important; color: #d91e2a !important; border-top: 1px solid #f1d4d7; border-bottom: 1px solid #f1d4d7; }
+  .ribbon-b { background: #d91e2a !important; color: #ffffff !important; }
+  .order-bar-inner { background: #d91e2a !important; color: #ffffff !important; border-color: #ffffff !important; }
+  .order-bar-inner::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent) !important; }
+  .order-count-pill { background: #ffffff !important; color: #d91e2a !important; }
+  .calc-summary { background: linear-gradient(135deg, #b91c1c 0%, #88131b 100%) !important; border-color: rgba(255,255,255,.25) !important; }
+  .calc-total-price { color: #ffffff !important; }
+  .ig-showcase { background: linear-gradient(145deg, #b91c1c 0%, #7f1018 100%) !important; border-color: rgba(255,255,255,.22) !important; }
+  .about-photo-badge { background: rgba(185, 28, 28, 0.92) !important; border-color: rgba(255,255,255,.45) !important; }
+  .about-photo-badge b { color: #ffffff !important; }
+  .ba-before-wrap { border-right-color: #d91e2a !important; }
+  .ba-knob { background: #d91e2a !important; color: #ffffff !important; }
+  .ba-label.l-after { background: #d91e2a !important; color: #ffffff !important; }
+  .wa-float { background: #d91e2a !important; color: #ffffff !important; box-shadow: 0 10px 24px rgba(217,30,42,.38) !important; }
+  .channel-btn.wa-primary { background: #d91e2a !important; border-color: #d91e2a !important; color: #ffffff !important; }
+  .live-dot { background: #d91e2a !important; box-shadow: 0 0 0 4px rgba(217,30,42,.2) !important; }
+  .add-btn.added { background: #991b1b !important; color: #ffffff !important; }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -1868,7 +1925,7 @@
   ]
 }
 </script>
-<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#111317">
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#d91e2a">
 </head>
 <body>
 <div class="app-shell" id="top">
@@ -1898,6 +1955,8 @@
       <a href="#press" data-ar="في الإعلام" data-en="Press">في الإعلام</a>
       <a href="/sizes/" data-ar="مقاسات 2026" data-en="2026 Sizes">مقاسات 2026</a>
       <a href="/colors/" data-ar="باليتات ألوان" data-en="Color Lab">باليتات ألوان</a>
+      <a href="/bio/" data-ar="مولّد البايو" data-en="Bio Tool">مولّد البايو</a>
+      <a href="/blog/" data-ar="المدونة" data-en="Blog">المدونة</a>
       <a href="/about/" data-ar="من أنا" data-en="About">من أنا</a>
     </nav>
 
@@ -2579,6 +2638,8 @@
       <div class="footer-links">
         <a href="/sizes/" data-ar="مقاسات 2026" data-en="2026 Sizes">مقاسات 2026</a>
       <a href="/colors/" data-ar="باليتات ألوان" data-en="Color Lab">باليتات ألوان</a>
+      <a href="/bio/" data-ar="مولّد البايو" data-en="Bio Tool">مولّد البايو</a>
+      <a href="/blog/" data-ar="المدونة" data-en="Blog">المدونة</a>
       <a href="/about/" data-ar="من أنا" data-en="About">من أنا</a><span>•</span>
         <a href="https://www.behance.net/AdamSamerOfficial" target="_blank" rel="me noopener">Behance</a><span>•</span>
         <a href="https://www.instagram.com/adamsamir.off/" target="_blank" rel="me noopener">Instagram</a><span>•</span>

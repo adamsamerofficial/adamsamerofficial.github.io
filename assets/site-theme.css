@@ -275,3 +275,40 @@ dialog.adam-lb .lb-close {
   font-weight: 900;
   cursor: pointer;
 }
+
+/* === PURE RED & WHITE SITE-WIDE OVERRIDE === */
+:root {
+  --bg: #fafafa !important;
+  --bg-2: #ffffff !important;
+  --surface: #ffffff !important;
+  --surface-2: #fff5f5 !important;
+  --line: #f1e1e3 !important;
+  --text: #1a1214 !important;
+  --text-2: #1a1214 !important;
+  --muted: #645558 !important;
+  --lime: #d91e2a !important;
+  --lime-bright: #d91e2a !important;
+  --lime-soft: #fff1f2 !important;
+  --olive: #b91c1c !important;
+  --brand: #d91e2a !important;
+  --brand-ink: #ffffff !important;
+}
+html.dark {
+  --bg: #110709 !important;
+  --bg-2: #1a0d10 !important;
+  --surface: #1a0d10 !important;
+  --surface-2: #241216 !important;
+  --line: #3a1d24 !important;
+  --text: #ffffff !important;
+  --text-2: #ffffff !important;
+  --muted: #d4b8be !important;
+  --lime: #ff4d5a !important;
+  --lime-bright: #ff4d5a !important;
+  --lime-soft: rgba(239, 35, 60, 0.16) !important;
+  --olive: #ff4d5a !important;
+  --brand: #ef233c !important;
+  --brand-ink: #ffffff !important;
+}
+.eyebrow i { background: #d91e2a !important; box-shadow: 0 0 0 4px rgba(217,30,42,.2) !important; }
+.adam-cta-box, .cta-banner { background: linear-gradient(135deg,#b91c1c,#88131b) !important; border-color: rgba(255,255,255,.3) !important; }
+.adam-cta-primary, .cta-go { background: #ffffff !important; color: #b91c1c !important; }
