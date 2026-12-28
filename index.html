@@ -1784,6 +1784,48 @@
   details.faq-item.faq-extra { display: none !important; }
   #faqList.expanded details.faq-item.faq-extra { display: block !important; }
   details.faq-item.faq-hidden { display: none !important; }
+  /* ==================== BEFORE / AFTER SLIDER & TRUST WALL ==================== */
+  .ba-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 760px) { .ba-grid { grid-template-columns: repeat(2, 1fr); } }
+  .ba-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+  }
+  .ba-stage {
+    position: relative; width: 100%; aspect-ratio: 4 / 4.2; border-radius: 14px;
+    overflow: hidden; user-select: none; background: #111317; direction: ltr;
+  }
+  .ba-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .ba-before-wrap { position: absolute; inset: 0; width: 50%; overflow: hidden; border-right: 2.5px solid #c6f24e; }
+  .ba-before-wrap img { width: 100%; max-width: none; filter: grayscale(0.82) contrast(0.84) brightness(0.88) saturate(0.45); }
+  .ba-label {
+    position: absolute; top: 10px; padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; background: rgba(17,19,23,.82); color: #fff; z-index: 3; pointer-events: none;
+  }
+  .ba-label.l-before { left: 10px; }
+  .ba-label.l-after { right: 10px; color: #c6f24e; }
+  .ba-range {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 5; margin: 0;
+  }
+  .ba-knob {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 38px; height: 38px; border-radius: 50%; background: #c6f24e; color: #111317;
+    font-weight: 900; font-size: 15px; display: grid; place-items: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.45); z-index: 4; pointer-events: none;
+  }
+  .trust-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 760px) { .trust-grid { grid-template-columns: repeat(3, 1fr); } }
+  .trust-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+  }
+  .trust-badge {
+    display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+    font-size: 11.5px; font-weight: 900; color: var(--lime-deep); background: var(--lime-soft);
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .trust-card h3 { font-size: 15.5px; font-weight: 900; color: var(--ink); }
+  .trust-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -1826,6 +1868,7 @@
   ]
 }
 </script>
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#111317">
 </head>
 <body>
 <div class="app-shell" id="top">
@@ -1854,6 +1897,7 @@
       <a href="#catalogs" data-ar="الكتالوج" data-en="Catalog">الكتالوج</a>
       <a href="#press" data-ar="في الإعلام" data-en="Press">في الإعلام</a>
       <a href="/sizes/" data-ar="مقاسات 2026" data-en="2026 Sizes">مقاسات 2026</a>
+      <a href="/colors/" data-ar="باليتات ألوان" data-en="Color Lab">باليتات ألوان</a>
       <a href="/about/" data-ar="من أنا" data-en="About">من أنا</a>
     </nav>
 
@@ -2167,6 +2211,89 @@
       </div>
     </section>
 
+        <!-- ==================== INTERACTIVE BEFORE / AFTER RETOUCHING SLIDER ==================== -->
+    <section id="before-after" aria-label="قبل وبعد التعديل اللوني">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18"/><path d="m8 7-4 5 4 5"/><path d="m16 7 4 5-4 5"/></svg>
+          <span data-ar="اسحب وشوف الفرق (قبل وبعد التعديل اللوني)" data-en="Drag to Compare (Before & After Grading)">اسحب وشوف الفرق (قبل وبعد التعديل اللوني)</span>
+        </h2>
+        <span class="sec-count" data-ar="اسحب السلايدر ⇄" data-en="Drag slider ⇄">اسحب السلايدر ⇄</span>
+      </div>
+
+      <div class="ba-grid">
+        <article class="ba-card">
+          <div class="ba-stage" data-ba>
+            <img src="assets/catalogs/football/001.jpg" alt="بوستر رياضي بعد التعديل اللوني" loading="lazy">
+            <div class="ba-before-wrap"><img src="assets/catalogs/football/001.jpg" alt="قبل التعديل اللوني" loading="lazy"></div>
+            <span class="ba-label l-before" data-ar="قبل التلوين" data-en="Raw Flat">قبل التلوين</span>
+            <span class="ba-label l-after" data-ar="النتيجة النهائية ✦" data-en="Final Grade ✦">النتيجة النهائية ✦</span>
+            <div class="ba-knob">⇄</div>
+            <input class="ba-range" type="range" min="5" max="95" value="50" aria-label="مقارنة قبل وبعد">
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;" data-ar="تلوين وإضاءة سينمائية — بوسترات الكورة" data-en="Cinematic Color Grading — Sports">تلوين وإضاءة سينمائية — بوسترات الكورة</strong>
+            <span style="font-size:12px;font-weight:800;color:var(--lime-deep);">110 ج.م</span>
+          </div>
+        </article>
+
+        <article class="ba-card">
+          <div class="ba-stage" data-ba>
+            <img src="assets/catalogs/beauty/001.jpg" alt="إعلان تجميل بعد التعديل اللوني" loading="lazy">
+            <div class="ba-before-wrap"><img src="assets/catalogs/beauty/001.jpg" alt="قبل التعديل اللوني" loading="lazy"></div>
+            <span class="ba-label l-before" data-ar="قبل التلوين" data-en="Raw Flat">قبل التلوين</span>
+            <span class="ba-label l-after" data-ar="النتيجة النهائية ✦" data-en="Final Grade ✦">النتيجة النهائية ✦</span>
+            <div class="ba-knob">⇄</div>
+            <input class="ba-range" type="range" min="5" max="95" value="50" aria-label="مقارنة قبل وبعد">
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;" data-ar="إضاءة استوديو — براندات التجميل" data-en="Studio Retouching — Beauty Brands">إضاءة استوديو — براندات التجميل</strong>
+            <span style="font-size:12px;font-weight:800;color:var(--lime-deep);">110 ج.م</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Free Tools Dual Bar (Sizes + Color Lab) -->
+      <div class="free-tool-banner" style="margin-top:14px;">
+        <div>
+          <strong style="font-size:15px;display:block;color:var(--ink);" data-ar="🎨 أداة مجانية جديدة: مكتبة باليتات الألوان الفخمة 2026" data-en="🎨 New Free Tool: 2026 Luxury Color Palettes Library">🎨 أداة مجانية جديدة: مكتبة باليتات الألوان الفخمة 2026</strong>
+          <span style="font-size:12.5px;color:var(--ink-soft);" data-ar="12 باليت ألوان احترافية للتجميل والتعليم والفخامة مع نسخ كود HEX بضغطة واحدة." data-en="12 curated designer palettes with 1-click HEX copy.">12 باليت ألوان احترافية للتجميل والتعليم والفخامة مع نسخ كود HEX بضغطة واحدة.</span>
+        </div>
+        <a class="offer-btn" style="background:var(--brand);color:var(--brand-ink);" href="/colors/" data-ar="افتح مكتبة الألوان ←" data-en="Open Color Lab →">افتح مكتبة الألوان ←</a>
+      </div>
+    </section>
+
+    <!-- ==================== VERIFIED TRUST & CLIENT HIGHLIGHTS ==================== -->
+    <section id="trust" aria-label="ثقة العملاء والمنصات">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span data-ar="ليه أكثر من 500 عميل وثقوا في آدم سمير؟" data-en="Why 500+ Clients Trust Adam Samir">ليه أكثر من 500 عميل وثقوا في آدم سمير؟</span>
+        </h2>
+        <a class="sec-count" href="https://wa.me/201220781329?text=%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D9%8A%20%D9%84%D8%B4%D8%BA%D9%84%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%A2%D8%AF%D9%85%3A%20" target="_blank" rel="noopener" data-ar="أضف تقييمك على واتساب ←" data-en="Leave a review on WhatsApp →">أضف تقييمك على واتساب ←</a>
+      </div>
+
+      <div class="trust-grid">
+        <article class="trust-card">
+          <span class="trust-badge" data-ar="✦ خبرة موثّقة منذ 2016" data-en="✦ Verified Since 2016">✦ خبرة موثّقة منذ 2016</span>
+          <h3 data-ar="+2000 مشروع و3 شهادات معتمدة" data-en="2000+ Projects & 3 Certificates">+2000 مشروع و3 شهادات معتمدة</h3>
+          <p data-ar="خبرة عملية متواصلة في السوشيال ميديا، الإعلانات، المنصات التعليمية، التجميل، الكورة، والجيمينج مع تغطية في اليوم السابع والقاهرة تايمز واكستيرا نيوز." data-en="Hands-on experience across social media, ads, education, beauty, sports, and gaming—featured in Youm7, Al Qahera Times, and Extera News.">خبرة عملية متواصلة في السوشيال ميديا، الإعلانات، المنصات التعليمية، التجميل، الكورة، والجيمينج مع تغطية في اليوم السابع والقاهرة تايمز واكستيرا نيوز.</p>
+        </article>
+
+        <article class="trust-card">
+          <span class="trust-badge" data-ar="✦ تواجد رسمي عالمي" data-en="✦ Global Platforms">✦ تواجد رسمي عالمي</span>
+          <h3 data-ar="متواجد على Behance وFiverr وMostaql" data-en="Active on Behance, Fiverr & Mostaql">متواجد على Behance وFiverr وMostaql</h3>
+          <p data-ar="تقدر تراجع عشرات المشاريع الكاملة على بيهانس وتطلب بأمان من داخل مصر أو الخليج عبر واتساب أو منصات العمل الحر الموثوقة." data-en="Browse complete case studies on Behance and order securely from Egypt or worldwide via WhatsApp, Fiverr, or Mostaql.">تقدر تراجع عشرات المشاريع الكاملة على بيهانس وتطلب بأمان من داخل مصر أو الخليج عبر واتساب أو منصات العمل الحر الموثوقة.</p>
+        </article>
+
+        <article class="trust-card">
+          <span class="trust-badge" data-ar="✦ سعر واضح بدون مفاجآت" data-en="✦ Transparent Pricing">✦ سعر واضح بدون مفاجآت</span>
+          <h3 data-ar="110 ج.م لأي تصميم · تسليم سريع" data-en="110 EGP Flat · Fast Delivery">110 ج.م لأي تصميم · تسليم سريع</h3>
+          <p data-ar="سعر ثابت وشفاف لأي تصميم بأعلى دقة للسوشيال ميديا أو الطباعة 300 DPI مع متابعة وتعديلات مرنة حتى الرضا التام." data-en="Transparent flat pricing per design with social-ready and 300 DPI print-ready delivery plus smooth revisions.">سعر ثابت وشفاف لأي تصميم بأعلى دقة للسوشيال ميديا أو الطباعة 300 DPI مع متابعة وتعديلات مرنة حتى الرضا التام.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- ==================== ABOUT ADAM BENTO & WORK PROCESS ==================== -->
     <section id="about-me" aria-label="عن آدم سمير">
       <div class="sec-head">
@@ -2451,6 +2578,7 @@
     <footer class="site-footer">
       <div class="footer-links">
         <a href="/sizes/" data-ar="مقاسات 2026" data-en="2026 Sizes">مقاسات 2026</a>
+      <a href="/colors/" data-ar="باليتات ألوان" data-en="Color Lab">باليتات ألوان</a>
       <a href="/about/" data-ar="من أنا" data-en="About">من أنا</a><span>•</span>
         <a href="https://www.behance.net/AdamSamerOfficial" target="_blank" rel="me noopener">Behance</a><span>•</span>
         <a href="https://www.instagram.com/adamsamir.off/" target="_blank" rel="me noopener">Instagram</a><span>•</span>
@@ -2891,6 +3019,47 @@
       bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
   })();
+    // 1. Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
+
+  // 2. Interactive Before / After Sliders
+  document.querySelectorAll('[data-ba]').forEach(stage => {
+    const wrap = stage.querySelector('.ba-before-wrap');
+    const beforeImg = wrap.querySelector('img');
+    const knob = stage.querySelector('.ba-knob');
+    const range = stage.querySelector('.ba-range');
+    function syncW() { beforeImg.style.width = stage.offsetWidth + 'px'; }
+    syncW();
+    window.addEventListener('resize', syncW, { passive: true });
+    range.addEventListener('input', () => {
+      const v = range.value + '%';
+      wrap.style.width = v;
+      knob.style.left = v;
+    });
+  });
+
+  // 3. Deep Linking per design (#work=education-001) on Share & Page Load
+  let activeLbWorkId = '';
+  document.addEventListener('click', (e) => {
+    const lbBtn = e.target.closest('[data-lb-src]');
+    if (lbBtn) {
+      const m = (lbBtn.getAttribute('data-lb-src') || '').match(/catalogs\/([a-z0-9\-]+)\/(\d+)\.jpg/i);
+      activeLbWorkId = m ? `${m[1]}-${m[2]}` : '';
+      if (activeLbWorkId) history.replaceState(null, '', `#work=${activeLbWorkId}`);
+    }
+  }, true);
+
+  (function openSharedWorkFromHash() {
+    const m = window.location.hash.match(/^#work=([a-z0-9\-]+)-(\d+)$/i);
+    if (!m) return;
+    const targetSrc = `assets/catalogs/${m[1]}/${m[2]}.jpg`;
+    setTimeout(() => {
+      const btn = document.querySelector(`[data-lb-src="${targetSrc}"]`);
+      if (btn) btn.click();
+    }, 150);
+  })();
   syncBriefUI();
       briefModal.showModal();
     });
@@ -2965,6 +3134,47 @@
       const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
       bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
+  })();
+    // 1. Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
+
+  // 2. Interactive Before / After Sliders
+  document.querySelectorAll('[data-ba]').forEach(stage => {
+    const wrap = stage.querySelector('.ba-before-wrap');
+    const beforeImg = wrap.querySelector('img');
+    const knob = stage.querySelector('.ba-knob');
+    const range = stage.querySelector('.ba-range');
+    function syncW() { beforeImg.style.width = stage.offsetWidth + 'px'; }
+    syncW();
+    window.addEventListener('resize', syncW, { passive: true });
+    range.addEventListener('input', () => {
+      const v = range.value + '%';
+      wrap.style.width = v;
+      knob.style.left = v;
+    });
+  });
+
+  // 3. Deep Linking per design (#work=education-001) on Share & Page Load
+  let activeLbWorkId = '';
+  document.addEventListener('click', (e) => {
+    const lbBtn = e.target.closest('[data-lb-src]');
+    if (lbBtn) {
+      const m = (lbBtn.getAttribute('data-lb-src') || '').match(/catalogs\/([a-z0-9\-]+)\/(\d+)\.jpg/i);
+      activeLbWorkId = m ? `${m[1]}-${m[2]}` : '';
+      if (activeLbWorkId) history.replaceState(null, '', `#work=${activeLbWorkId}`);
+    }
+  }, true);
+
+  (function openSharedWorkFromHash() {
+    const m = window.location.hash.match(/^#work=([a-z0-9\-]+)-(\d+)$/i);
+    if (!m) return;
+    const targetSrc = `assets/catalogs/${m[1]}/${m[2]}.jpg`;
+    setTimeout(() => {
+      const btn = document.querySelector(`[data-lb-src="${targetSrc}"]`);
+      if (btn) btn.click();
+    }, 150);
   })();
   syncBriefUI();
       renderCatalog();
@@ -3173,6 +3383,47 @@
       bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
   })();
+    // 1. Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
+
+  // 2. Interactive Before / After Sliders
+  document.querySelectorAll('[data-ba]').forEach(stage => {
+    const wrap = stage.querySelector('.ba-before-wrap');
+    const beforeImg = wrap.querySelector('img');
+    const knob = stage.querySelector('.ba-knob');
+    const range = stage.querySelector('.ba-range');
+    function syncW() { beforeImg.style.width = stage.offsetWidth + 'px'; }
+    syncW();
+    window.addEventListener('resize', syncW, { passive: true });
+    range.addEventListener('input', () => {
+      const v = range.value + '%';
+      wrap.style.width = v;
+      knob.style.left = v;
+    });
+  });
+
+  // 3. Deep Linking per design (#work=education-001) on Share & Page Load
+  let activeLbWorkId = '';
+  document.addEventListener('click', (e) => {
+    const lbBtn = e.target.closest('[data-lb-src]');
+    if (lbBtn) {
+      const m = (lbBtn.getAttribute('data-lb-src') || '').match(/catalogs\/([a-z0-9\-]+)\/(\d+)\.jpg/i);
+      activeLbWorkId = m ? `${m[1]}-${m[2]}` : '';
+      if (activeLbWorkId) history.replaceState(null, '', `#work=${activeLbWorkId}`);
+    }
+  }, true);
+
+  (function openSharedWorkFromHash() {
+    const m = window.location.hash.match(/^#work=([a-z0-9\-]+)-(\d+)$/i);
+    if (!m) return;
+    const targetSrc = `assets/catalogs/${m[1]}/${m[2]}.jpg`;
+    setTimeout(() => {
+      const btn = document.querySelector(`[data-lb-src="${targetSrc}"]`);
+      if (btn) btn.click();
+    }, 150);
+  })();
   syncBriefUI();
       briefModal.showModal();
     });
@@ -3247,6 +3498,47 @@
       const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
       bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
+  })();
+    // 1. Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
+
+  // 2. Interactive Before / After Sliders
+  document.querySelectorAll('[data-ba]').forEach(stage => {
+    const wrap = stage.querySelector('.ba-before-wrap');
+    const beforeImg = wrap.querySelector('img');
+    const knob = stage.querySelector('.ba-knob');
+    const range = stage.querySelector('.ba-range');
+    function syncW() { beforeImg.style.width = stage.offsetWidth + 'px'; }
+    syncW();
+    window.addEventListener('resize', syncW, { passive: true });
+    range.addEventListener('input', () => {
+      const v = range.value + '%';
+      wrap.style.width = v;
+      knob.style.left = v;
+    });
+  });
+
+  // 3. Deep Linking per design (#work=education-001) on Share & Page Load
+  let activeLbWorkId = '';
+  document.addEventListener('click', (e) => {
+    const lbBtn = e.target.closest('[data-lb-src]');
+    if (lbBtn) {
+      const m = (lbBtn.getAttribute('data-lb-src') || '').match(/catalogs\/([a-z0-9\-]+)\/(\d+)\.jpg/i);
+      activeLbWorkId = m ? `${m[1]}-${m[2]}` : '';
+      if (activeLbWorkId) history.replaceState(null, '', `#work=${activeLbWorkId}`);
+    }
+  }, true);
+
+  (function openSharedWorkFromHash() {
+    const m = window.location.hash.match(/^#work=([a-z0-9\-]+)-(\d+)$/i);
+    if (!m) return;
+    const targetSrc = `assets/catalogs/${m[1]}/${m[2]}.jpg`;
+    setTimeout(() => {
+      const btn = document.querySelector(`[data-lb-src="${targetSrc}"]`);
+      if (btn) btn.click();
+    }, 150);
   })();
   syncBriefUI();
       renderCatalog();
@@ -3478,6 +3770,47 @@
       bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
   })();
+    // 1. Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
+
+  // 2. Interactive Before / After Sliders
+  document.querySelectorAll('[data-ba]').forEach(stage => {
+    const wrap = stage.querySelector('.ba-before-wrap');
+    const beforeImg = wrap.querySelector('img');
+    const knob = stage.querySelector('.ba-knob');
+    const range = stage.querySelector('.ba-range');
+    function syncW() { beforeImg.style.width = stage.offsetWidth + 'px'; }
+    syncW();
+    window.addEventListener('resize', syncW, { passive: true });
+    range.addEventListener('input', () => {
+      const v = range.value + '%';
+      wrap.style.width = v;
+      knob.style.left = v;
+    });
+  });
+
+  // 3. Deep Linking per design (#work=education-001) on Share & Page Load
+  let activeLbWorkId = '';
+  document.addEventListener('click', (e) => {
+    const lbBtn = e.target.closest('[data-lb-src]');
+    if (lbBtn) {
+      const m = (lbBtn.getAttribute('data-lb-src') || '').match(/catalogs\/([a-z0-9\-]+)\/(\d+)\.jpg/i);
+      activeLbWorkId = m ? `${m[1]}-${m[2]}` : '';
+      if (activeLbWorkId) history.replaceState(null, '', `#work=${activeLbWorkId}`);
+    }
+  }, true);
+
+  (function openSharedWorkFromHash() {
+    const m = window.location.hash.match(/^#work=([a-z0-9\-]+)-(\d+)$/i);
+    if (!m) return;
+    const targetSrc = `assets/catalogs/${m[1]}/${m[2]}.jpg`;
+    setTimeout(() => {
+      const btn = document.querySelector(`[data-lb-src="${targetSrc}"]`);
+      if (btn) btn.click();
+    }, 150);
+  })();
   syncBriefUI();
       briefModal.showModal();
     });
@@ -3552,6 +3885,47 @@
       const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
       bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
+  })();
+    // 1. Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
+
+  // 2. Interactive Before / After Sliders
+  document.querySelectorAll('[data-ba]').forEach(stage => {
+    const wrap = stage.querySelector('.ba-before-wrap');
+    const beforeImg = wrap.querySelector('img');
+    const knob = stage.querySelector('.ba-knob');
+    const range = stage.querySelector('.ba-range');
+    function syncW() { beforeImg.style.width = stage.offsetWidth + 'px'; }
+    syncW();
+    window.addEventListener('resize', syncW, { passive: true });
+    range.addEventListener('input', () => {
+      const v = range.value + '%';
+      wrap.style.width = v;
+      knob.style.left = v;
+    });
+  });
+
+  // 3. Deep Linking per design (#work=education-001) on Share & Page Load
+  let activeLbWorkId = '';
+  document.addEventListener('click', (e) => {
+    const lbBtn = e.target.closest('[data-lb-src]');
+    if (lbBtn) {
+      const m = (lbBtn.getAttribute('data-lb-src') || '').match(/catalogs\/([a-z0-9\-]+)\/(\d+)\.jpg/i);
+      activeLbWorkId = m ? `${m[1]}-${m[2]}` : '';
+      if (activeLbWorkId) history.replaceState(null, '', `#work=${activeLbWorkId}`);
+    }
+  }, true);
+
+  (function openSharedWorkFromHash() {
+    const m = window.location.hash.match(/^#work=([a-z0-9\-]+)-(\d+)$/i);
+    if (!m) return;
+    const targetSrc = `assets/catalogs/${m[1]}/${m[2]}.jpg`;
+    setTimeout(() => {
+      const btn = document.querySelector(`[data-lb-src="${targetSrc}"]`);
+      if (btn) btn.click();
+    }, 150);
   })();
   syncBriefUI();
       briefModal.showModal();
@@ -3844,6 +4218,47 @@
       bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
   })();
+    // 1. Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
+
+  // 2. Interactive Before / After Sliders
+  document.querySelectorAll('[data-ba]').forEach(stage => {
+    const wrap = stage.querySelector('.ba-before-wrap');
+    const beforeImg = wrap.querySelector('img');
+    const knob = stage.querySelector('.ba-knob');
+    const range = stage.querySelector('.ba-range');
+    function syncW() { beforeImg.style.width = stage.offsetWidth + 'px'; }
+    syncW();
+    window.addEventListener('resize', syncW, { passive: true });
+    range.addEventListener('input', () => {
+      const v = range.value + '%';
+      wrap.style.width = v;
+      knob.style.left = v;
+    });
+  });
+
+  // 3. Deep Linking per design (#work=education-001) on Share & Page Load
+  let activeLbWorkId = '';
+  document.addEventListener('click', (e) => {
+    const lbBtn = e.target.closest('[data-lb-src]');
+    if (lbBtn) {
+      const m = (lbBtn.getAttribute('data-lb-src') || '').match(/catalogs\/([a-z0-9\-]+)\/(\d+)\.jpg/i);
+      activeLbWorkId = m ? `${m[1]}-${m[2]}` : '';
+      if (activeLbWorkId) history.replaceState(null, '', `#work=${activeLbWorkId}`);
+    }
+  }, true);
+
+  (function openSharedWorkFromHash() {
+    const m = window.location.hash.match(/^#work=([a-z0-9\-]+)-(\d+)$/i);
+    if (!m) return;
+    const targetSrc = `assets/catalogs/${m[1]}/${m[2]}.jpg`;
+    setTimeout(() => {
+      const btn = document.querySelector(`[data-lb-src="${targetSrc}"]`);
+      if (btn) btn.click();
+    }, 150);
+  })();
   syncBriefUI();
       briefModal.showModal();
     });
@@ -3918,6 +4333,47 @@
       const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
       bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
+  })();
+    // 1. Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
+
+  // 2. Interactive Before / After Sliders
+  document.querySelectorAll('[data-ba]').forEach(stage => {
+    const wrap = stage.querySelector('.ba-before-wrap');
+    const beforeImg = wrap.querySelector('img');
+    const knob = stage.querySelector('.ba-knob');
+    const range = stage.querySelector('.ba-range');
+    function syncW() { beforeImg.style.width = stage.offsetWidth + 'px'; }
+    syncW();
+    window.addEventListener('resize', syncW, { passive: true });
+    range.addEventListener('input', () => {
+      const v = range.value + '%';
+      wrap.style.width = v;
+      knob.style.left = v;
+    });
+  });
+
+  // 3. Deep Linking per design (#work=education-001) on Share & Page Load
+  let activeLbWorkId = '';
+  document.addEventListener('click', (e) => {
+    const lbBtn = e.target.closest('[data-lb-src]');
+    if (lbBtn) {
+      const m = (lbBtn.getAttribute('data-lb-src') || '').match(/catalogs\/([a-z0-9\-]+)\/(\d+)\.jpg/i);
+      activeLbWorkId = m ? `${m[1]}-${m[2]}` : '';
+      if (activeLbWorkId) history.replaceState(null, '', `#work=${activeLbWorkId}`);
+    }
+  }, true);
+
+  (function openSharedWorkFromHash() {
+    const m = window.location.hash.match(/^#work=([a-z0-9\-]+)-(\d+)$/i);
+    if (!m) return;
+    const targetSrc = `assets/catalogs/${m[1]}/${m[2]}.jpg`;
+    setTimeout(() => {
+      const btn = document.querySelector(`[data-lb-src="${targetSrc}"]`);
+      if (btn) btn.click();
+    }, 150);
   })();
   syncBriefUI();
     renderCatalog();
@@ -4122,6 +4578,47 @@
       bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
   })();
+    // 1. Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
+
+  // 2. Interactive Before / After Sliders
+  document.querySelectorAll('[data-ba]').forEach(stage => {
+    const wrap = stage.querySelector('.ba-before-wrap');
+    const beforeImg = wrap.querySelector('img');
+    const knob = stage.querySelector('.ba-knob');
+    const range = stage.querySelector('.ba-range');
+    function syncW() { beforeImg.style.width = stage.offsetWidth + 'px'; }
+    syncW();
+    window.addEventListener('resize', syncW, { passive: true });
+    range.addEventListener('input', () => {
+      const v = range.value + '%';
+      wrap.style.width = v;
+      knob.style.left = v;
+    });
+  });
+
+  // 3. Deep Linking per design (#work=education-001) on Share & Page Load
+  let activeLbWorkId = '';
+  document.addEventListener('click', (e) => {
+    const lbBtn = e.target.closest('[data-lb-src]');
+    if (lbBtn) {
+      const m = (lbBtn.getAttribute('data-lb-src') || '').match(/catalogs\/([a-z0-9\-]+)\/(\d+)\.jpg/i);
+      activeLbWorkId = m ? `${m[1]}-${m[2]}` : '';
+      if (activeLbWorkId) history.replaceState(null, '', `#work=${activeLbWorkId}`);
+    }
+  }, true);
+
+  (function openSharedWorkFromHash() {
+    const m = window.location.hash.match(/^#work=([a-z0-9\-]+)-(\d+)$/i);
+    if (!m) return;
+    const targetSrc = `assets/catalogs/${m[1]}/${m[2]}.jpg`;
+    setTimeout(() => {
+      const btn = document.querySelector(`[data-lb-src="${targetSrc}"]`);
+      if (btn) btn.click();
+    }, 150);
+  })();
   syncBriefUI();
       briefModal.showModal();
     });
@@ -4196,6 +4693,47 @@
       const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
       bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
+  })();
+    // 1. Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
+
+  // 2. Interactive Before / After Sliders
+  document.querySelectorAll('[data-ba]').forEach(stage => {
+    const wrap = stage.querySelector('.ba-before-wrap');
+    const beforeImg = wrap.querySelector('img');
+    const knob = stage.querySelector('.ba-knob');
+    const range = stage.querySelector('.ba-range');
+    function syncW() { beforeImg.style.width = stage.offsetWidth + 'px'; }
+    syncW();
+    window.addEventListener('resize', syncW, { passive: true });
+    range.addEventListener('input', () => {
+      const v = range.value + '%';
+      wrap.style.width = v;
+      knob.style.left = v;
+    });
+  });
+
+  // 3. Deep Linking per design (#work=education-001) on Share & Page Load
+  let activeLbWorkId = '';
+  document.addEventListener('click', (e) => {
+    const lbBtn = e.target.closest('[data-lb-src]');
+    if (lbBtn) {
+      const m = (lbBtn.getAttribute('data-lb-src') || '').match(/catalogs\/([a-z0-9\-]+)\/(\d+)\.jpg/i);
+      activeLbWorkId = m ? `${m[1]}-${m[2]}` : '';
+      if (activeLbWorkId) history.replaceState(null, '', `#work=${activeLbWorkId}`);
+    }
+  }, true);
+
+  (function openSharedWorkFromHash() {
+    const m = window.location.hash.match(/^#work=([a-z0-9\-]+)-(\d+)$/i);
+    if (!m) return;
+    const targetSrc = `assets/catalogs/${m[1]}/${m[2]}.jpg`;
+    setTimeout(() => {
+      const btn = document.querySelector(`[data-lb-src="${targetSrc}"]`);
+      if (btn) btn.click();
+    }, 150);
   })();
   syncBriefUI();
   renderCatalog();

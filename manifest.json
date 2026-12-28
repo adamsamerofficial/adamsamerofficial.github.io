@@ -1,0 +1,15 @@
+{
+  "name": "آدم سمير · Adam Samir — مصمم جرافيك",
+  "short_name": "آدم سمير",
+  "description": "معرض أعمال وخدمات المصمم آدم سمير عبدالله — أي تصميم بـ 110 ج.م مع أدوات مجانية للمصممين.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f4f6",
+  "theme_color": "#111317",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
