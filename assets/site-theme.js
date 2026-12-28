@@ -54,3 +54,38 @@
     }
   });
 })();
+
+/* Festive subtle snow across subpages */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    if (document.getElementById('snowCanvas')) return;
+    var c = document.createElement('canvas');
+    c.id = 'snowCanvas';
+    c.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50;';
+    document.body.appendChild(c);
+    var ctx = c.getContext('2d'), w, h, flakes = [];
+    function rz() {
+      w = c.width = window.innerWidth; h = c.height = window.innerHeight;
+      var n = Math.min(44, Math.max(20, Math.floor(w / 32)));
+      flakes = Array.from({ length: n }, function () {
+        return { x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.5 + 1.1, vy: Math.random() * 0.75 + 0.3, vx: (Math.random() - 0.5) * 0.4, a: Math.random() * 0.5 + 0.25 };
+      });
+    }
+    rz(); window.addEventListener('resize', rz, { passive: true });
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      var dark = document.documentElement.classList.contains('dark');
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.vy; f.x += f.vx + Math.sin(f.y * 0.012) * 0.2;
+        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = dark ? 'rgba(255,255,255,' + f.a + ')' : 'rgba(130,165,195,' + (f.a * 0.8) + ')';
+        ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  });
+})();

@@ -1572,16 +1572,65 @@
   .fb-avatar { width: 56px; height: 56px; border-radius: 16px; object-fit: cover; border: 2px solid var(--lime-deep); flex-shrink: 0; }
   .fb-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .fb-mini-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+  /* ==================== CHRISTMAS & NEW YEAR FESTIVE VIBES ==================== */
+  .xmas-bar {
+    background: linear-gradient(90deg, #0e2a1f 0%, #163d2c 38%, #8b1e24 68%, #163d2c 100%);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(198, 242, 78, 0.25);
+  }
+  .xmas-bar .xmas-pill {
+    background: #c6f24e;
+    color: #111317;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .brand-mark { position: relative; overflow: visible !important; }
+  .santa-hat {
+    position: absolute;
+    top: -12px;
+    inset-inline-start: -8px;
+    width: 26px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.28));
+  }
+  #snowCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+    transition: opacity .3s ease;
+  }
+  #snowCanvas.off { opacity: 0; }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
 <body>
 <div class="app-shell" id="top">
+  <!-- ==================== CHRISTMAS & NEW YEAR HOLIDAY BAR ==================== -->
+  <div class="xmas-bar" role="banner">
+    <span>🎄</span>
+    <span data-ar="كل عام وأنتم بخير · أجواء الكريسماس وعروض رأس السنة 2027" data-en="Happy Holidays · Christmas & New Year 2027 Design Offers">كل عام وأنتم بخير · أجواء الكريسماس وعروض رأس السنة 2027</span>
+    <span class="xmas-pill" data-ar="خصم خاص ✨" data-en="Holiday Offer ✨">خصم خاص ✨</span>
+  </div>
+
 
   <!-- ==================== STICKY TOPBAR ==================== -->
   <header class="topbar">
     <a class="brand" href="#top">
-      <div class="brand-mark" aria-hidden="true">A+</div>
+      <div class="brand-mark" aria-hidden="true"><svg class="santa-hat" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 24C7 12 16 4 29 8C24 12 22 17 24 23L5 24Z" fill="#D92D20"/><rect x="3" y="21" width="23" height="6" rx="3" fill="#FFFFFF"/><circle cx="30" cy="9" r="3.8" fill="#FFFFFF"/></svg>A+</div>
       <div class="brand-text">
         <span class="brand-name" data-ar="آدم سمير" data-en="Adam Samir">آدم سمير</span>
         <span class="brand-tag" data-ar="يبني الفكرة قبل الشكل · مصمم جرافيك" data-en="Ideas before visuals · Graphic Designer">يبني الفكرة قبل الشكل · مصمم جرافيك</span>
@@ -1602,6 +1651,7 @@
         <span id="langLabel">EN</span>
       </button>
 
+      <button class="icon-btn" id="snowToggle" type="button" aria-label="تشغيل/إيقاف الثلج" title="Snow">❄️</button>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الداكن">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
@@ -2290,6 +2340,60 @@
       drawSocial();
     } catch (_) {}
   })();
+    // Gentle Christmas Snowfall Canvas (respects prefers-reduced-motion & user toggle)
+  (function initSnow() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'snowCanvas';
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let w, h, flakes = [], running = true;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.min(58, Math.max(24, Math.floor(w / 26)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.8 + 1.2,
+        vy: Math.random() * 0.85 + 0.35,
+        vx: (Math.random() - 0.5) * 0.45,
+        a: Math.random() * 0.55 + 0.3
+      }));
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    function tick() {
+      if (running) {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.classList.contains('dark');
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
+          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+          if (f.x > w + 6) f.x = -6;
+          if (f.x < -6) f.x = w + 6;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(130,165,195,${f.a * 0.85})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    const btn = document.getElementById('snowToggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        running = !running;
+        canvas.classList.toggle('off', !running);
+        if (!running) ctx.clearRect(0, 0, w, h);
+      });
+    }
+  })();
   syncBriefUI();
       renderCatalog();
       return;
@@ -2337,6 +2441,60 @@
       });
       drawSocial();
     } catch (_) {}
+  })();
+    // Gentle Christmas Snowfall Canvas (respects prefers-reduced-motion & user toggle)
+  (function initSnow() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'snowCanvas';
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let w, h, flakes = [], running = true;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.min(58, Math.max(24, Math.floor(w / 26)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.8 + 1.2,
+        vy: Math.random() * 0.85 + 0.35,
+        vx: (Math.random() - 0.5) * 0.45,
+        a: Math.random() * 0.55 + 0.3
+      }));
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    function tick() {
+      if (running) {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.classList.contains('dark');
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
+          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+          if (f.x > w + 6) f.x = -6;
+          if (f.x < -6) f.x = w + 6;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(130,165,195,${f.a * 0.85})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    const btn = document.getElementById('snowToggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        running = !running;
+        canvas.classList.toggle('off', !running);
+        if (!running) ctx.clearRect(0, 0, w, h);
+      });
+    }
   })();
   syncBriefUI();
       renderCatalog();
@@ -2408,6 +2566,60 @@
       });
       drawSocial();
     } catch (_) {}
+  })();
+    // Gentle Christmas Snowfall Canvas (respects prefers-reduced-motion & user toggle)
+  (function initSnow() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'snowCanvas';
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let w, h, flakes = [], running = true;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.min(58, Math.max(24, Math.floor(w / 26)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.8 + 1.2,
+        vy: Math.random() * 0.85 + 0.35,
+        vx: (Math.random() - 0.5) * 0.45,
+        a: Math.random() * 0.55 + 0.3
+      }));
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    function tick() {
+      if (running) {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.classList.contains('dark');
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
+          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+          if (f.x > w + 6) f.x = -6;
+          if (f.x < -6) f.x = w + 6;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(130,165,195,${f.a * 0.85})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    const btn = document.getElementById('snowToggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        running = !running;
+        canvas.classList.toggle('off', !running);
+        if (!running) ctx.clearRect(0, 0, w, h);
+      });
+    }
   })();
   syncBriefUI();
       briefModal.showModal();
@@ -2541,6 +2753,60 @@
       drawSocial();
     } catch (_) {}
   })();
+    // Gentle Christmas Snowfall Canvas (respects prefers-reduced-motion & user toggle)
+  (function initSnow() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'snowCanvas';
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let w, h, flakes = [], running = true;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.min(58, Math.max(24, Math.floor(w / 26)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.8 + 1.2,
+        vy: Math.random() * 0.85 + 0.35,
+        vx: (Math.random() - 0.5) * 0.45,
+        a: Math.random() * 0.55 + 0.3
+      }));
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    function tick() {
+      if (running) {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.classList.contains('dark');
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
+          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+          if (f.x > w + 6) f.x = -6;
+          if (f.x < -6) f.x = w + 6;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(130,165,195,${f.a * 0.85})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    const btn = document.getElementById('snowToggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        running = !running;
+        canvas.classList.toggle('off', !running);
+        if (!running) ctx.clearRect(0, 0, w, h);
+      });
+    }
+  })();
   syncBriefUI();
     renderCatalog();
   });
@@ -2584,6 +2850,60 @@
       });
       drawSocial();
     } catch (_) {}
+  })();
+    // Gentle Christmas Snowfall Canvas (respects prefers-reduced-motion & user toggle)
+  (function initSnow() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'snowCanvas';
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let w, h, flakes = [], running = true;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.min(58, Math.max(24, Math.floor(w / 26)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.8 + 1.2,
+        vy: Math.random() * 0.85 + 0.35,
+        vx: (Math.random() - 0.5) * 0.45,
+        a: Math.random() * 0.55 + 0.3
+      }));
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    function tick() {
+      if (running) {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.classList.contains('dark');
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.012) * 0.25;
+          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+          if (f.x > w + 6) f.x = -6;
+          if (f.x < -6) f.x = w + 6;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? `rgba(255,255,255,${f.a})` : `rgba(130,165,195,${f.a * 0.85})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    const btn = document.getElementById('snowToggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        running = !running;
+        canvas.classList.toggle('off', !running);
+        if (!running) ctx.clearRect(0, 0, w, h);
+      });
+    }
   })();
   syncBriefUI();
   renderCatalog();
