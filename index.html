@@ -1638,8 +1638,98 @@
     0% { opacity: 0.45; transform: scale(0.92); }
     100% { opacity: 1; transform: scale(1.1); }
   }
+  /* ==================== PRICE CALCULATOR & SEO FAQ ==================== */
+  .calc-card {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 820px) { .calc-card { grid-template-columns: 1.25fr 0.75fr; align-items: center; } }
+  .calc-controls { display: flex; flex-direction: column; gap: 14px; }
+  .calc-types { display: flex; flex-wrap: wrap; gap: 8px; }
+  .calc-type {
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    background: var(--surface-soft); border: 1px solid var(--line); color: var(--ink);
+  }
+  .calc-type.active { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .calc-qty-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .qty-stepper {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 6px 12px;
+  }
+  .qty-btn {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--surface);
+    border: 1px solid var(--line); font-size: 18px; font-weight: 900; display: grid; place-items: center;
+  }
+  .qty-val { font-size: 18px; font-weight: 900; min-width: 30px; text-align: center; }
+  .calc-summary {
+    background: #111317; color: #ffffff; border: 1.5px solid rgba(198,242,78,.45);
+    border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; text-align: center;
+  }
+  .calc-total-price { font-size: 36px; font-weight: 900; color: #c6f24e; line-height: 1.1; }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  details.faq-item {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px 18px; box-shadow: var(--shadow);
+  }
+  details.faq-item summary {
+    font-size: 15px; font-weight: 800; color: var(--ink); cursor: pointer;
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  details.faq-item summary::after { content: "+"; font-size: 20px; font-weight: 900; color: var(--lime-deep); }
+  details.faq-item[open] summary::after { content: "−"; }
+  details.faq-item p { margin-top: 10px; font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
+  .free-tool-banner {
+    background: var(--lime-soft); border: 1.5px dashed var(--lime-deep); border-radius: 18px;
+    padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "كم سعر التصميم الجرافيكي عند آدم سمير؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "سعر أي تصميم جرافيكي (سوشيال ميديا، إعلان، بوستر رياضي أو جيمينج، غلاف مذكرة A4 أو جدول مراجعة) هو 110 جنيه مصري فقط للتصميم الواحد بأعلى دقة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما هي مجالات التصميم التي يقدمها آدم سمير؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "تصميمات السوشيال ميديا والإعلانات التجارية، تصميمات المدرسين والسناتر التعليمية (جداول وأغلفة مذكرات وفريمات بث)، براندات التجميل والعناية، وبوسترات كرة القدم والألعاب والجيمينج."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كيف أطلب تصميم من آدم سمير؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "يمكنك اختيار أي تصميم يعجبك من الكتالوج بالضغط على زر (+) أو استخدام حاسبة السعر الفورية على الموقع، ثم إرسال تفاصيل مشروعك مباشرة عبر الإيميل أو إنستجرام أو فايفر أو مستقل."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يتم تسليم التصميمات جاهزة للطباعة والسوشيال ميديا؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم، يتم تسليم تصميمات السوشيال ميديا بأعلى وضوح ومقاسات 2026 الرسمية، كما يتم تسليم أغلفة المذكرات والمطبوعات بدقة طباعة 300 DPI جاهزة للمطبعة مباشرة."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="app-shell" id="top">
@@ -1667,6 +1757,7 @@
       <a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
       <a href="#catalogs" data-ar="الكتالوج" data-en="Catalog">الكتالوج</a>
       <a href="#press" data-ar="في الإعلام" data-en="Press">في الإعلام</a>
+      <a href="/sizes/" data-ar="مقاسات 2026" data-en="2026 Sizes">مقاسات 2026</a>
       <a href="/about/" data-ar="من أنا" data-en="About">من أنا</a>
     </nav>
 
@@ -1776,7 +1867,7 @@
             <h2 class="offer-title" data-ar="باقة السوشيال ميديا الشهرية" data-en="Monthly Social Media Pack">باقة السوشيال ميديا الشهرية</h2>
             <p class="offer-desc" data-ar="تصميمات إعلانية متناسقة بهوية بصرية قوية ترفع التفاعل والمبيعات لبراندك." data-en="Cohesive, high-converting social media visuals tailored to your brand identity.">تصميمات إعلانية متناسقة بهوية بصرية قوية ترفع التفاعل والمبيعات لبراندك.</p>
             <div class="offer-foot">
-              <span class="offer-stat" data-ar="تسليم سريع" data-en="Fast Turnaround">تسليم سريع</span>
+              <span class="offer-stat" data-ar="110 ج.م / تصميم" data-en="110 EGP / Design">110 ج.م / تصميم</span>
               <button class="offer-btn" type="button" data-add-item="باقة السوشيال ميديا الشهرية" data-ar="اطلب الباقة" data-en="Add Pack">اطلب الباقة</button>
             </div>
           </div>
@@ -1791,7 +1882,7 @@
             <h2 class="offer-title" data-ar="باقة المدرسين والمنصات التعليمية" data-en="Teachers & Academy Pack">باقة المدرسين والمنصات التعليمية</h2>
             <p class="offer-desc" data-ar="جداول مراجعات، أغلفة مذكرات A4 للطباعة، فريمات يوتيوب ولايفات، وبوستات إعلانية." data-en="Revision schedules, print-ready A4 book covers, stream frames & promo posts.">جداول مراجعات، أغلفة مذكرات A4 للطباعة، فريمات يوتيوب ولايفات، وبوستات إعلانية.</p>
             <div class="offer-foot">
-              <span class="offer-stat" data-ar="جودة طباعة" data-en="Print Ready">جودة طباعة</span>
+              <span class="offer-stat" data-ar="110 ج.م / تصميم" data-en="110 EGP / Design">110 ج.م / تصميم</span>
               <button class="offer-btn" type="button" data-add-item="باقة المدرسين والمنصات التعليمية" data-ar="اطلب الباقة" data-en="Add Pack">اطلب الباقة</button>
             </div>
           </div>
@@ -1806,7 +1897,7 @@
             <h2 class="offer-title" data-ar="بوسترات كرة القدم والجيمينج" data-en="Sports & Gaming Visuals">بوسترات كرة القدم والجيمينج</h2>
             <p class="offer-desc" data-ar="تصميمات ماتش داي، دمج احترافي، وثامبنيلز يوتيوب بجودة إعلانية تخطف العين." data-en="Matchday posters, cinematic photo manipulation & scroll-stopping thumbnails.">تصميمات ماتش داي، دمج احترافي، وثامبنيلز يوتيوب بجودة إعلانية تخطف العين.</p>
             <div class="offer-foot">
-              <span class="offer-stat" data-ar="دمج سينمائي" data-en="Cinematic">دمج سينمائي</span>
+              <span class="offer-stat" data-ar="110 ج.م / تصميم" data-en="110 EGP / Design">110 ج.م / تصميم</span>
               <button class="offer-btn" type="button" data-add-item="بوسترات كرة القدم والجيمينج" data-ar="اطلب الباقة" data-en="Add Pack">اطلب الباقة</button>
             </div>
           </div>
@@ -1926,7 +2017,57 @@
       <div class="empty-state" id="emptyState" data-ar="مفيش نتائج مطابقة للبحث.. جرّب كلمة تانية زي (تعليم، تجميل، كورة، جيمينج)." data-en="No matching designs found. Try searching (education, beauty, football, gaming).">مفيش نتائج مطابقة للبحث.. جرّب كلمة تانية زي (تعليم، تجميل، كورة، جيمينج).</div>
     </section>
 
-        <!-- ==================== ABOUT ADAM BENTO & WORK PROCESS ==================== -->
+            <!-- ==================== INSTANT PRICE CALCULATOR (110 EGP / DESIGN) ==================== -->
+    <section id="calculator" aria-label="حاسبة سعر التصميم">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
+          <span data-ar="احسب تكلفة مشروعك في ثانية" data-en="Instant Design Price Calculator">احسب تكلفة مشروعك في ثانية</span>
+        </h2>
+        <span class="sec-count" data-ar="سعر ثابت: 110 ج.م لأي تصميم" data-en="Flat rate: 110 EGP / design">سعر ثابت: 110 ج.م لأي تصميم</span>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-controls">
+          <div style="font-size:13.5px;font-weight:800;color:var(--ink-soft);" data-ar="1. اختار نوع التصميم:" data-en="1. Choose design type:">1. اختار نوع التصميم:</div>
+          <div class="calc-types" id="calcTypes">
+            <button class="calc-type active" type="button" data-label="تصميم سوشيال ميديا">سوشيال ميديا</button>
+            <button class="calc-type" type="button" data-label="تصميم تعليمي / جدول / غلاف A4">تعليم ومذكرات</button>
+            <button class="calc-type" type="button" data-label="إعلان براند تجميل">براندات تجميل</button>
+            <button class="calc-type" type="button" data-label="بوستر رياضي / كرة قدم">كرة قدم ورياضة</button>
+            <button class="calc-type" type="button" data-label="تصميم جيمينج / ثامبنيل">جيمينج ويوتيوب</button>
+          </div>
+
+          <div class="calc-qty-row">
+            <span style="font-size:13.5px;font-weight:800;color:var(--ink-soft);" data-ar="2. عدد التصميمات المطلوبة:" data-en="2. Number of designs:">2. عدد التصميمات المطلوبة:</span>
+            <div class="qty-stepper">
+              <button class="qty-btn" id="qtyMinus" type="button" aria-label="تقليل">−</button>
+              <span class="qty-val" id="qtyVal">5</span>
+              <button class="qty-btn" id="qtyPlus" type="button" aria-label="زيادة">+</button>
+            </div>
+            <span style="font-size:12.5px;font-weight:700;color:var(--lime-deep);" data-ar="× 110 ج.م للتصميم" data-en="× 110 EGP each">× 110 ج.م للتصميم</span>
+          </div>
+        </div>
+
+        <div class="calc-summary">
+          <span style="font-size:12.5px;color:rgba(255,255,255,.72);font-weight:700;" data-ar="التكلفة الإجمالية" data-en="Total Estimated Price">التكلفة الإجمالية</span>
+          <div class="calc-total-price" id="calcTotal">550 ج.م</div>
+          <span style="font-size:12px;color:rgba(255,255,255,.65);" id="calcBreakdown">5 × تصميم سوشيال ميديا</span>
+          <button class="offer-btn" id="calcAddBtn" type="button" style="justify-content:center;width:100%;margin-top:4px;" data-ar="أضف الباقة لطلبك الآن ←" data-en="Add Pack to Brief →">أضف الباقة لطلبك الآن ←</button>
+        </div>
+      </div>
+
+      <!-- Free Viral Tool Promo -->
+      <div class="free-tool-banner" style="margin-top:14px;">
+        <div>
+          <strong style="font-size:15px;display:block;color:var(--ink);" data-ar="🎁 أداة مجانية: دليل مقاسات السوشيال ميديا والطباعة 2026" data-en="🎁 Free Tool: 2026 Social Media & Print Sizes Guide">🎁 أداة مجانية: دليل مقاسات السوشيال ميديا والطباعة 2026</strong>
+          <span style="font-size:12.5px;color:var(--ink-soft);" data-ar="كل مقاسات إنستجرام وفيسبوك وتيك توك ويوتيوب وA4 بالبكسل جاهزة للنسخ بضغطة واحدة." data-en="All official 2026 pixel dimensions ready for 1-click copy.">كل مقاسات إنستجرام وفيسبوك وتيك توك ويوتيوب وA4 بالبكسل جاهزة للنسخ بضغطة واحدة.</span>
+        </div>
+        <a class="offer-btn" style="background:var(--brand);color:var(--brand-ink);" href="/sizes/" data-ar="افتح الأداة مجاناً ←" data-en="Open Free Tool →">افتح الأداة مجاناً ←</a>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ADAM BENTO & WORK PROCESS ==================== -->
     <section id="about-me" aria-label="عن آدم سمير">
       <div class="sec-head">
         <h2 class="sec-title">
@@ -2084,10 +2225,35 @@
       </div>
     </section>
 
+        <!-- ==================== SEO FAQ SECTION ==================== -->
+    <section id="faq" aria-label="الأسئلة الشائعة">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span data-ar="الأسئلة الشائعة" data-en="Frequently Asked Questions">الأسئلة الشائعة</span>
+        </h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary data-ar="كم سعر التصميم الواحد عند آدم سمير؟" data-en="How much does a single graphic design cost?">كم سعر التصميم الواحد عند آدم سمير؟</summary>
+          <p data-ar="سعر أي تصميم جرافيكي (سوشيال ميديا، إعلان تجاري، جدول مراجعة، غلاف مذكرة A4، بوستر كرة قدم أو جيمينج) هو 110 جنيه مصري فقط للتصميم الواحد بجودة عالية." data-en="Every graphic design (social media, ad, print A4 cover, football or gaming poster) is a flat 110 EGP per design at full commercial resolution.">سعر أي تصميم جرافيكي (سوشيال ميديا، إعلان تجاري، جدول مراجعة، غلاف مذكرة A4، بوستر كرة قدم أو جيمينج) هو 110 جنيه مصري فقط للتصميم الواحد بجودة عالية.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-ar="هل بتصمم للمدرسين والسناتر التعليمية وبراندات التجميل؟" data-en="Do you design for teachers, academies, and beauty brands?">هل بتصمم للمدرسين والسناتر التعليمية وبراندات التجميل؟</summary>
+          <p data-ar="نعم، عندي خبرة واسعة مع المدرسين والمنصات التعليمية (جداول، أغلفة مذكرات A4 للطباعة، فريمات بث مباشر ويوتيوب) بالإضافة لبراندات التجميل والعناية والمطاعم والمحلات." data-en="Yes, I specialize in teachers & education academies (schedules, print-ready A4 covers, stream overlays) as well as beauty brands, sports, and gaming.">نعم، عندي خبرة واسعة مع المدرسين والمنصات التعليمية (جداول، أغلفة مذكرات A4 للطباعة، فريمات بث مباشر ويوتيوب) بالإضافة لبراندات التجميل والعناية والمطاعم والمحلات.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-ar="إزاي أطلب تصميم وأستلمه في قد إيه؟" data-en="How do I order a design and how fast is delivery?">إزاي أطلب تصميم وأستلمه في قد إيه؟</summary>
+          <p data-ar="اضغط (+) على أي تصميم يعجبك من الكتالوج أو استخدم حاسبة السعر، وابعتلي التفاصيل بالإيميل أو Instagram DM أو Fiverr/Mostaql، والتسليم بيكون سريع وبأعلى دقة للسوشيال ميديا أو الطباعة 300 DPI." data-en="Tap (+) on any design or use the instant calculator, send your brief via Email, Instagram DM, Fiverr, or Mostaql, and receive print-ready or social-ready files fast.">اضغط (+) على أي تصميم يعجبك من الكتالوج أو استخدم حاسبة السعر، وابعتلي التفاصيل بالإيميل أو Instagram DM أو Fiverr/Mostaql، والتسليم بيكون سريع وبأعلى دقة للسوشيال ميديا أو الطباعة 300 DPI.</p>
+        </details>
+      </div>
+    </section>
+
     <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
       <div class="footer-links">
-        <a href="/about/" data-ar="من أنا" data-en="About">من أنا</a><span>•</span>
+        <a href="/sizes/" data-ar="مقاسات 2026" data-en="2026 Sizes">مقاسات 2026</a>
+      <a href="/about/" data-ar="من أنا" data-en="About">من أنا</a><span>•</span>
         <a href="https://www.behance.net/AdamSamerOfficial" target="_blank" rel="me noopener">Behance</a><span>•</span>
         <a href="https://www.instagram.com/adamsamir.off/" target="_blank" rel="me noopener">Instagram</a><span>•</span>
         <a href="https://www.linkedin.com/in/adam-samir-a81b3a206" target="_blank" rel="me noopener">LinkedIn</a><span>•</span>
@@ -2145,7 +2311,7 @@
     <img class="lightbox-img" id="lbImg" src="" alt="">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
       <span id="lbCat" style="font-size:13px;font-weight:700;color:var(--ink-soft);"></span>
-      <button class="offer-btn" id="lbAddBtn" type="button" data-ar="+ أضف تصميم مشابه لطلبك" data-en="+ Request Similar Design">+ أضف تصميم مشابه لطلبك</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="icon-btn" id="lbShareBtn" type="button" data-ar="مشاركة 🔗" data-en="Share 🔗">مشاركة 🔗</button><button class="offer-btn" id="lbAddBtn" type="button" data-ar="+ أضف للطلب (110 ج.م)" data-en="+ Add (110 EGP)">+ أضف للطلب (110 ج.م)</button></div>
     </div>
   </div>
 </dialog>
@@ -2272,8 +2438,8 @@
                     <div class="card-meta">${secTitle}</div>
                     <div class="card-foot">
                       <div class="card-price-wrap">
-                        <span class="card-price-label">${lang === 'ar' ? 'النوع' : 'Style'}</span>
-                        <span class="card-price">${lang === 'ar' ? 'طلب مشابه' : 'Custom Quote'}</span>
+                        <span class="card-price-label">${lang === 'ar' ? 'السعر' : 'Price'}</span>
+                        <span class="card-price">${lang === 'ar' ? '110 ج.م' : '110 EGP'}</span>
                       </div>
                       <button class="add-btn ${added ? 'added' : ''}" type="button" data-add-item="${it.key}" aria-label="${lang === 'ar' ? 'أضف للطلب' : 'Add to brief'}">
                         ${added
@@ -2438,6 +2604,53 @@
       });
     }
   })();
+    // Price Calculator (110 EGP flat rate) + Live Share Button
+  (function initCalculatorAndShare() {
+    const UNIT_PRICE = 110;
+    let qty = 5;
+    let label = 'تصميم سوشيال ميديا';
+    const qtyVal = document.getElementById('qtyVal');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcBreakdown = document.getElementById('calcBreakdown');
+
+    function updateCalc() {
+      if (!calcTotal) return;
+      const total = qty * UNIT_PRICE;
+      qtyVal.textContent = qty;
+      calcTotal.textContent = lang === 'ar' ? `${total.toLocaleString('en-US')} ج.م` : `${total.toLocaleString('en-US')} EGP`;
+      calcBreakdown.textContent = `${qty} × ${label}`;
+    }
+
+    document.getElementById('calcTypes')?.addEventListener('click', (e) => {
+      const b = e.target.closest('.calc-type'); if (!b) return;
+      document.querySelectorAll('.calc-type').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      label = b.dataset.label;
+      updateCalc();
+    });
+    document.getElementById('qtyMinus')?.addEventListener('click', () => { if (qty > 1) { qty--; updateCalc(); } });
+    document.getElementById('qtyPlus')?.addEventListener('click', () => { if (qty < 50) { qty++; updateCalc(); } });
+    document.getElementById('calcAddBtn')?.addEventListener('click', () => {
+      const total = qty * UNIT_PRICE;
+      briefItems.add(`${qty} × ${label} (${total} ج.م)`);
+      syncBriefUI();
+      briefModal.showModal();
+    });
+    updateCalc();
+
+    document.getElementById('lbShareBtn')?.addEventListener('click', async function () {
+      const title = document.getElementById('lbTitle')?.textContent || 'تصميم آدم سمير';
+      const url = window.location.href;
+      if (navigator.share) {
+        try { await navigator.share({ title, text: `${title} — آدم سمير (110 ج.م)`, url }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        this.textContent = lang === 'ar' ? 'تم نسخ الرابط ✓' : 'Link Copied ✓';
+        setTimeout(() => { this.textContent = lang === 'ar' ? 'مشاركة 🔗' : 'Share 🔗'; }, 1600);
+      } catch (_) {}
+    });
+  })();
   syncBriefUI();
       renderCatalog();
       return;
@@ -2558,6 +2771,53 @@
         if (!running) ctx.clearRect(0, 0, w, h);
       });
     }
+  })();
+    // Price Calculator (110 EGP flat rate) + Live Share Button
+  (function initCalculatorAndShare() {
+    const UNIT_PRICE = 110;
+    let qty = 5;
+    let label = 'تصميم سوشيال ميديا';
+    const qtyVal = document.getElementById('qtyVal');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcBreakdown = document.getElementById('calcBreakdown');
+
+    function updateCalc() {
+      if (!calcTotal) return;
+      const total = qty * UNIT_PRICE;
+      qtyVal.textContent = qty;
+      calcTotal.textContent = lang === 'ar' ? `${total.toLocaleString('en-US')} ج.م` : `${total.toLocaleString('en-US')} EGP`;
+      calcBreakdown.textContent = `${qty} × ${label}`;
+    }
+
+    document.getElementById('calcTypes')?.addEventListener('click', (e) => {
+      const b = e.target.closest('.calc-type'); if (!b) return;
+      document.querySelectorAll('.calc-type').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      label = b.dataset.label;
+      updateCalc();
+    });
+    document.getElementById('qtyMinus')?.addEventListener('click', () => { if (qty > 1) { qty--; updateCalc(); } });
+    document.getElementById('qtyPlus')?.addEventListener('click', () => { if (qty < 50) { qty++; updateCalc(); } });
+    document.getElementById('calcAddBtn')?.addEventListener('click', () => {
+      const total = qty * UNIT_PRICE;
+      briefItems.add(`${qty} × ${label} (${total} ج.م)`);
+      syncBriefUI();
+      briefModal.showModal();
+    });
+    updateCalc();
+
+    document.getElementById('lbShareBtn')?.addEventListener('click', async function () {
+      const title = document.getElementById('lbTitle')?.textContent || 'تصميم آدم سمير';
+      const url = window.location.href;
+      if (navigator.share) {
+        try { await navigator.share({ title, text: `${title} — آدم سمير (110 ج.م)`, url }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        this.textContent = lang === 'ar' ? 'تم نسخ الرابط ✓' : 'Link Copied ✓';
+        setTimeout(() => { this.textContent = lang === 'ar' ? 'مشاركة 🔗' : 'Share 🔗'; }, 1600);
+      } catch (_) {}
+    });
   })();
   syncBriefUI();
       renderCatalog();
@@ -2702,6 +2962,53 @@
         if (!running) ctx.clearRect(0, 0, w, h);
       });
     }
+  })();
+    // Price Calculator (110 EGP flat rate) + Live Share Button
+  (function initCalculatorAndShare() {
+    const UNIT_PRICE = 110;
+    let qty = 5;
+    let label = 'تصميم سوشيال ميديا';
+    const qtyVal = document.getElementById('qtyVal');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcBreakdown = document.getElementById('calcBreakdown');
+
+    function updateCalc() {
+      if (!calcTotal) return;
+      const total = qty * UNIT_PRICE;
+      qtyVal.textContent = qty;
+      calcTotal.textContent = lang === 'ar' ? `${total.toLocaleString('en-US')} ج.م` : `${total.toLocaleString('en-US')} EGP`;
+      calcBreakdown.textContent = `${qty} × ${label}`;
+    }
+
+    document.getElementById('calcTypes')?.addEventListener('click', (e) => {
+      const b = e.target.closest('.calc-type'); if (!b) return;
+      document.querySelectorAll('.calc-type').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      label = b.dataset.label;
+      updateCalc();
+    });
+    document.getElementById('qtyMinus')?.addEventListener('click', () => { if (qty > 1) { qty--; updateCalc(); } });
+    document.getElementById('qtyPlus')?.addEventListener('click', () => { if (qty < 50) { qty++; updateCalc(); } });
+    document.getElementById('calcAddBtn')?.addEventListener('click', () => {
+      const total = qty * UNIT_PRICE;
+      briefItems.add(`${qty} × ${label} (${total} ج.م)`);
+      syncBriefUI();
+      briefModal.showModal();
+    });
+    updateCalc();
+
+    document.getElementById('lbShareBtn')?.addEventListener('click', async function () {
+      const title = document.getElementById('lbTitle')?.textContent || 'تصميم آدم سمير';
+      const url = window.location.href;
+      if (navigator.share) {
+        try { await navigator.share({ title, text: `${title} — آدم سمير (110 ج.م)`, url }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        this.textContent = lang === 'ar' ? 'تم نسخ الرابط ✓' : 'Link Copied ✓';
+        setTimeout(() => { this.textContent = lang === 'ar' ? 'مشاركة 🔗' : 'Share 🔗'; }, 1600);
+      } catch (_) {}
+    });
   })();
   syncBriefUI();
       briefModal.showModal();
@@ -2908,6 +3215,53 @@
       });
     }
   })();
+    // Price Calculator (110 EGP flat rate) + Live Share Button
+  (function initCalculatorAndShare() {
+    const UNIT_PRICE = 110;
+    let qty = 5;
+    let label = 'تصميم سوشيال ميديا';
+    const qtyVal = document.getElementById('qtyVal');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcBreakdown = document.getElementById('calcBreakdown');
+
+    function updateCalc() {
+      if (!calcTotal) return;
+      const total = qty * UNIT_PRICE;
+      qtyVal.textContent = qty;
+      calcTotal.textContent = lang === 'ar' ? `${total.toLocaleString('en-US')} ج.م` : `${total.toLocaleString('en-US')} EGP`;
+      calcBreakdown.textContent = `${qty} × ${label}`;
+    }
+
+    document.getElementById('calcTypes')?.addEventListener('click', (e) => {
+      const b = e.target.closest('.calc-type'); if (!b) return;
+      document.querySelectorAll('.calc-type').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      label = b.dataset.label;
+      updateCalc();
+    });
+    document.getElementById('qtyMinus')?.addEventListener('click', () => { if (qty > 1) { qty--; updateCalc(); } });
+    document.getElementById('qtyPlus')?.addEventListener('click', () => { if (qty < 50) { qty++; updateCalc(); } });
+    document.getElementById('calcAddBtn')?.addEventListener('click', () => {
+      const total = qty * UNIT_PRICE;
+      briefItems.add(`${qty} × ${label} (${total} ج.م)`);
+      syncBriefUI();
+      briefModal.showModal();
+    });
+    updateCalc();
+
+    document.getElementById('lbShareBtn')?.addEventListener('click', async function () {
+      const title = document.getElementById('lbTitle')?.textContent || 'تصميم آدم سمير';
+      const url = window.location.href;
+      if (navigator.share) {
+        try { await navigator.share({ title, text: `${title} — آدم سمير (110 ج.م)`, url }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        this.textContent = lang === 'ar' ? 'تم نسخ الرابط ✓' : 'Link Copied ✓';
+        setTimeout(() => { this.textContent = lang === 'ar' ? 'مشاركة 🔗' : 'Share 🔗'; }, 1600);
+      } catch (_) {}
+    });
+  })();
   syncBriefUI();
     renderCatalog();
   });
@@ -3024,6 +3378,53 @@
         if (!running) ctx.clearRect(0, 0, w, h);
       });
     }
+  })();
+    // Price Calculator (110 EGP flat rate) + Live Share Button
+  (function initCalculatorAndShare() {
+    const UNIT_PRICE = 110;
+    let qty = 5;
+    let label = 'تصميم سوشيال ميديا';
+    const qtyVal = document.getElementById('qtyVal');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcBreakdown = document.getElementById('calcBreakdown');
+
+    function updateCalc() {
+      if (!calcTotal) return;
+      const total = qty * UNIT_PRICE;
+      qtyVal.textContent = qty;
+      calcTotal.textContent = lang === 'ar' ? `${total.toLocaleString('en-US')} ج.م` : `${total.toLocaleString('en-US')} EGP`;
+      calcBreakdown.textContent = `${qty} × ${label}`;
+    }
+
+    document.getElementById('calcTypes')?.addEventListener('click', (e) => {
+      const b = e.target.closest('.calc-type'); if (!b) return;
+      document.querySelectorAll('.calc-type').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      label = b.dataset.label;
+      updateCalc();
+    });
+    document.getElementById('qtyMinus')?.addEventListener('click', () => { if (qty > 1) { qty--; updateCalc(); } });
+    document.getElementById('qtyPlus')?.addEventListener('click', () => { if (qty < 50) { qty++; updateCalc(); } });
+    document.getElementById('calcAddBtn')?.addEventListener('click', () => {
+      const total = qty * UNIT_PRICE;
+      briefItems.add(`${qty} × ${label} (${total} ج.م)`);
+      syncBriefUI();
+      briefModal.showModal();
+    });
+    updateCalc();
+
+    document.getElementById('lbShareBtn')?.addEventListener('click', async function () {
+      const title = document.getElementById('lbTitle')?.textContent || 'تصميم آدم سمير';
+      const url = window.location.href;
+      if (navigator.share) {
+        try { await navigator.share({ title, text: `${title} — آدم سمير (110 ج.م)`, url }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        this.textContent = lang === 'ar' ? 'تم نسخ الرابط ✓' : 'Link Copied ✓';
+        setTimeout(() => { this.textContent = lang === 'ar' ? 'مشاركة 🔗' : 'Share 🔗'; }, 1600);
+      } catch (_) {}
+    });
   })();
   syncBriefUI();
   renderCatalog();
