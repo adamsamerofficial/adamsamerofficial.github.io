@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد رابط واتساب مباشر برسالة جاهزة · آدم سمير</title>
+<meta name="description" content="اصنع رابط واتساب مباشر (wa.me) برسالة ترحيب جاهزة للبايو والإعلانات بضغطة واحدة — أداة مجانية من آدم سمير.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://adamsamerofficial.github.io/wa/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مولّد رابط واتساب مباشر برسالة جاهزة · آدم سمير">
+<meta property="og:description" content="اعمل لينك واتساب مباشر برسالة جاهزة للعملاء في 3 ثواني.">
+<meta property="og:url" content="https://adamsamerofficial.github.io/wa/">
+<meta property="og:image" content="https://adamsamerofficial.github.io/assets/og.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=red">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:34px 0 18px}
+  .hero h1{font-size:clamp(26px,4.5vw,40px);margin:12px 0 8px}
+  .hero p{font-size:15.5px;color:var(--muted);line-height:1.8}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+  .field label{display:block;font-size:13px;font-weight:800;margin-bottom:6px;color:var(--text)}
+  .field input,.field textarea{width:100%;padding:12px 14px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);color:var(--text);font-family:inherit;font-size:14px;font-weight:700;outline:none}
+  .field textarea{min-height:92px;resize:vertical}
+  .field input:focus,.field textarea:focus{border-color:var(--lime)}
+  .out-box{background:var(--lime-soft);border:1.5px dashed var(--lime);border-radius:16px;padding:16px;word-break:break-all;direction:ltr;font-family:Poppins,sans-serif;font-size:14px;font-weight:700;color:var(--text)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn-main{flex:1;height:48px;border-radius:14px;background:var(--brand);color:var(--brand-ink);border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn-sec{height:48px;padding:0 20px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);color:var(--text);font-family:inherit;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  footer{margin-top:32px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="back" href="/">→ الرئيسية</a>
+    <a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · WA LINK</small></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> أداة مجانية للبايو والإعلانات الممولة</span>
+    <h1>مولّد رابط واتساب مباشر برسالة جاهزة</h1>
+    <p>اكتب رقم الواتساب والرسالة التلقائية اللي عاوز العميل يبعتهالك، وانسخ اللينك الجاهز لبايو إنستجرام أو إعلانات فيسبوك.</p>
+  </section>
+
+  <div class="panel">
+    <div class="field">
+      <label for="waPhone">رقم الواتساب (مصري أو دولي بكود الدولة)</label>
+      <input id="waPhone" type="tel" dir="ltr" value="01220781329" placeholder="01xxxxxxxxx">
+    </div>
+    <div class="field">
+      <label for="waMsg">الرسالة التلقائية (اختياري)</label>
+      <textarea id="waMsg" placeholder="مثلاً: مرحباً، أرغب في الاستفسار عن العروض المتاحة">مرحباً، أرغب في الاستفسار عن تفاصيل الخدمة</textarea>
+    </div>
+    <div class="out-box" id="waOut"></div>
+    <div class="actions">
+      <button class="btn-main" id="copyWa" type="button">نسخ الرابط الجاهز 📋</button>
+      <a class="btn-sec" id="testWa" href="#" target="_blank" rel="noopener">تجربة الرابط ↗</a>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  © 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/qr/">تحويله لـ QR Code</a> · <a href="/bio/">مولّد البايو</a>
+</footer>
+
+<script>
+const ph = document.getElementById('waPhone');
+const msg = document.getElementById('waMsg');
+const out = document.getElementById('waOut');
+const test = document.getElementById('testWa');
+const copy = document.getElementById('copyWa');
+
+function update() {
+  const digits = (ph.value || '').replace(/[^\d]/g, '');
+  const intl = digits.startsWith('0') ? '2' + digits : digits;
+  const text = (msg.value || '').trim();
+  const url = `https://wa.me/${intl || '201220781329'}` + (text ? `?text=${encodeURIComponent(text)}` : '');
+  out.textContent = url;
+  test.href = url;
+}
+ph.addEventListener('input', update);
+msg.addEventListener('input', update);
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(out.textContent); } catch (_) {}
+  copy.textContent = 'تم نسخ الرابط ✓';
+  setTimeout(() => copy.textContent = 'نسخ الرابط الجاهز 📋', 1500);
+});
+update();
+</script>
+</body>
+</html>

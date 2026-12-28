@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضغط وتحويل الصور إلى WebP مجاناً · آدم سمير</title>
+<meta name="description" content="أداة مجانية لضغط الصور وتقليل حجمها حتى 80% وتحويلها إلى WebP أو JPG بجودة عالية مباشرة داخل متصفحك بدون رفع لأي سيرفر — من آدم سمير.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://adamsamerofficial.github.io/compress/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ضغط وتحويل الصور إلى WebP مجاناً · آدم سمير">
+<meta property="og:description" content="اضغط صورك وحوّلها لـ WebP أو JPG بسرعة فائقة وخصوصية 100% داخل متصفحك.">
+<meta property="og:url" content="https://adamsamerofficial.github.io/compress/">
+<meta property="og:image" content="https://adamsamerofficial.github.io/assets/og.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=red">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:34px 0 18px}
+  .hero h1{font-size:clamp(26px,4.5vw,40px);margin:12px 0 8px}
+  .hero p{font-size:15.5px;color:var(--muted);line-height:1.8}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+  .dropzone{border:2px dashed var(--lime);border-radius:18px;padding:34px 18px;text-align:center;background:var(--lime-soft);cursor:pointer;transition:transform .15s}
+  .dropzone:hover{transform:scale(1.01)}
+  .dropzone strong{display:block;font-size:17px;color:var(--text);margin-bottom:4px}
+  .dropzone span{font-size:13px;color:var(--muted)}
+  .controls{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.controls{grid-template-columns:1fr 1fr}}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px;color:var(--text)}
+  .ctrl select,.ctrl input[type="range"]{width:100%}
+  .ctrl select{height:44px;padding:0 12px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);color:var(--text);font-family:inherit;font-weight:700}
+  .stats{display:none;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+  .stats.show{display:grid}
+  .st-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .st-box b{display:block;font-size:18px;color:var(--lime);font-weight:900}
+  .st-box span{font-size:12px;color:var(--muted);font-weight:700}
+  .preview-img{display:none;max-height:340px;margin:0 auto;border-radius:14px;border:1px solid var(--line)}
+  .preview-img.show{display:block}
+  .dl-btn{display:none;width:100%;height:48px;border-radius:14px;background:var(--brand);color:var(--brand-ink);border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
+  .dl-btn.show{display:block}
+  footer{margin-top:32px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="back" href="/">→ الرئيسية</a>
+    <a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · COMPRESS</small></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> أداة مجانية وسريعة · خصوصية 100% على جهازك</span>
+    <h1>ضغط وتحويل الصور إلى WebP / JPG</h1>
+    <p>قلّل حجم صور موقعك أو متجرك الإلكتروني بنسبة تصل إلى 80% مع الحفاظ على الوضوح — الصورة لا تُرفع لأي سيرفر وتُعالج فوراً داخل متصفحك.</p>
+  </section>
+
+  <div class="panel">
+    <label class="dropzone" for="fileInp">
+      <strong>اضغط هنا لاختيار صورة أو اسحبها وأفلتها 📁</strong>
+      <span>يدعم JPG, PNG, WebP بأي حجم</span>
+      <input id="fileInp" type="file" accept="image/*" hidden>
+    </label>
+
+    <div class="controls">
+      <div class="ctrl">
+        <label for="fmtSel"><span>صيغة الإخراج</span></label>
+        <select id="fmtSel">
+          <option value="image/webp">WebP (الأخف والأفضل للويب)</option>
+          <option value="image/jpeg">JPG (متوافق مع كل الأجهزة)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="qualRange"><span>جودة الضغط</span><span id="qualTxt">82%</span></label>
+        <input id="qualRange" type="range" min="30" max="98" value="82">
+      </div>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="st-box"><b id="origSize">0 KB</b><span>الحجم الأصلي</span></div>
+      <div class="st-box"><b id="newSize">0 KB</b><span>الحجم بعد الضغط</span></div>
+      <div class="st-box"><b id="savedPct">0%</b><span>نسبة التوفير</span></div>
+    </div>
+
+    <img id="previewImg" class="preview-img" alt="معاينة الصورة المضغوطة">
+    <button id="dlBtn" class="dl-btn" type="button">تحميل الصورة المضغوطة ⬇</button>
+  </div>
+</main>
+
+<footer class="wrap">
+  © 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/sizes/">مقاسات 2026</a> · <a href="/colors/">الألوان</a> · <a href="/qr/">QR Code</a>
+</footer>
+
+<script>
+const fileInp = document.getElementById('fileInp');
+const fmtSel = document.getElementById('fmtSel');
+const qualRange = document.getElementById('qualRange');
+const qualTxt = document.getElementById('qualTxt');
+const stats = document.getElementById('stats');
+const previewImg = document.getElementById('previewImg');
+const dlBtn = document.getElementById('dlBtn');
+
+let loadedImg = null, origBytes = 0, origName = 'image', outBlobUrl = '';
+
+function fmtBytes(b) {
+  return b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.round(b / 1024) + ' KB';
+}
+
+function compressNow() {
+  if (!loadedImg) return;
+  const c = document.createElement('canvas');
+  c.width = loadedImg.naturalWidth;
+  c.height = loadedImg.naturalHeight;
+  const ctx = c.getContext('2d');
+  if (fmtSel.value === 'image/jpeg') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height); }
+  ctx.drawImage(loadedImg, 0, 0);
+  const q = Number(qualRange.value) / 100;
+  c.toBlob(blob => {
+    if (!blob) return;
+    if (outBlobUrl) URL.revokeObjectURL(outBlobUrl);
+    outBlobUrl = URL.createObjectURL(blob);
+    previewImg.src = outBlobUrl;
+    previewImg.classList.add('show');
+    stats.classList.add('show');
+    dlBtn.classList.add('show');
+    document.getElementById('origSize').textContent = fmtBytes(origBytes);
+    document.getElementById('newSize').textContent = fmtBytes(blob.size);
+    const pct = Math.max(0, Math.round((1 - blob.size / origBytes) * 100));
+    document.getElementById('savedPct').textContent = pct + '%';
+  }, fmtSel.value, q);
+}
+
+fileInp.addEventListener('change', () => {
+  const f = fileInp.files[0]; if (!f) return;
+  origBytes = f.size;
+  origName = f.name.replace(/\.[^.]+$/, '');
+  const img = new Image();
+  img.onload = () => { loadedImg = img; compressNow(); };
+  img.src = URL.createObjectURL(f);
+});
+fmtSel.addEventListener('change', compressNow);
+qualRange.addEventListener('input', () => { qualTxt.textContent = qualRange.value + '%'; compressNow(); });
+dlBtn.addEventListener('click', () => {
+  if (!outBlobUrl) return;
+  const ext = fmtSel.value === 'image/webp' ? 'webp' : 'jpg';
+  const a = document.createElement('a');
+  a.href = outBlobUrl;
+  a.download = `${origName}-compressed.${ext}`;
+  a.click();
+});
+</script>
+</body>
+</html>

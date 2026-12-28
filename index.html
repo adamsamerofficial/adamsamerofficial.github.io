@@ -1933,6 +1933,75 @@
   .order-bar.show {
     display: block !important;
   }
+  /* ==================== FREE TOOLS SLIDE-DOWN DROPDOWN ==================== */
+  .nav-dd { position: relative; }
+  .nav-dd-btn {
+    font-size: 14px; font-weight: 800; padding: 7px 15px; border-radius: 999px;
+    color: var(--ink-soft); display: inline-flex; align-items: center; gap: 6px;
+    transition: background .18s ease, color .18s ease;
+  }
+  .nav-dd:hover .nav-dd-btn,
+  .nav-dd.open .nav-dd-btn {
+    background: var(--lime-soft);
+    color: var(--brand);
+  }
+  .nav-dd-arrow { display: inline-block; transition: transform .2s ease; font-size: 12px; }
+  .nav-dd:hover .nav-dd-arrow,
+  .nav-dd.open .nav-dd-arrow { transform: rotate(180deg); }
+  .nav-dd-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline-start: 0;
+    width: 280px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 8px;
+    box-shadow: 0 18px 42px rgba(17, 19, 23, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity .22s ease, transform .22s cubic-bezier(.22,1,.36,1), visibility .22s;
+    z-index: 60;
+  }
+  .nav-dd::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 12px;
+  }
+  .nav-dd:hover .nav-dd-menu,
+  .nav-dd.open .nav-dd-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .nav-dd-menu a {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    color: var(--ink) !important;
+    background: transparent !important;
+  }
+  .nav-dd-menu a:hover {
+    background: var(--lime-soft) !important;
+    color: var(--brand) !important;
+  }
+  .nav-dd-menu a small {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png?v=red" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=red">
 <script type="application/ld+json">
@@ -1998,15 +2067,24 @@
       </div>
     </a>
 
-    <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <nav class="nav-links" aria-label="التنقل الرئيسي">
       <a href="#top" class="active" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-      <a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
+      <a href="/offers/" data-ar="الباقات" data-en="Packages">الباقات</a>
       <a href="#catalogs" data-ar="الكتالوج" data-en="Catalog">الكتالوج</a>
-      <a href="#press" data-ar="في الإعلام" data-en="Press">في الإعلام</a>
-      <a href="/sizes/" data-ar="مقاسات 2026" data-en="2026 Sizes">مقاسات 2026</a>
-      <a href="/colors/" data-ar="باليتات ألوان" data-en="Color Lab">باليتات ألوان</a>
-      <a href="/bio/" data-ar="مولّد البايو" data-en="Bio Tool">مولّد البايو</a>
-      <a href="/qr/" data-ar="مولّد QR" data-en="QR Tool">مولّد QR</a>
+      <div class="nav-dd" id="toolsDropdown">
+        <button class="nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span data-ar="أدوات مجانية" data-en="Free Tools">أدوات مجانية</span>
+          <span class="nav-dd-arrow">▾</span>
+        </button>
+        <div class="nav-dd-menu" role="menu">
+          <a href="/sizes/"><span>📐</span><span>دليل مقاسات 2026<small>كل مقاسات السوشيال والطباعة</small></span></a>
+          <a href="/colors/"><span>🎨</span><span>مكتبة باليتات الألوان<small>12 باليت فخمة بنسخ HEX فوري</small></span></a>
+          <a href="/bio/"><span>✨</span><span>مولّد البايو والهاشتاجات<small>أفكار جاهزة لإنستجرام وتيك توك</small></span></a>
+          <a href="/qr/"><span>📱</span><span>مولّد QR Code مجاني<small>بدون علامة مائية · تحميل PNG</small></span></a>
+          <a href="/compress/"><span>🗜️</span><span>ضغط وتحويل الصور<small>تحويل لـ WebP وتقليل الحجم 80%</small></span></a>
+          <a href="/wa/"><span>💬</span><span>مولّد رابط واتساب<small>لينك wa.me برسالة ترحيب جاهزة</small></span></a>
+        </div>
+      </div>
       <a href="/blog/" data-ar="المدونة" data-en="Blog">المدونة</a>
       <a href="/about/" data-ar="من أنا" data-en="About">من أنا</a>
     </nav>
