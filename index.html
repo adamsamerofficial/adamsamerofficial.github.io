@@ -1713,6 +1713,77 @@
     border-color: #25D366;
   }
   .channel-btn.wa-primary:hover { filter: brightness(0.95); border-color: #1fb858; }
+  /* ==================== CATEGORY BAR SCROLL ARROWS ==================== */
+  .cat-bar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    margin: 0 -14px;
+    padding: 8px 14px;
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  @media (min-width: 900px) {
+    .cat-bar-wrap {
+      top: 112px;
+      margin: 0 -22px;
+      padding: 10px 22px;
+    }
+  }
+  .cat-bar-wrap .cat-bar {
+    position: static !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    border-bottom: 0 !important;
+    flex: 1;
+    min-width: 0;
+  }
+  .cat-scroll-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+    box-shadow: var(--shadow);
+    transition: background .15s ease, border-color .15s ease, transform .15s ease;
+  }
+  .cat-scroll-btn:hover {
+    background: var(--brand);
+    color: var(--brand-ink);
+    border-color: var(--brand);
+    transform: scale(1.06);
+  }
+
+  /* ==================== FAQ 90 CONTROLS & COLLAPSE (PROPERLY INJECTED) ==================== */
+  .faq-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .faq-search-input {
+    width: 100%; height: 46px; padding: 0 16px; border-radius: 14px;
+    background: var(--surface); border: 1.5px solid var(--line); color: var(--ink);
+    font-family: inherit; font-size: 14px; font-weight: 600; outline: none;
+    box-shadow: var(--shadow);
+  }
+  .faq-search-input:focus { border-color: var(--lime-deep); }
+  .faq-cats { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .faq-cats::-webkit-scrollbar { display: none; }
+  .faq-cat {
+    padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink-soft);
+    white-space: nowrap; flex-shrink: 0; transition: all .15s ease;
+  }
+  .faq-cat:hover { border-color: var(--lime-deep); color: var(--ink); }
+  .faq-cat.active { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  details.faq-item.faq-extra { display: none !important; }
+  #faqList.expanded details.faq-item.faq-extra { display: block !important; }
+  details.faq-item.faq-hidden { display: none !important; }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">
@@ -1844,7 +1915,9 @@
     </div>
 
     <!-- ==================== STICKY CATEGORY FILTER BAR ==================== -->
-    <nav class="cat-bar" id="catBar" aria-label="تصنيفات الأعمال">
+    <div class="cat-bar-wrap">
+      <button class="cat-scroll-btn" id="catScrollStart" type="button" aria-label="تمرير لليمين">›</button>
+      <nav class="cat-bar" id="catBar" aria-label="تصنيفات الأعمال">
       <button class="chip active" data-cat="all" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span data-ar="الكل" data-en="All">الكل</span>
@@ -1882,6 +1955,8 @@
         <span data-ar="باقات الشغل" data-en="Packages">باقات الشغل</span>
       </button>
     </nav>
+      <button class="cat-scroll-btn" id="catScrollEnd" type="button" aria-label="تمرير لليسار">‹</button>
+    </div>
 
     <!-- ==================== FEATURED PACKAGES CAROUSEL (HERO SPLIT BANNERS) ==================== -->
     <section id="packages" aria-label="الباقات المميزة">
@@ -2280,9 +2355,9 @@
         <details class="faq-item" data-faq-cat="pricing"><summary>3. هل يوجد خصم عند طلب أكثر من تصميم أو باقة شهرية؟</summary><p>يمكنك حساب تكلفة أي عدد مباشرة من حاسبة السعر في الموقع (110 ج.م للتصميم)، وللباقات الشهرية الكبيرة تواصل على واتساب 01220781329 للاتفاق على أفضل نظام يناسبك.</p></details>
         <details class="faq-item" data-faq-cat="pricing"><summary>4. كيف أطلب تصميم جديد من آدم سمير؟</summary><p>اختر التصميم المشابه من الكتالوج بالضغط على (+) أو استخدم حاسبة السعر، ثم اضغط إرسال الطلب على واتساب 01220781329 مباشرة.</p></details>
         <details class="faq-item" data-faq-cat="pricing"><summary>5. ما هي طرق الدفع المتاحة داخل مصر؟</summary><p>متاح التحويل عبر إنستاباي (InstaPay) وفودافون كاش والتحويل البنكي بكل سهولة.</p></details>
-        <details class="faq-item" data-faq-cat="pricing"><summary>6. هل متاح الدفع للعملاء من خارج مصر (السعودية، الإمارات، الخليج)؟</summary><p>نعم، يمكن للعملاء من خارج مصر الطلب والدفع بأمان عبر منصات Fiverr أو Mostaql أو التحويل الدولي.</p></details>
-        <details class="faq-item" data-faq-cat="pricing"><summary>7. هل أحتاج لدفع عربون قبل بدء التصميم؟</summary><p>في الطلبات الكبيرة أو الباقات الشهرية يتم الاتفاق على عربون بسيط لجدية الحجز، وفي التصميمات الفردية يتم الاتفاق بوضوح على واتساب قبل البدء.</p></details>
-        <details class="faq-item" data-faq-cat="pricing"><summary>8. هل يمكن طلب تصميم واحد فقط للتجربة؟</summary><p>بالتأكيد! يمكنك طلب تصميم واحد فقط بـ 110 ج.م لتجربة الجودة والأسلوب قبل حجز باقة أكبر.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>6. هل متاح الدفع للعملاء من خارج مصر (السعودية، الإمارات، الخليج)؟</summary><p>نعم، يمكن للعملاء من خارج مصر الطلب والدفع بأمان عبر منصات Fiverr أو Mostaql أو التحويل الدولي.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>7. هل أحتاج لدفع عربون قبل بدء التصميم؟</summary><p>في الطلبات الكبيرة أو الباقات الشهرية يتم الاتفاق على عربون بسيط لجدية الحجز، وفي التصميمات الفردية يتم الاتفاق بوضوح على واتساب قبل البدء.</p></details>
+        <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>8. هل يمكن طلب تصميم واحد فقط للتجربة؟</summary><p>بالتأكيد! يمكنك طلب تصميم واحد فقط بـ 110 ج.م لتجربة الجودة والأسلوب قبل حجز باقة أكبر.</p></details>
         <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>9. هل سعر تصميم الكاروسيل (Carousel) يحسب بالصورة؟</summary><p>نعم، كل سلايد في الكاروسيل يُحسب كتصميم مستقل بـ 110 ج.م لضمان نفس الاهتمام والتفاصيل في كل شريحة.</p></details>
         <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>10. هل السعر يشمل البحث عن الصور الخام والخطوط؟</summary><p>نعم، أختار لك صور خام عالية الجودة وخطوط عربية وإنجليزية احترافية متناسقة مع هوية مشروعك دون أي تكلفة إضافية.</p></details>
         <details class="faq-item faq-extra" data-faq-cat="pricing"><summary>11. ماذا أحتاج أن أرسل لك لبدء التصميم؟</summary><p>أرسل فقط النص المطلوب كتابته، اللوجو إن وجد، ألوان براندك المفضلة، وأي صورة أو مثال يعجبك من الكتالوج.</p></details>
@@ -2801,6 +2876,21 @@
       filterFaq();
     });
   })();
+    // Category bar smooth scroll buttons (RTL & LTR aware)
+  (function initCatScroll() {
+    const bar = document.getElementById('catBar');
+    const btnStart = document.getElementById('catScrollStart');
+    const btnEnd = document.getElementById('catScrollEnd');
+    if (!bar || !btnStart || !btnEnd) return;
+    btnStart.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? 260 : -260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+    btnEnd.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+  })();
   syncBriefUI();
       briefModal.showModal();
     });
@@ -2859,6 +2949,21 @@
       expanded = !expanded;
       showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
       filterFaq();
+    });
+  })();
+    // Category bar smooth scroll buttons (RTL & LTR aware)
+  (function initCatScroll() {
+    const bar = document.getElementById('catBar');
+    const btnStart = document.getElementById('catScrollStart');
+    const btnEnd = document.getElementById('catScrollEnd');
+    if (!bar || !btnStart || !btnEnd) return;
+    btnStart.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? 260 : -260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+    btnEnd.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
   })();
   syncBriefUI();
@@ -3053,6 +3158,21 @@
       filterFaq();
     });
   })();
+    // Category bar smooth scroll buttons (RTL & LTR aware)
+  (function initCatScroll() {
+    const bar = document.getElementById('catBar');
+    const btnStart = document.getElementById('catScrollStart');
+    const btnEnd = document.getElementById('catScrollEnd');
+    if (!bar || !btnStart || !btnEnd) return;
+    btnStart.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? 260 : -260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+    btnEnd.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+  })();
   syncBriefUI();
       briefModal.showModal();
     });
@@ -3111,6 +3231,21 @@
       expanded = !expanded;
       showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
       filterFaq();
+    });
+  })();
+    // Category bar smooth scroll buttons (RTL & LTR aware)
+  (function initCatScroll() {
+    const bar = document.getElementById('catBar');
+    const btnStart = document.getElementById('catScrollStart');
+    const btnEnd = document.getElementById('catScrollEnd');
+    if (!bar || !btnStart || !btnEnd) return;
+    btnStart.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? 260 : -260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+    btnEnd.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
   })();
   syncBriefUI();
@@ -3328,6 +3463,21 @@
       filterFaq();
     });
   })();
+    // Category bar smooth scroll buttons (RTL & LTR aware)
+  (function initCatScroll() {
+    const bar = document.getElementById('catBar');
+    const btnStart = document.getElementById('catScrollStart');
+    const btnEnd = document.getElementById('catScrollEnd');
+    if (!bar || !btnStart || !btnEnd) return;
+    btnStart.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? 260 : -260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+    btnEnd.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+  })();
   syncBriefUI();
       briefModal.showModal();
     });
@@ -3386,6 +3536,21 @@
       expanded = !expanded;
       showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
       filterFaq();
+    });
+  })();
+    // Category bar smooth scroll buttons (RTL & LTR aware)
+  (function initCatScroll() {
+    const bar = document.getElementById('catBar');
+    const btnStart = document.getElementById('catScrollStart');
+    const btnEnd = document.getElementById('catScrollEnd');
+    if (!bar || !btnStart || !btnEnd) return;
+    btnStart.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? 260 : -260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+    btnEnd.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
   })();
   syncBriefUI();
@@ -3664,6 +3829,21 @@
       filterFaq();
     });
   })();
+    // Category bar smooth scroll buttons (RTL & LTR aware)
+  (function initCatScroll() {
+    const bar = document.getElementById('catBar');
+    const btnStart = document.getElementById('catScrollStart');
+    const btnEnd = document.getElementById('catScrollEnd');
+    if (!bar || !btnStart || !btnEnd) return;
+    btnStart.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? 260 : -260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+    btnEnd.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+  })();
   syncBriefUI();
       briefModal.showModal();
     });
@@ -3722,6 +3902,21 @@
       expanded = !expanded;
       showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
       filterFaq();
+    });
+  })();
+    // Category bar smooth scroll buttons (RTL & LTR aware)
+  (function initCatScroll() {
+    const bar = document.getElementById('catBar');
+    const btnStart = document.getElementById('catScrollStart');
+    const btnEnd = document.getElementById('catScrollEnd');
+    if (!bar || !btnStart || !btnEnd) return;
+    btnStart.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? 260 : -260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+    btnEnd.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
   })();
   syncBriefUI();
@@ -3912,6 +4107,21 @@
       filterFaq();
     });
   })();
+    // Category bar smooth scroll buttons (RTL & LTR aware)
+  (function initCatScroll() {
+    const bar = document.getElementById('catBar');
+    const btnStart = document.getElementById('catScrollStart');
+    const btnEnd = document.getElementById('catScrollEnd');
+    if (!bar || !btnStart || !btnEnd) return;
+    btnStart.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? 260 : -260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+    btnEnd.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+  })();
   syncBriefUI();
       briefModal.showModal();
     });
@@ -3970,6 +4180,21 @@
       expanded = !expanded;
       showAllBtn.textContent = expanded ? 'إخفاء باقي الأسئلة ▴' : 'عرض كل الـ 90 سؤال ▾';
       filterFaq();
+    });
+  })();
+    // Category bar smooth scroll buttons (RTL & LTR aware)
+  (function initCatScroll() {
+    const bar = document.getElementById('catBar');
+    const btnStart = document.getElementById('catScrollStart');
+    const btnEnd = document.getElementById('catScrollEnd');
+    if (!bar || !btnStart || !btnEnd) return;
+    btnStart.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? 260 : -260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
+    });
+    btnEnd.addEventListener('click', () => {
+      const dir = document.documentElement.dir === 'rtl' ? -260 : 260;
+      bar.scrollBy({ left: dir, behavior: 'smooth' });
     });
   })();
   syncBriefUI();
