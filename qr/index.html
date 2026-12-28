@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site-theme.css">
 <script defer src="/assets/site-theme.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
   .wrap{max-width:960px;margin:0 auto;padding:0 20px}
   .top-in{display:flex;align-items:center;gap:14px}
@@ -43,11 +43,11 @@
   .c-dot{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);cursor:pointer}
   .c-dot.active{border-color:var(--text);transform:scale(1.1)}
   .qr-preview{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-  #qrCanvas{border-radius:16px;border:1px solid var(--line);background:#fff;padding:12px;max-width:100%;height:auto}
+  #qrCanvas{border-radius:16px;border:1px solid var(--line);background:#fff;width:280px;height:280px;max-width:100%}
   .dl-btn{width:100%;height:48px;border-radius:14px;background:var(--brand);color:var(--brand-ink);border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
   .cta-banner{margin:34px 0 18px;border-radius:22px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:#fff}
   .cta-banner h2{color:#fff!important;font-size:21px!important;margin:0 0 4px}
-  .cta-banner p{color:rgba(255,255,255,.8)!important;margin:0;font-size:14px}
+  .cta-banner p{color:rgba(255,255,255,.85)!important;margin:0;font-size:14px}
   .cta-go{font-weight:900;font-size:14px;padding:12px 24px;border-radius:14px;white-space:nowrap}
   footer{margin-top:28px;padding:20px 0 36px;text-align:center;font-size:12.5px}
 </style>
@@ -92,7 +92,7 @@
     </div>
 
     <div class="qr-preview">
-      <canvas id="qrCanvas" width="280" height="280"></canvas>
+      <canvas id="qrCanvas" width="512" height="512"></canvas>
       <button class="dl-btn" id="dlBtn" type="button">تحميل الـ QR بجودة عالية (PNG) ⬇</button>
     </div>
   </div>
@@ -100,7 +100,7 @@
   <div class="cta-banner">
     <div>
       <h2>عاوز كارت شخصي أو منيو مطبوع فيه الـ QR بتاعك؟</h2>
-      <p>أي تصميم جاهز للطباعة بدقة 300 DPI عند آدم سمير بأعلى جودة وتسليم سريع!</p>
+      <p>تصميمات جاهزة للطباعة بدقة 300 DPI عند آدم سمير بأعلى جودة وتسليم سريع!</p>
     </div>
     <a class="cta-go" href="https://wa.me/201220781329?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%A2%D8%AF%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%86%D9%8A%D9%88%20%D8%A3%D9%88%20%D9%83%D8%A7%D8%B1%D8%AA%20%D8%B4%D8%AE%D8%B5%D9%8A" target="_blank" rel="noopener">اطلب على واتساب 💬</a>
   </div>
@@ -115,6 +115,7 @@ let mode = 'url', fg = '#D91E2A';
 const inp = document.getElementById('qrInput');
 const lbl = document.getElementById('inpLabel');
 const canvas = document.getElementById('qrCanvas');
+const ctx = canvas.getContext('2d');
 
 function buildData() {
   const v = (inp.value || '').trim();
@@ -128,11 +129,41 @@ function buildData() {
 }
 
 function drawQR() {
-  if (!window.QRCode) return;
-  QRCode.toCanvas(canvas, buildData(), {
-    width: 512, margin: 2,
-    color: { dark: fg, light: '#FFFFFF' }
-  });
+  const data = buildData();
+  const size = 512;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, size, size);
+
+  if (typeof window.qrcode === 'function') {
+    try {
+      const qr = window.qrcode(0, 'M');
+      qr.addData(unescape(encodeURIComponent(data)));
+      qr.make();
+      const count = qr.getModuleCount();
+      const margin = 36;
+      const cell = (size - margin * 2) / count;
+      ctx.fillStyle = fg;
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(
+              Math.floor(margin + c * cell),
+              Math.floor(margin + r * cell),
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+      return;
+    } catch (_) {}
+  }
+
+  // Fallback if CDN fails
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => { ctx.drawImage(img, 24, 24, size - 48, size - 48); };
+  img.src = `https://api.qrserver.com/v1/create-qr-code/?size=464x464&color=${fg.replace('#','')}&data=${encodeURIComponent(data)}`;
 }
 
 document.getElementById('modeTabs').addEventListener('click', e => {
@@ -161,7 +192,7 @@ document.getElementById('dlBtn').addEventListener('click', () => {
   a.href = canvas.toDataURL('image/png');
   a.click();
 });
-window.addEventListener('load', drawQR);
+drawQR();
 </script>
 </body>
 </html>
