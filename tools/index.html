@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز أدوات آدم سمير المجانية (16 أداة للمصممين والبراندات)</title>
+<meta name="description" content="16 أداة مجانية بالكامل للمصممين وأصحاب البراندات والمدرسين: مقاسات السوشيال 2026، باليتات الألوان، QR Code، ضغط الصور WebP، تحويل الصور لـ PDF، معاينة الخطوط العربية والمزيد.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://adamsamerofficial.github.io/tools/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مركز أدوات آدم سمير المجانية (16 أداة)">
+<meta property="og:description" content="كل أدوات التصميم والسوشيال ميديا المجانية في مكان واحد — سريع، مجاني، وبدون علامة مائية.">
+<meta property="og:url" content="https://adamsamerofficial.github.io/tools/">
+<meta property="og:image" content="https://adamsamerofficial.github.io/assets/og.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:36px 0 18px;text-align:center}
+  .hero h1{font-size:clamp(28px,4.6vw,44px);margin:12px 0 8px}
+  .hero p{font-size:15.5px;color:var(--muted);max-width:44em;margin:0 auto;line-height:1.8}
+  .controls{display:flex;flex-direction:column;gap:12px;margin:20px 0 24px}
+  .srch{width:100%;height:48px;padding:0 16px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);color:var(--text);font-family:inherit;font-size:14.5px;font-weight:700;outline:none;box-shadow:var(--shadow)}
+  .srch:focus{border-color:var(--lime)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .tab{padding:8px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+  .tab.active{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
+  .t-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .16s,border-color .16s}
+  .t-card:hover{transform:translateY(-3px);border-color:var(--lime)}
+  .t-ic{width:46px;height:46px;border-radius:14px;background:var(--lime-soft);display:grid;place-items:center;font-size:24px}
+  .t-card h2{font-size:17px!important;margin:4px 0 0}
+  .t-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.65}
+  .t-go{margin-top:auto;padding-top:8px;font-size:13px;font-weight:900;color:var(--lime)}
+  footer{margin-top:36px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="back" href="/">→ الرئيسية</a><a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · 16 FREE TOOLS</small></a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> مجانية 100% · بدون تسجيل · بدون علامة مائية</span>
+    <h1>مركز أدوات آدم سمير المجانية (16 أداة)</h1>
+    <p>كل الأدوات اللي يحتاجها أي مصمم جرافيك أو مدرس أو صاحب براند يومياً في مكان واحد سريع وآمن داخل متصفحك.</p>
+  </section>
+
+  <div class="controls">
+    <input class="srch" id="srch" type="search" placeholder="ابحث عن أداة (مثلاً: PDF، QR، ضغط، ألوان، خطوط، إنستجرام)...">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-c="all" type="button">الكل (16)</button>
+      <button class="tab" data-c="img" type="button">أدوات الصور والـ PDF</button>
+      <button class="tab" data-c="color" type="button">الألوان والخطوط</button>
+      <button class="tab" data-c="social" type="button">السوشيال والتواصل</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+<footer class="wrap">© 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/offers/">الباقات</a> · <a href="/blog/">المدونة</a> · <a href="/privacy/">الخصوصية</a></footer>
+<script>
+const TOOLS = [
+  { u:'/sizes/',     c:'social', ic:'📐', t:'دليل مقاسات السوشيال 2026', d:'كل مقاسات إنستجرام وفيسبوك وتيك توك ويوتيوب وA4 بالبكسل بنسخ فوري.' },
+  { u:'/colors/',    c:'color',  ic:'🎨', t:'مكتبة باليتات الألوان الفخمة', d:'12 باليت ألوان احترافية للتجميل والتعليم والفخامة مع نسخ كود HEX.' },
+  { u:'/palette/',   c:'color',  ic:'🧪', t:'استخراج الألوان من أي صورة', d:'ارفع أي صورة أو لوجو واستخرج أهم 6 ألوان منها بكود HEX فوراً.' },
+  { u:'/fonts/',     c:'color',  ic:'🔤', t:'معاينة ومقارنة 10 خطوط عربية', d:'اكتب عنوانك وشوفه مباشرة بـ 10 خطوط عربية مميزة جنب بعض.' },
+  { u:'/contrast/',  c:'color',  ic:'👁️', t:'فحص تباين الألوان (WCAG)', d:'تأكد من وضوح قراءة النص على الخلفية في شاشات الموبايل.' },
+  { u:'/gradient/',  c:'color',  ic:'🌈', t:'استوديو خلفيات التدرّج اللوني', d:'اصنع خلفيات تدرّج لوني وحمّلها PNG 1080×1350 أو انسخ الـ CSS.' },
+  { u:'/qr/',        c:'social', ic:'📱', t:'مولّد QR Code مجاني', d:'اصنع QR Code لرابطك أو واتسابك وحمّله PNG بدون علامة مائية.' },
+  { u:'/wa/',        c:'social', ic:'💬', t:'مولّد رابط واتساب مباشر', d:'اعمل لينك wa.me برسالة ترحيب جاهزة للبايو والإعلانات.' },
+  { u:'/bio/',       c:'social', ic:'✨', t:'مولّد البايو والهاشتاجات', d:'أفكار بايو احترافية وهاشتاجات قوية لإنستجرام وتيك توك.' },
+  { u:'/preview/',   c:'social', ic:'📸', t:'معاينة بوست إنستجرام قبل النشر', d:'شوف تصميمك جوه إطار إنستجرام حقيقي وحمّل الموك أب PNG.' },
+  { u:'/compress/',  c:'img',    ic:'🗜️', t:'ضغط وتحويل الصور لـ WebP', d:'قلّل حجم صورك حتى 80% بدون فقدان الجودة داخل متصفحك.' },
+  { u:'/crop/',      c:'img',    ic:'🖼️', t:'قص الصور بمقاسات السوشيال', d:'قص فوري لمقاسات 4:5 و9:16 و16:9 و1:1 بجودة عالية.' },
+  { u:'/split/',     c:'img',    ic:'✂️', t:'تقسيم الصور لكاروسيل وGrid', d:'قسّم أي صورة لـ 3 صور كاروسيل أو 9 صور Grid إنستجرام.' },
+  { u:'/watermark/', c:'img',    ic:'🛡️', t:'إضافة علامة مائية للبروفات', d:'احمِ تصميماتك بعلامة مائية شفافة قبل إرسالها للعميل.' },
+  { u:'/avatar/',    c:'img',    ic:'⭕', t:'صانع إطار صورة البروفايل', d:'حط إطار دائري شيك لصورتك لإنستجرام ولينكدإن وواتساب.' },
+  { u:'/pdf/',       c:'img',    ic:'📄', t:'دمج الصور في ملف PDF واحد', d:'اجمع صورك أو صفحات مذكرتك في ملف PDF واحد جاهز للإرسال.' }
+];
+let cat = 'all', q = '';
+const grid = document.getElementById('grid');
+function draw() {
+  const list = TOOLS.filter(x => (cat === 'all' || x.c === cat) && (!q || (x.t + x.d).toLowerCase().includes(q)));
+  grid.innerHTML = list.map(x => `<a class="t-card" href="${x.u}"><div class="t-ic">${x.ic}</div><h2>${x.t}</h2><p>${x.d}</p><span class="t-go">افتح الأداة مجاناً ←</span></a>`).join('');
+}
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); cat = b.dataset.c; draw();
+});
+document.getElementById('srch').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); draw(); });
+draw();
+</script>
+</body>
+</html>

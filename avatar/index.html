@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صانع إطار صورة البروفايل الدائري مجاناً · آدم سمير</title>
+<meta name="description" content="أضف إطاراً دائرياً أنيقاً لصورة البروفايل لإنستجرام ولينكدإن وواتساب وحمّلها PNG شفافة فوراً — أداة مجانية من آدم سمير.">
+<link rel="canonical" href="https://adamsamerofficial.github.io/avatar/">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:32px 0 18px}
+  .hero h1{font-size:clamp(25px,4.2vw,38px);margin:12px 0 8px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);display:grid;gap:16px}
+  .drop{border:2px dashed var(--lime);border-radius:16px;padding:24px;text-align:center;background:var(--lime-soft);cursor:pointer;font-weight:800}
+  .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  #avCv{width:280px;height:280px;margin:0 auto;display:block}
+  .dl{height:48px;border-radius:14px;background:var(--brand);color:var(--brand-ink);border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
+  footer{margin-top:32px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="back" href="/tools/">→ كل الأدوات</a><a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · AVATAR</small></a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> أداة مجانية لصورة البروفايل</span>
+    <h1>صانع إطار صورة البروفايل الدائري</h1>
+  </section>
+  <div class="panel">
+    <label class="drop" for="aInp">اضغط لاختيار صورتك الشخصية ⭕<input id="aInp" type="file" accept="image/*" hidden></label>
+    <div class="row">
+      <label style="font-size:12.5px;font-weight:800;">اللون 1 <input id="c1" type="color" value="#D91E2A" style="width:100%;height:38px;border:0;"></label>
+      <label style="font-size:12.5px;font-weight:800;">اللون 2 <input id="c2" type="color" value="#FFFFFF" style="width:100%;height:38px;border:0;"></label>
+      <label style="font-size:12.5px;font-weight:800;">سُمك الإطار <input id="bw" type="range" min="12" max="54" value="28" style="width:100%;"></label>
+    </div>
+    <canvas id="avCv" width="600" height="600"></canvas>
+    <button class="dl" id="dlBtn" type="button">تحميل صورة البروفايل (PNG شفافة) ⬇</button>
+  </div>
+</main>
+<footer class="wrap">© 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/tools/">كل الأدوات</a></footer>
+<script>
+const cv = document.getElementById('avCv'), ctx = cv.getContext('2d');
+const c1 = document.getElementById('c1'), c2 = document.getElementById('c2'), bw = document.getElementById('bw');
+let img = new Image();
+img.onload = draw;
+img.src = '/assets/about/adam-portrait.jpg';
+
+function draw() {
+  const S = 600, R = 300, border = +bw.value;
+  ctx.clearRect(0, 0, S, S);
+  // Outer gradient ring
+  const g = ctx.createLinearGradient(0, 0, S, S);
+  g.addColorStop(0, c1.value); g.addColorStop(1, c2.value);
+  ctx.beginPath(); ctx.arc(R, R, R - 4, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+  // Inner clipped photo
+  ctx.save();
+  ctx.beginPath(); ctx.arc(R, R, R - border - 4, 0, Math.PI * 2); ctx.clip();
+  const inner = (R - border - 4) * 2;
+  const sc = Math.max(inner / img.naturalWidth, inner / img.naturalHeight);
+  const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+  ctx.drawImage(img, R - dw / 2, R - dh / 2, dw, dh);
+  ctx.restore();
+}
+document.getElementById('aInp').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const i = new Image(); i.onload = () => { img = i; draw(); }; i.src = URL.createObjectURL(f);
+});
+[c1, c2, bw].forEach(el => el.addEventListener('input', draw));
+document.getElementById('dlBtn').addEventListener('click', () => {
+  const a = document.createElement('a'); a.download = 'avatar-ring-adam.png'; a.href = cv.toDataURL('image/png'); a.click();
+});
+</script>
+</body>
+</html>
