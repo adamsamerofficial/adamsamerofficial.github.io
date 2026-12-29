@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعديل وفلاتر الصور السينمائية مجاناً · آدم سمير</title>
+<meta name="description" content="عدّل إضاءة وتباين وألوان صورك وأضف فلاتر سينمائية جاهزة وVignette داخل المتصفح وحمّلها بأعلى جودة مجاناً بدون فوتوشوب.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://adamsamerofficial.github.io/enhance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تعديل وفلاتر الصور السينمائية · آدم سمير">
+<meta property="og:description" content="فلاتر سينمائية وتعديل إضاءة وألوان فوري لصورك بأعلى دقة داخل المتصفح.">
+<meta property="og:url" content="https://adamsamerofficial.github.io/enhance/">
+<meta property="og:image" content="https://adamsamerofficial.github.io/assets/og.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=red">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:28px 0 16px;text-align:center}
+  .hero h1{font-size:clamp(25px,4.2vw,40px);margin:10px 0 8px}
+  .hero p{font-size:15px;color:var(--muted);max-width:44em;margin:0 auto;line-height:1.8}
+  .layout{display:grid;grid-template-columns:1fr;gap:20px;margin-top:12px}
+  @media(min-width:860px){.layout{grid-template-columns:360px 1fr;align-items:start}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+  .up-btn{width:100%;padding:13px;border-radius:14px;background:var(--brand);color:var(--brand-ink);border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;margin-bottom:14px}
+  .presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .pr{padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .pr.active{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  .sl-row{display:flex;flex-direction:column;gap:4px;margin:10px 0;font-size:13px;font-weight:800}
+  .sl-row div{display:flex;justify-content:space-between}
+  .dl-btn{width:100%;padding:13px;border-radius:14px;background:#111827;color:#fff;border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;margin-top:12px}
+  .stage{display:grid;place-items:center}
+  canvas{width:100%;max-width:640px;max-height:580px;object-fit:contain;border-radius:18px;box-shadow:0 18px 46px rgba(0,0,0,.18)}
+  footer{margin-top:34px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="back" href="/tools/">→ كل الأدوات</a><a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · PHOTO ENHANCER</small></a></div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> فلاتر سينمائية فورية بدون فوتوشوب</span>
+    <h1>تعديل وفلاتر الصور السينمائية</h1>
+    <p>ارفع صورتك واختار فلتر سينمائي جاهز أو ظبّط الإضاءة والتباين والألوان والـ Vignette وحمّلها بأعلى دقة مباشرة من متصفحك.</p>
+  </section>
+
+  <div class="layout">
+    <div class="card">
+      <input id="fileIn" type="file" accept="image/*" hidden>
+      <button class="up-btn" id="pickBtn" type="button">⬆ ارفع صورتك للتعديل</button>
+
+      <div class="presets" id="presets">
+        <button class="pr active" type="button" data-p="normal">أصلي</button>
+        <button class="pr" type="button" data-p="cinema">🎬 سينمائي دافي</button>
+        <button class="pr" type="button" data-p="vivid">🔥 ألوان قوية</button>
+        <button class="pr" type="button" data-p="bw">🖤 أبيض وأسود فخم</button>
+        <button class="pr" type="button" data-p="cool">❄️ بارد عصري</button>
+        <button class="pr" type="button" data-p="vintage">🎞️ فينتاج كلاسيك</button>
+      </div>
+
+      <label class="sl-row"><div><span>الإضاءة</span><span id="vBr">100%</span></div><input id="br" type="range" min="50" max="160" value="100"></label>
+      <label class="sl-row"><div><span>التباين (Contrast)</span><span id="vCo">100%</span></div><input id="co" type="range" min="50" max="180" value="100"></label>
+      <label class="sl-row"><div><span>تشبع الألوان</span><span id="vSa">100%</span></div><input id="sa" type="range" min="0" max="200" value="100"></label>
+      <label class="sl-row"><div><span>دفء الصورة (Warmth)</span><span id="vSe">0%</span></div><input id="se" type="range" min="0" max="70" value="0"></label>
+      <label class="sl-row"><div><span>تظليل الأطراف (Vignette)</span><span id="vVi">0%</span></div><input id="vi" type="range" min="0" max="85" value="0"></label>
+
+      <button class="dl-btn" id="dlBtn" type="button">⬇ تحميل الصورة المعدّلة PNG</button>
+    </div>
+
+    <div class="card stage">
+      <canvas id="cv" width="1080" height="810"></canvas>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">© 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/tools/">كل الأدوات</a> · <a href="/compress/">ضاغط الصور</a></footer>
+
+<script>
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let img = null;
+const PRESETS = {
+  normal:  { br:100, co:100, sa:100, se:0,  vi:0  },
+  cinema:  { br:98,  co:122, sa:118, se:18, vi:45 },
+  vivid:   { br:106, co:118, sa:148, se:4,  vi:18 },
+  bw:      { br:102, co:135, sa:0,   se:0,  vi:40 },
+  cool:    { br:102, co:112, sa:92,  se:0,  vi:30 },
+  vintage: { br:104, co:92,  sa:82,  se:36, vi:50 }
+};
+
+function drawDemo(W, H) {
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#0F172A'); g.addColorStop(0.5, '#D91E2A'); g.addColorStop(1, '#F59E0B');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  ctx.beginPath(); ctx.arc(W * 0.25, H * 0.35, 200, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '900 62px Cairo'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('ارفع صورتك لتجربة الفلاتر', W / 2, H / 2 - 20);
+  ctx.font = '800 32px Cairo'; ctx.fillStyle = '#FEF08A';
+  ctx.fillText('إضاءة • تباين • ألوان سينمائية • Vignette', W / 2, H / 2 + 52);
+}
+
+function render() {
+  const br = document.getElementById('br').value;
+  const co = document.getElementById('co').value;
+  const sa = document.getElementById('sa').value;
+  const se = document.getElementById('se').value;
+  const vi = Number(document.getElementById('vi').value);
+  document.getElementById('vBr').textContent = br + '%';
+  document.getElementById('vCo').textContent = co + '%';
+  document.getElementById('vSa').textContent = sa + '%';
+  document.getElementById('vSe').textContent = se + '%';
+  document.getElementById('vVi').textContent = vi + '%';
+
+  const W = img ? img.naturalWidth : 1080;
+  const H = img ? img.naturalHeight : 810;
+  cv.width = W; cv.height = H;
+  ctx.save();
+  ctx.filter = `brightness(${br}%) contrast(${co}%) saturate(${sa}%) sepia(${se}%)`;
+  if (img) ctx.drawImage(img, 0, 0, W, H);
+  else drawDemo(W, H);
+  ctx.restore();
+
+  if (vi > 0) {
+    const r = Math.hypot(W, H) * 0.62;
+    const vg = ctx.createRadialGradient(W / 2, H / 2, r * 0.35, W / 2, H / 2, r);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, `rgba(0,0,0,${(vi / 100) * 0.92})`);
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  }
+}
+
+document.getElementById('pickBtn').addEventListener('click', () => document.getElementById('fileIn').click());
+document.getElementById('fileIn').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const im = new Image();
+  im.onload = () => { img = im; render(); };
+  im.src = URL.createObjectURL(f);
+});
+document.getElementById('presets').addEventListener('click', e => {
+  const b = e.target.closest('.pr'); if (!b) return;
+  document.querySelectorAll('.pr').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const p = PRESETS[b.dataset.p];
+  document.getElementById('br').value = p.br;
+  document.getElementById('co').value = p.co;
+  document.getElementById('sa').value = p.sa;
+  document.getElementById('se').value = p.se;
+  document.getElementById('vi').value = p.vi;
+  render();
+});
+['br','co','sa','se','vi'].forEach(id => document.getElementById(id).addEventListener('input', render));
+document.getElementById('dlBtn').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.download = 'adam-enhanced-photo.png';
+  a.href = cv.toDataURL('image/png');
+  a.click();
+});
+document.fonts.ready.then(render);
+render();
+</script>
+</body>
+</html>

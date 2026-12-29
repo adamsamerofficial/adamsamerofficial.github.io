@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صانع كفر يوتيوب سريع (Thumbnail Maker 1280×720) · آدم سمير</title>
+<meta name="description" content="ارفع صورتك واكتب عنوانين كبار بخط Cairo Black مع Outline وظل وشارة جذابة وحمّل كفر يوتيوب 1280×720 جاهز في 10 ثواني مجاناً.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://adamsamerofficial.github.io/thumb/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="صانع كفر يوتيوب سريع 1280×720 · آدم سمير">
+<meta property="og:description" content="اعمل Thumbnail احترافي لليوتيوب بخط Cairo Black وOutline في 10 ثواني مجاناً.">
+<meta property="og:url" content="https://adamsamerofficial.github.io/thumb/">
+<meta property="og:image" content="https://adamsamerofficial.github.io/assets/og.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=red">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script defer src="/assets/site-theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .top-in{display:flex;align-items:center;gap:14px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px}
+  .brand{margin-inline-start:auto;font-size:13px}
+  .brand small{display:block;font-size:10px}
+  .hero{padding:28px 0 16px;text-align:center}
+  .hero h1{font-size:clamp(25px,4.2vw,40px);margin:10px 0 8px}
+  .hero p{font-size:15px;color:var(--muted);max-width:44em;margin:0 auto;line-height:1.8}
+  .layout{display:grid;grid-template-columns:1fr;gap:20px;margin-top:12px}
+  @media(min-width:900px){.layout{grid-template-columns:380px 1fr;align-items:start}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+  .up-btn{width:100%;padding:13px;border-radius:14px;background:var(--brand);color:var(--brand-ink);border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;margin-bottom:12px}
+  .lbl{display:block;font-size:13px;font-weight:900;margin:10px 0 5px}
+  .inp{width:100%;height:42px;padding:0 12px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);color:var(--text);font-family:inherit;font-size:13.5px;font-weight:700;outline:none}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .aligns{display:flex;gap:8px;margin:8px 0 12px}
+  .al{flex:1;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .al.active{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  .dl-btn{width:100%;padding:13px;border-radius:14px;background:#111827;color:#fff;border:0;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;margin-top:12px}
+  .stage{display:grid;place-items:center}
+  canvas{width:100%;height:auto;border-radius:18px;box-shadow:0 20px 52px rgba(0,0,0,.22)}
+  footer{margin-top:34px;padding:20px 0 36px;text-align:center;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="back" href="/tools/">→ كل الأدوات</a><a class="brand" href="/">آدم سمير عبدالله<small dir="ltr">ADAM SAMIR · THUMBNAIL MAKER</small></a></div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i> مقاس يوتيوب الرسمي 1280×720</span>
+    <h1>صانع كفر يوتيوب سريع (Thumbnail)</h1>
+    <p>ارفع صورتك واكتب عنوانين كبار بخط Cairo Black مع Outline وظل سينمائي وشارة جذابة، وحمّل كفر يوتيوب جاهز في ثواني!</p>
+  </section>
+
+  <div class="layout">
+    <div class="card">
+      <input id="fileIn" type="file" accept="image/*" hidden>
+      <button class="up-btn" id="pickBtn" type="button">⬆ ارفع صورة الخلفية / المدرس</button>
+
+      <label class="lbl">الشارة العلوية (اختياري)</label>
+      <input class="inp" id="badge" value="🔥 مراجعة نهائية 2026">
+
+      <label class="lbl">السطر الأول (كبير)</label>
+      <input class="inp" id="l1" value="أقوى مراجعة في المنهج">
+
+      <label class="lbl">السطر التاني (ملوّن وبارز)</label>
+      <input class="inp" id="l2" value="الدرجة النهائية مضمونة!">
+
+      <div class="row2">
+        <div><label class="lbl">لون السطر التاني</label><input class="inp" id="c2" type="color" value="#FFD166" style="padding:4px"></div>
+        <div><label class="lbl">لون الشارة</label><input class="inp" id="cb" type="color" value="#D91E2A" style="padding:4px"></div>
+      </div>
+
+      <label class="lbl">مكان الكتابة</label>
+      <div class="aligns" id="aligns">
+        <button class="al active" type="button" data-a="right">يمين</button>
+        <button class="al" type="button" data-a="center">في النص</button>
+        <button class="al" type="button" data-a="left">شمال</button>
+      </div>
+
+      <button class="dl-btn" id="dlBtn" type="button">⬇ تحميل كفر يوتيوب 1280×720 PNG</button>
+    </div>
+
+    <div class="card stage">
+      <canvas id="cv" width="1280" height="720"></canvas>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">© 2026 آدم سمير عبدالله · <a href="/">الرئيسية</a> · <a href="/tools/">كل الأدوات</a> · <a href="/brief/">اطلب كفر مخصص</a></footer>
+
+<script>
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let bgImg = null, align = 'right';
+
+function drawCover(img, W, H) {
+  const ir = img.width / img.height, tr = W / H;
+  let sx = 0, sy = 0, sw = img.width, sh = img.height;
+  if (ir > tr) { sw = img.height * tr; sx = (img.width - sw) / 2; }
+  else { sh = img.width / tr; sy = (img.height - sh) / 2; }
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+}
+
+function render() {
+  const W = 1280, H = 720;
+  if (bgImg) {
+    drawCover(bgImg, W, H);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#090B14'); g.addColorStop(0.55, '#7F1D1D'); g.addColorStop(1, '#111827');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const sp = ctx.createRadialGradient(W * 0.25, H * 0.5, 40, W * 0.25, H * 0.5, 460);
+    sp.addColorStop(0, 'rgba(255,46,67,0.45)'); sp.addColorStop(1, 'rgba(255,46,67,0)');
+    ctx.fillStyle = sp; ctx.fillRect(0, 0, W, H);
+  }
+
+  // Dark readable gradient behind text
+  const grad = align === 'right'
+    ? ctx.createLinearGradient(W, 0, W * 0.15, 0)
+    : (align === 'left' ? ctx.createLinearGradient(0, 0, W * 0.85, 0) : ctx.createLinearGradient(0, H, 0, 0));
+  grad.addColorStop(0, 'rgba(5,7,14,0.88)');
+  grad.addColorStop(0.6, 'rgba(5,7,14,0.52)');
+  grad.addColorStop(1, 'rgba(5,7,14,0.08)');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+  const tx = align === 'right' ? W - 78 : (align === 'left' ? 78 : W / 2);
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+
+  // Badge pill
+  const badge = document.getElementById('badge').value.trim();
+  const cb = document.getElementById('cb').value;
+  if (badge) {
+    ctx.font = '900 34px Cairo';
+    const bw = ctx.measureText(badge).width + 64;
+    const bx = align === 'right' ? tx - bw : (align === 'left' ? tx : tx - bw / 2);
+    ctx.beginPath(); ctx.roundRect(bx, 150, bw, 68, 34);
+    ctx.fillStyle = cb; ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
+    ctx.fillText(badge, bx + bw / 2, 186);
+    ctx.textAlign = align;
+  }
+
+  // Line 1
+  const l1 = document.getElementById('l1').value || '';
+  let sz1 = 94; ctx.font = `900 ${sz1}px Cairo`;
+  while (ctx.measureText(l1).width > W - 180 && sz1 > 46) { sz1 -= 3; ctx.font = `900 ${sz1}px Cairo`; }
+  ctx.lineWidth = 20; ctx.strokeStyle = 'rgba(0,0,0,0.92)';
+  ctx.strokeText(l1, tx, 335);
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
+  ctx.fillStyle = '#FFFFFF'; ctx.fillText(l1, tx, 335);
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+  // Line 2
+  const l2 = document.getElementById('l2').value || '';
+  const c2 = document.getElementById('c2').value;
+  let sz2 = 96; ctx.font = `900 ${sz2}px Cairo`;
+  while (ctx.measureText(l2).width > W - 180 && sz2 > 46) { sz2 -= 3; ctx.font = `900 ${sz2}px Cairo`; }
+  ctx.lineWidth = 22; ctx.strokeStyle = 'rgba(0,0,0,0.94)';
+  ctx.strokeText(l2, tx, 468);
+  ctx.shadowColor = c2; ctx.shadowBlur = 32;
+  ctx.fillStyle = c2; ctx.fillText(l2, tx, 468);
+  ctx.shadowBlur = 0;
+
+  // Subtle frame accent border
+  ctx.strokeStyle = cb; ctx.lineWidth = 10; ctx.strokeRect(5, 5, W - 10, H - 10);
+}
+
+document.getElementById('pickBtn').addEventListener('click', () => document.getElementById('fileIn').click());
+document.getElementById('fileIn').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const im = new Image();
+  im.onload = () => { bgImg = im; render(); };
+  im.src = URL.createObjectURL(f);
+});
+['badge','l1','l2','c2','cb'].forEach(id => document.getElementById(id).addEventListener('input', render));
+document.getElementById('aligns').addEventListener('click', e => {
+  const b = e.target.closest('.al'); if (!b) return;
+  document.querySelectorAll('.al').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); align = b.dataset.a; render();
+});
+document.getElementById('dlBtn').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.download = 'adam-youtube-thumbnail-1280x720.png';
+  a.href = cv.toDataURL('image/png');
+  a.click();
+});
+document.fonts.ready.then(render);
+render();
+</script>
+</body>
+</html>
