@@ -2052,6 +2052,18 @@
     .mob-app-bar a span.ic { font-size: 17px; line-height: 1; }
     .mob-app-bar a.cta { background: #D91E2A; color: #fff !important; }
   }
+  /* Visual QA Fixes: single mob-app-bar, no wa-float overlap, sleek 1-row desktop topbar */
+  nav[aria-label="التنقل السفلي"].mob-app-bar { display: none !important; }
+  @media (max-width: 768px) {
+    .wa-float { bottom: 86px !important; }
+    body:has(.order-bar.show) .wa-float { bottom: 156px !important; }
+    .order-bar.show { bottom: 84px !important; }
+  }
+  @media (min-width: 1024px) {
+    .desk-nav { gap: 4px !important; }
+    .desk-nav > a, .desk-nav .tools-trigger { font-size: 12.5px !important; padding: 6px 9px !important; white-space: nowrap !important; }
+  }
+  section[id] { scroll-margin-top: 130px; }
 </style>
 <link rel="icon" href="/assets/favicon-32x32.png?v=red" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon.png?v=red" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=red">
 <script type="application/ld+json">
