@@ -55,34 +55,48 @@
   });
 })();
 
-/* Festive subtle snow across subpages */
+/* Subtle realistic winter rain across subpages */
 (function () {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.addEventListener('DOMContentLoaded', function () {
-    if (document.getElementById('snowCanvas')) return;
+    if (document.getElementById('rainCanvas')) return;
     var c = document.createElement('canvas');
-    c.id = 'snowCanvas';
-    c.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50;';
+    c.id = 'rainCanvas';
+    c.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50;transition:opacity .3s ease;';
+    if (localStorage.getItem('adam_rain') === 'off') c.style.opacity = '0';
     document.body.appendChild(c);
-    var ctx = c.getContext('2d'), w, h, flakes = [];
+    var ctx = c.getContext('2d'), w, h, drops = [];
     function rz() {
       w = c.width = window.innerWidth; h = c.height = window.innerHeight;
-      var n = Math.min(44, Math.max(20, Math.floor(w / 32)));
-      flakes = Array.from({ length: n }, function () {
-        return { x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.5 + 1.1, vy: Math.random() * 0.75 + 0.3, vx: (Math.random() - 0.5) * 0.4, a: Math.random() * 0.5 + 0.25 };
+      var n = Math.min(70, Math.max(32, Math.floor(w / 18)));
+      drops = Array.from({ length: n }, function () {
+        return {
+          x: Math.random() * (w + 160) - 80,
+          y: Math.random() * h,
+          len: Math.random() * 14 + 10,
+          vy: Math.random() * 5.5 + 7.5,
+          vx: -1.6 - Math.random() * 0.9,
+          a: Math.random() * 0.28 + 0.14
+        };
       });
     }
     rz(); window.addEventListener('resize', rz, { passive: true });
     function loop() {
       ctx.clearRect(0, 0, w, h);
-      var dark = document.documentElement.classList.contains('dark');
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        f.y += f.vy; f.x += f.vx + Math.sin(f.y * 0.012) * 0.2;
-        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = dark ? 'rgba(255,255,255,' + f.a + ')' : 'rgba(130,165,195,' + (f.a * 0.8) + ')';
-        ctx.fill();
+      if (c.style.opacity !== '0') {
+        var dark = document.documentElement.classList.contains('dark');
+        ctx.lineWidth = 1.25;
+        ctx.lineCap = 'round';
+        for (var i = 0; i < drops.length; i++) {
+          var d = drops[i];
+          d.y += d.vy; d.x += d.vx;
+          if (d.y > h + 20 || d.x < -30) { d.y = -20 - Math.random() * 80; d.x = Math.random() * (w + 180); }
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x + d.vx * 1.8, d.y + d.len);
+          ctx.strokeStyle = dark ? 'rgba(186,220,255,' + d.a + ')' : 'rgba(90,125,165,' + (d.a * 0.85) + ')';
+          ctx.stroke();
+        }
       }
       requestAnimationFrame(loop);
     }
